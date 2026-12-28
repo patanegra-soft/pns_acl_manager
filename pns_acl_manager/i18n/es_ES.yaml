@@ -1,0 +1,570 @@
+# pns_acl_manager — Spanish catalog (es_ES)
+
+locale: es_ES
+module: pns_acl_manager
+
+# msgid (English, exact) → translation. Edit here only.
+# ops/scripts/i18n_sync_po.py regenerates stacks/*/pns_acl_manager/i18n/es.po
+# from this file + the scanned #: bindings.
+
+messages:
+  'Users · %s': 'Usuarios · %s'
+  'Groups · %s': 'Grupos · %s'
+  'extra group': 'grupo extra'
+  'Status': 'Estado'
+  'In force or not, as a chip in the list.': 'En vigor o no, como un chip en la lista.'
+  'Not in force': 'No está en vigor'
+  'Also in profiles': 'También en los perfiles'
+  'Groups gained': 'Grupos que gana'
+  'Groups lost': 'Grupos que pierde'
+  'Companies': 'Empresas'
+  'Companies gained': 'Empresas que gana'
+  'Companies lost': 'Empresas que pierde'
+  'Companies after the last put in force': 'Empresas tras la última puesta en vigor'
+  "The companies of each person whose companies the map writes, right after it was last put in force.": "Las empresas de cada persona a la que el mapa escribe las empresas, justo después de la última puesta en vigor."
+  "Companies this person works in. Putting the map in force writes them as the companies the user may enter, and Odoo hides the rest. Empty: their companies stay as they are.": "Empresas en las que trabaja esta persona. Al poner el mapa en vigor se escriben como las empresas en las que el usuario puede entrar, y Odoo le oculta el resto. Vacío: sus empresas se quedan como están."
+  "Companies: where this person works. Putting the map in force writes them as the companies the user may enter, and Odoo hides the rest. Left empty, their companies stay as they are. A different job in another company (Sales here, Accounting there) is <strong>Another profile in other companies</strong>: each profile is then narrowed to its companies, on the models that have a company. What companies share (contacts, products) is not split, and menus show in every company.": "Empresas: dónde trabaja esta persona. Al poner el mapa en vigor se escriben como las empresas en las que el usuario puede entrar, y Odoo le oculta el resto. Si se deja vacío, sus empresas se quedan como están. Un puesto distinto en otra empresa (Ventas aquí, Contabilidad allí) es <strong>Otro perfil en otras empresas</strong>: entonces cada perfil se limita a sus empresas, en los modelos que tienen empresa. Lo que comparten las empresas (contactos, productos) no se parte, y los menús se ven en todas."
+  'Profiles per company after the last put in force': 'Perfiles por empresa tras la última puesta en vigor'
+  "For each person in several profiles of the map, the companies and groups of each profile when the map was last put in force. The rules by company are written from it.": "Para cada persona que está en varios perfiles del mapa, las empresas y los grupos de cada perfil en la última puesta en vigor. Las reglas por empresa se escriben a partir de esto."
+  'Writing the rules of a profile per company': 'Escribiendo las reglas de un perfil por empresa'
+  'Models narrowed by company': 'Modelos limitados por empresa'
+  "People in one profile per company: on these models each profile reaches only its companies (and the rows without a company).": "Personas con un perfil por empresa: en estos modelos cada perfil solo llega a sus empresas (y a las filas sin empresa)."
+  "%s is in more than one profile of this map: each of them needs the companies it is for.": "%s está en más de un perfil de este mapa: cada uno necesita las empresas para las que vale."
+  "%(user)s is in two profiles of this map for the same company: %(companies)s.": "%(user)s está en dos perfiles de este mapa para la misma empresa: %(companies)s."
+  "First say the companies of their profile %s in this map: a person in several profiles needs the companies of each.": "Primero di las empresas de su perfil %s en este mapa: una persona en varios perfiles necesita las empresas de cada uno."
+  "Say the companies of this profile: none of them may be in another profile of this person in the map.": "Di las empresas de este perfil: ninguna puede estar en otro perfil de esta persona en el mapa."
+  'Another profile for %s': 'Otro perfil para %s'
+  'Another profile in other companies': 'Otro perfil en otras empresas'
+  "This person keeps their profile in the map. Here they get one more, for other companies: putting the map in force narrows each profile to its companies.": "Esta persona conserva su perfil en el mapa. Aquí recibe uno más, para otras empresas: al poner el mapa en vigor cada perfil se limita a sus empresas."
+  "People in one profile per company: on": "Personas con un perfil por empresa: en"
+  "models with a company, each profile reaches only its companies and the rows without one. What companies share (contacts, products) is not split.": "modelos con empresa, cada perfil solo llega a sus empresas y a las filas sin empresa. Lo que comparten las empresas (contactos, productos) no se parte."
+  'Writing the companies of each person': 'Escribiendo las empresas de cada persona'
+  'No company is called %s in this instance': 'Ninguna empresa se llama %s en esta instancia'
+  'Number of users': 'Número de usuarios'
+  'User': 'Usuario'
+  'Users changed by hand': 'Usuarios cambiados a mano'
+  'Users who change': 'Usuarios que cambian'
+  'extra groups': 'grupos extra'
+  'Logs in only, no groups': 'Solo entra, sin grupos'
+  'Counting what the confidential accounts hide': 'Contando lo que tapan las cuentas confidenciales'
+  'Counting what the confidential contacts hide': 'Contando lo que tapan los contactos confidenciales'
+  'List': 'Lista'
+  'Rows hidden': 'Filas tapadas'
+  '"%s" lists no confidential information: it hides nothing.': '«%s» no lista información confidencial: no tapa nada.'
+  'What "%s" would hide from whoever lacks See confidential information. Look for configuration (taxes, fiscal positions, stock locations): Odoo computes with the rows the person reads.': 'Lo que «%s» taparía a quien no tiene Ver información confidencial. Busca configuración (impuestos, posiciones fiscales, ubicaciones de stock): Odoo calcula con las filas que lee la persona.'
+  'Count what it hides: %s': 'Contar lo que tapa: %s'
+  'Count what it hides: model by model, the rows whoever lacks See confidential information would not read with this map''s confidential lists. Look for configuration (taxes, fiscal positions, stock locations).': 'Contar lo que tapa: modelo a modelo, las filas que no leería quien no tiene Ver información confidencial con las listas confidenciales de este mapa. Busca configuración (impuestos, posiciones fiscales, ubicaciones de stock).'
+  'What it hides': 'Lo que tapa'
+  'Model by model, the rows whoever lacks See confidential information would not read. Look for configuration (taxes, fiscal positions, stock locations): Odoo computes with the rows the person reads.': 'Modelo a modelo, las filas que no leería quien no tiene Ver información confidencial. Busca configuración (impuestos, posiciones fiscales, ubicaciones de stock): Odoo calcula con las filas que lee la persona.'
+  'Models with rows hidden': 'Modelos con filas tapadas'
+  'Putting in force was closed. Start again.': 'Se cerró la puesta en vigor. Empieza de nuevo.'
+  'Counted what the confidential lists hide. Go back to put in force to see it with who gains and loses what.': 'Contado lo que tapan las listas confidenciales. Vuelve a la puesta en vigor para verlo junto a quién gana y pierde qué.'
+  'Back to put in force': 'Volver a la puesta en vigor'
+  'Technical name': 'Nombre técnico'
+  'Put a map in force: rows a confidential list hides': 'Poner un mapa en vigor: filas que tapa una lista confidencial'
+  'What the confidential lists hide from whoever lacks <strong>See confidential information</strong>, model by model. Look for configuration (taxes, fiscal positions, stock locations): Odoo computes with the rows the person reads.': 'Lo que tapan las listas confidenciales a quien no tiene <strong>Ver información confidencial</strong>, modelo a modelo. Busca configuración (impuestos, posiciones fiscales, ubicaciones de stock): Odoo calcula con las filas que lee la persona.'
+  'The job of the people in this profile. Propose names and descriptions renames only the profiles a machine named; one a person wrote stays.': 'El puesto de las personas de este perfil. Proponer nombres y descripciones solo renombra los perfiles que nombró una máquina; uno escrito por una persona se queda.'
+  'The job of these people. Propose names and descriptions renames only the profiles a machine named; write or correct it as you like.': 'El puesto de estas personas. Proponer nombres y descripciones solo renombra los perfiles que nombró una máquina; escríbelo o corrígelo como quieras.'
+  'What this profile lets its people do, and what not, in one sentence. Propose names and descriptions fills it only where it is empty; anybody may write or correct it.': 'Lo que este perfil deja hacer a sus personas, y lo que no, en una frase. Proponer nombres y descripciones solo la rellena si está vacía; cualquiera puede escribirla o corregirla.'
+  'What this profile lets its people do, and what not, in one sentence. Propose names and descriptions fills it only where it is empty; write or correct it as you like.': 'Lo que este perfil deja hacer a sus personas, y lo que no, en una frase. Proponer nombres y descripciones solo la rellena si está vacía; escríbela o corrígela como quieras.'
+  'What this profile lets people do, and what not: Propose names and descriptions fills it if empty': 'Lo que este perfil deja hacer y lo que no: Proponer nombres y descripciones la rellena si está vacía'
+  'Propose names and descriptions': 'Proponer nombres y descripciones'
+  'Propose names and descriptions: %s': 'Proponer nombres y descripciones: %s'
+  'Asked': 'Preguntados'
+  'Names and descriptions proposed for "%s". A name a person wrote and a description already written stay.': 'Nombres y descripciones propuestos para «%s». Un nombre escrito por una persona y una descripción ya escrita se quedan.'
+  'Names and descriptions proposed. A name a person wrote and a description already written stay. Go back to the snapshot.': 'Nombres y descripciones propuestos. Un nombre escrito por una persona y una descripción ya escrita se quedan. Vuelve a la instantánea.'
+  'Propose names and descriptions: the ACL Manager agent names each profile with the job of its people and says in one sentence what it lets them do, from its groups. A name a person wrote and a description already written stay.': 'Proponer nombres y descripciones: el agente del Gestor ACL pone a cada perfil el puesto de sus personas y dice en una frase lo que les deja hacer, a partir de sus grupos. Un nombre escrito por una persona y una descripción ya escrita se quedan.'
+  'Profile names and descriptions': 'Nombres y descripciones de perfiles'
+  'Named by': 'Nombrado por'
+  'The ACL Manager agent returned no usable names.': 'El agente del Gestor ACL no devolvió nombres utilizables.'
+  'Every profile needs a name before saving.': 'Cada perfil necesita un nombre antes de guardar.'
+  '"%(map)s" put in force (before: %(before)s)': '«%(map)s» puesto en vigor (antes: %(before)s)'
+  '"%(source)s" copied onto "%(target)s"': «%(source)s» copiado sobre «%(target)s»
+  '"%s" is in force.': «%s» está en vigor.
+  '%(group)s moved: %(old)s → %(new)s': '%(group)s movido: %(old)s → %(new)s'
+  '%(holders)s of %(mates)s other people in %(profile)s also have it.': '%(holders)s de las otras %(mates)s personas de %(profile)s también lo tienen.'
+  ? '%(profiles)s profiles from %(users)s people. A profile is what its people share; what one of them holds beyond it stays with that person. Saving makes a map that is not in force.'
+  : '%(profiles)s perfiles de %(users)s personas. Un perfil es lo que comparten sus personas; lo que una tenga de más se queda con esa persona. Al guardar se crea un mapa que no está en vigor.'
+  '%(user)s has "%(group)s" in Odoo, and the map does not give it. What should the map do?': '%(user)s tiene «%(group)s» en Odoo y el mapa no se lo da. ¿Qué hace el mapa?'
+  '%(user)s moved: %(old)s → %(new)s': '%(user)s movido: %(old)s → %(new)s'
+  '%(user)s no longer has "%(group)s" in Odoo, and the map gives it. What should the map do?': '%(user)s ya no tiene «%(group)s» en Odoo y el mapa se lo da. ¿Qué hace el mapa?'
+  '%(what)s: model %(model)s is not installed': '%(what)s: el modelo %(model)s no está instalado'
+  '%s (copy)': '%s (copia)'
+  '%s (imported)': '%s (importado)'
+  '%s (in force)': '%s (en vigor)'
+  '%s holds groups the map manages but is in no profile of the map. Where should they go?': '%s tiene grupos que el mapa gestiona pero no está en ningún perfil del mapa. ¿Dónde va?'
+  '%s is archived and still in the map.': '%s está archivado y sigue en el mapa.'
+  '%s is exempt here: no map changes them': '%s es exento aquí: ningún mapa le cambia'
+  '%s profiles': '%s perfiles'
+  '(made again: %s)': '(hechos de nuevo: %s)'
+  ? '<strong>Nothing has been written yet.</strong> Putting in force first copies what Odoo holds now to the history, then writes everything at once: if anything fails, nobody changes.'
+  : '<strong>Aún no se ha escrito nada.</strong> Poner en vigor copia primero al histórico lo que Odoo tiene ahora y luego lo escribe todo de una vez: si algo falla, nadie cambia.'
+  A map cannot be copied onto itself.: Un mapa no se puede copiar sobre sí mismo.
+  ? 'A map, or a history record, exported from this or another instance. It arrives as a new map, not in force. Nothing else is written: people are found by their login, groups a module brings by their technical id, groups made by hand by their name. What is not here is left out and said.'
+  : 'Un mapa, o un registro del histórico, exportado de esta u otra instancia. Llega como un mapa nuevo, sin poner en vigor. No se escribe nada más: las personas se buscan por su usuario, los grupos de un módulo por su id técnico y los grupos hechos a mano por su nombre. Lo que aquí no existe se deja fuera y se dice.'
+  A selector of this profile made this group and keeps it.: Un selector de este perfil creó este grupo y lo mantiene.
+  ACL: ACL
+  ACL Manager: Gestor ACL
+  ACL map in force: Mapa ACL en vigor
+  ACL members: Miembros ACL
+  ACL profile: Perfil ACL
+  ACL profiles: Perfiles ACL
+  AI: IA
+  'Accept the loss: take it out of the extra groups of %s': 'Aceptar la pérdida: quitarlo de los grupos extra de %s'
+  'Access "%(name)s": model %(model)s is not installed': 'Acceso «%(name)s»: el modelo %(model)s no está instalado'
+  Access "%s": Acceso «%s»
+  Access rows: Filas de acceso
+  Active: Activo
+  Add a group: Añadir un grupo
+  Add a group with the + of a profile column, or drag a card to move it. The same group may be in several profiles.: Añade un grupo con el + de la columna de un perfil, o arrastra una tarjeta para moverlo. El mismo grupo puede estar en varios perfiles.
+  Add a person: Añadir una persona
+  Add a person with the + of a profile column, or drag a card to move it. One profile per person inside the map.: Añade a una persona con el + de la columna de un perfil, o arrastra una tarjeta para moverla. Un perfil por persona dentro del mapa.
+  Agent: Agente
+  Agent Protocol: Protocolo de Agente
+  Also in: También en
+  An extra group keeps what Odoo holds and changes nobody else.: Un grupo extra conserva lo que Odoo tiene y no cambia a nadie más.
+  Answer: Respuesta
+  Answer the cases made by hand first.: Responde primero a los casos hechos a mano.
+  Apply pending changes: Aplicar cambios pendientes
+  'Apply pending changes: the same steps, for what changed in this map since it was put in force.': 'Aplicar cambios pendientes: los mismos pasos, para lo que cambió en este mapa desde que se puso en vigor.'
+  Archived user: Usuario archivado
+  Archived users are not changed; taking them out keeps the map tidy.: Los usuarios archivados no se cambian; sacarlos deja el mapa ordenado.
+  Ask the agent: Preguntar al agente
+  Asking the ACL Manager agent: Preguntando al agente ACL Manager
+  Back to the snapshot: Volver a la instantánea
+  Back to the map: Volver al mapa
+  By: Por
+  By hand: A mano
+  Cancel: Cancelar
+  Card colour: Color de la tarjeta
+  Case: Caso
+  Cases: Casos
+  Changed by hand: Cambiado a mano
+  'Changed by hand in Odoo since this map was put in force:': 'Cambiado a mano en Odoo desde que este mapa se puso en vigor:'
+  Changed in Odoo outside ACL Manager: Cambiado en Odoo fuera del Gestor ACL
+  Changes not yet in Odoo: Cambios aún no en Odoo
+  Changes when the map is put in force again: Cambia cuando el mapa se vuelva a poner en vigor
+  Chip: Etiqueta
+  Choose the JSON file of a map.: Elige el fichero JSON de un mapa.
+  Close: Cerrar
+  'Closest profile: %s. What they hold beyond it stays as extra groups.': 'Perfil más cercano: %s. Lo que tenga de más se queda como grupos extra.'
+  Code: Código
+  'Comma-separated fields a person who may only select can read, group by and export (id and display_name always). Filtering by another field still works: pickers need the domains of the forms.': 'Campos separados por comas que puede leer, agrupar y exportar quien solo puede seleccionar (id y display_name siempre). Filtrar por otro campo sigue valiendo: los selectores necesitan los dominios de los formularios.'
+  'Selector: you may pick records of %(model)s, but not read %(fields)s.': 'Selector: puede elegir registros de %(model)s, pero no leer %(fields)s.'
+  Configuration: Configuración
+  Copy: Copiar
+  Copy history: Copiar histórico
+  Copy map: Copiar mapa
+  Copy onto a map: Copiar sobre un mapa
+  'Copy onto a map: a new map, or one that exists, gets what Odoo held then. To go back to it, put that map in force.': 'Copiar sobre un mapa: un mapa nuevo, o uno que ya existe, recibe lo que Odoo tenía entonces. Para volver a ello, pon ese mapa en vigor.'
+  'Copy: this map onto a new map or onto another one.': 'Copiar: este mapa sobre un mapa nuevo o sobre otro.'
+  Copying what Odoo holds to the history: Copiando al histórico lo que Odoo tiene
+  Created: Creado
+  Database: Base de datos
+  Date: Fecha
+  Description: Descripción
+  Differences allowed: Diferencias permitidas
+  Discard: Descartar
+  Domain: Dominio
+  ? Each profile holds its groups and its people. Moving a person to another profile gives and takes the groups when the map is put in force. People and groups are added, moved and taken out on the <strong>Users</strong> and <strong>Groups</strong> boards above.
+  : Cada perfil tiene sus grupos y sus personas. Mover a una persona a otro perfil le da y le quita los grupos cuando el mapa se pone en vigor. Las personas y los grupos se añaden, se mueven y se quitan en los tableros <strong>Usuarios</strong> y <strong>Grupos</strong>, arriba.
+  ? 'Each row is a profile: people who hold nearly the same, and what they all share. What one of them holds beyond it stays with that person as an extra group, so the map takes nothing away from anybody. Exempt users are left out. Change Differences allowed and group again for fewer or more profiles.'
+  : 'Cada fila es un perfil: personas que tienen casi lo mismo, y lo que todas comparten. Lo que una tenga de más se queda con esa persona como grupo extra, así que el mapa no quita nada a nadie. Los exentos se dejan fuera. Cambia Diferencias permitidas y vuelve a agrupar para tener menos o más perfiles.'
+  Each time a map is put in force, what Odoo held right before is kept here. Nobody changes or deletes it.: Cada vez que un mapa se pone en vigor, aquí se guarda lo que Odoo tenía justo antes. Nadie lo cambia ni lo borra.
+  ? 'Empty: a new map. A map chosen here is emptied and gets what is copied; if it is in force, the copy is pending until it is put in force again.'
+  : 'Vacío: un mapa nuevo. El mapa elegido aquí se vacía y recibe lo copiado; si está en vigor, la copia queda pendiente hasta volver a ponerlo en vigor.'
+  Errors: Errores
+  Every case needs an answer.: Cada caso necesita una respuesta.
+  Exempt: Exento
+  Exempt from ACL Manager: Exento del Gestor ACL
+  Exempt users: Exentos
+  Exempt users left out: Exentos dejados fuera
+  ? 'Exempt: no map changes this person''s groups. To bring them under the maps, take away Administration: Settings in Access rights.'
+  : 'Exento: ningún mapa cambia los grupos de esta persona. Para que dependa de los mapas, quítale Administración: Ajustes en Permisos de acceso.'
+  Export: Exportar
+  Export a history record: Exportar un registro del histórico
+  Export a map: Exportar un mapa
+  'Export: download this map as JSON, to take it to another instance.': 'Exportar: descarga este mapa en JSON para llevarlo a otra instancia.'
+  'Export: download this record as JSON.': 'Exportar: descarga este registro en JSON.'
+  Exported: Exportado
+  File name: Nombre del fichero
+  From the history of %(when)s in %(db)s (%(map)s): Del histórico de %(when)s en %(db)s (%(map)s)
+  From the history of %s: Del histórico de %s
+  From the history, two people share a profile when what they held differs in at most this many groups.: Desde el histórico, dos personas comparten perfil cuando lo que tenían difiere como mucho en este número de grupos.
+  Gain something: Ganan algo
+  Gained by hand: Ganado a mano
+  Gains: Gana
+  'Give it back: the map says so': 'Devolverlo: lo dice el mapa'
+  Give the map a name before saving.: Ponle un nombre al mapa antes de guardar.
+  Group: Grupo
+  Group "%s": Grupo «%s»
+  Group %s is not in this instance; it was left out: El grupo %s no existe en esta instancia; se ha dejado fuera
+  Group again: Agrupar de nuevo
+  Group moved: Grupo movido
+  Group names (no AI answer): Nombres de los grupos (sin respuesta de la IA)
+  Groups: Grupos
+  Groups are gone: Faltan grupos
+  Groups its members hold beyond the profile, added up.: Grupos que sus miembros tienen además del perfil, sumados.
+  Groups made by hand: Grupos hechos a mano
+  Groups made by hand that are gone: Grupos hechos a mano que ya no están
+  Groups these people hold beyond the profile, added up. Fewer differences allowed means fewer extra groups and more profiles.: Grupos que estas personas tienen además del perfil, sumados. Menos diferencias permitidas significa menos grupos extra y más perfiles.
+  ? Groups this person keeps on top of the profile. A difference of one or two groups stays here, on the person; it does not make a new profile.
+  : Grupos que esta persona conserva además del perfil. Una diferencia de uno o dos grupos se queda aquí, en la persona; no crea un perfil nuevo.
+  ? 'Headless ACL helper: names profiles and words the questions about changes made by hand (pns_acl_manager · inference · code pns_acl_manager). Use Configuration for providers, contexts and skills.'
+  : 'Ayudante ACL sin interfaz: pone nombre a los perfiles y redacta las preguntas sobre los cambios hechos a mano (pns_acl_manager · inferencia · código pns_acl_manager). Usa Configuración para proveedores, contextos y skills.'
+  Held after the last put in force: Lo que había tras la última puesta en vigor
+  Hide menus and form: Ocultar menús y formulario
+  Hide the menus and the form of this model. Pickers in other forms still work.: Oculta los menús y el formulario de este modelo. Los selectores de otros formularios siguen funcionando.
+  History: Histórico
+  History "%(history)s" copied onto "%(target)s"%(made)s: Histórico «%(history)s» copiado sobre «%(target)s»%(made)s
+  History "%s" exported: Histórico «%s» exportado
+  History "%s" exported.: Histórico «%s» exportado.
+  History copied onto a map: Histórico copiado sobre un mapa
+  History record: Registro del histórico
+  Import: Importar
+  Import a map: Importar un mapa
+  Import result: Resultado de la importación
+  ? 'Import: bring a map, or a history record, exported elsewhere. It arrives as a new map, not in force, and changes nothing in Odoo.'
+  : 'Importar: trae un mapa, o un registro del histórico, exportado en otro sitio. Llega como un mapa nuevo, sin poner en vigor, y no cambia nada en Odoo.'
+  Imported: Importado
+  Imported map: Mapa importado
+  In ACL profiles: En perfiles ACL
+  In force: En vigor
+  In permission maps: En mapas de permisos
+  In force before: En vigor antes
+  In force now: En vigor ahora
+  'In force, with changes not yet in Odoo:': 'En vigor, con cambios que aún no están en Odoo:'
+  In force. Odoo holds what this map says.: En vigor. Odoo tiene lo que dice este mapa.
+  Internal users: Usuarios internos
+  'Invalid domain: %s': 'Dominio no válido: %s'
+  'It came from the extra groups of this person: accepting the loss keeps what Odoo holds.': 'Venía de los grupos extra de esta persona: aceptar la pérdida conserva lo que Odoo tiene.'
+  'It comes with the profile: only the whole profile could lose it.': 'Viene con el perfil: solo podría perderlo el perfil entero.'
+  JSON file: Fichero JSON
+  Join new users: Recibe usuarios nuevos
+  'Keep it: add it to profile %s (everybody in it gets it)': 'Conservarlo: añadirlo al perfil %s (lo reciben todos sus miembros)'
+  'Keep it: add it to the extra groups of %s': 'Conservarlo: añadirlo a los grupos extra de %s'
+  Keeping what each person holds now: Guardando lo que tiene ahora cada persona
+  Kept so the log still reads after the map is deleted.: Se guarda para que el registro se siga leyendo aunque se borre el mapa.
+  Key: Clave
+  Kind: Tipo
+  Last put in force: Última puesta en vigor
+  Leave them in the map: Dejarlo en el mapa
+  'Leave them without a profile: they lose what the map manages': 'Dejarlo sin perfil: pierde lo que el mapa gestiona'
+  Left out: Fuera
+  Log: Registro
+  Login: Inicio de sesión
+  Lose something: Pierden algo
+  Loses: Pierde
+  Lost by hand: Perdido a mano
+  Made by a selector of this profile: Creado por un selector de este perfil
+  Made by a selector of this profile; the selector keeps it.: Creado por un selector de este perfil; el selector lo mantiene.
+  Made by hand: Hechos a mano
+  Made from history: Hecho desde el histórico
+  Make it again: Volver a crearlo
+  ? Make the group again as it was, with its access rows and rules made by hand. Nobody is put in it until the map is put in force.
+  : Vuelve a crear el grupo como era, con sus filas de acceso y reglas hechas a mano. No se mete a nadie hasta poner el mapa en vigor.
+  Managed when last put in force: Gestionado en la última puesta en vigor
+  Map: Mapa
+  Map "%s": Mapa «%s»
+  Map "%s" created: Mapa «%s» creado
+  Map "%s" deleted: Mapa «%s» borrado
+  Map "%s" exported: Mapa «%s» exportado
+  Map "%s" exported.: Mapa «%s» exportado.
+  Map "%s" imported: Mapa «%s» importado
+  Map copied: Mapa copiado
+  Map created: Mapa creado
+  Map deleted: Mapa borrado
+  Map in force: Mapa en vigor
+  Map in force before: Mapa en vigor antes
+  ? Map in force. Moving this person or changing their extra groups waits until <strong>Apply pending changes</strong> on the map.
+  : Mapa en vigor. Mover a esta persona o cambiar sus grupos extra espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa.
+  Map name: Nombre del mapa
+  Map put in force: Mapa puesto en vigor
+  Member: Miembro
+  Members: Miembros
+  Model: Modelo
+  Model name: Nombre del modelo
+  Moves: Movimientos
+  Name: Nombre
+  ? New internal users join this profile when its map is in force. Their groups change on the next put in force. At most one per map.
+  : Los usuarios internos nuevos entran en este perfil cuando su mapa está en vigor. Sus grupos cambian en la siguiente puesta en vigor. Como mucho uno por mapa.
+  New map name: Nombre del mapa nuevo
+  'Maps that have this person in a profile. The + of the Users board offers only who is not in its map yet.': 'Mapas que tienen a esta persona en un perfil. El + del tablero Usuarios solo ofrece a quien aún no está en su mapa.'
+  No groups in this map yet: Aún no hay grupos en este mapa
+  No history yet: Aún no hay histórico
+  No map changes this person's groups: Ningún mapa cambia los grupos de esta persona
+  'No map changes this person''s groups (Settings administrator, portal or public): the profile here does nothing.': 'Ningún mapa cambia los grupos de esta persona (administrador de Ajustes, portal o público): el perfil aquí no hace nada.'
+  'No map ever changes the groups of an exempt person. Odoo decides it: Administration: Settings, or the user type.': 'Ningún mapa cambia nunca los grupos de una persona exenta. Lo decide Odoo: Administración: Ajustes, o el tipo de usuario.'
+  ? 'No map ever changes the groups of these people: putting a map in force passes them by. ACL Manager keeps no list of them; Odoo decides.'
+  : 'Ningún mapa cambia nunca los grupos de estas personas: poner un mapa en vigor las deja como están. El Gestor ACL no guarda una lista de ellas; lo decide Odoo.'
+  No permission maps yet: Aún no hay mapas de permisos
+  Nobody in this map yet: Aún no hay nadie en este mapa
+  Nobody logs in as %s in this instance: Nadie entra como %s en esta instancia
+  Nobody's permissions change.: No cambia el permiso de nadie.
+  Not an internal user: No es usuario interno
+  ? Not in force. What you change in this map, its profiles or its people does nothing in Odoo until <strong>Tools → Put in force</strong>.
+  : No está en vigor. Lo que cambies en este mapa, sus perfiles o sus personas no hace nada en Odoo hasta <strong>Herramientas → Poner en vigor</strong>.
+  Not in the map: Fuera del mapa
+  Nothing to copy.: No hay nada que copiar.
+  Number of extra groups: Número de grupos extra
+  Odoo decides who is exempt. It is changed in Settings → Users → Access rights, not here.: Odoo decide quién es exento. Se cambia en Ajustes → Usuarios → Permisos de acceso, no aquí.
+  Odoo groups every member of this profile gets when its map is put in force.: Grupos de Odoo que recibe cada miembro de este perfil cuando su mapa se pone en vigor.
+  Only administrators change permissions.: Solo los administradores cambian permisos.
+  Only one map can be in force.: Solo un mapa puede estar en vigor.
+  Only one profile of a map can take new users.: Solo un perfil de un mapa puede recibir usuarios nuevos.
+  Onto map: Sobre el mapa
+  Open Tools from the record this acts on.: Abre Herramientas desde el registro sobre el que actúa.
+  Open the map: Abrir el mapa
+  Open the maps: Abrir los mapas
+  Options: Opciones
+  Other profiles of this map that give the same group.: Otros perfiles de este mapa que dan el mismo grupo.
+  Extra groups: Grupos extra
+  Pending: Pendiente
+  'The map in force was edited: people of this profile get this group when its pending changes are applied.': 'Se editó el mapa en vigor: la gente de este perfil recibe este grupo al aplicar sus cambios pendientes.'
+  'In force, and Odoo does not hold yet what the map says: Tools → Apply pending changes.': 'En vigor, y Odoo aún no tiene lo que dice el mapa: Herramientas → Aplicar cambios pendientes.'
+  Pending changes: Cambios pendientes
+  Pending changes applied: Cambios pendientes aplicados
+  Pending changes of "%s" applied: Cambios pendientes de «%s» aplicados
+  People: Personas
+  People changed: Personas cambiadas
+  People changed by hand: Personas cambiadas a mano
+  ? People held these groups made by hand, and this instance no longer has them. Make them again as they were, with their access rows and rules made by hand, or leave them out of the map.
+  : Había personas en estos grupos hechos a mano y esta instancia ya no los tiene. Vuelve a crearlos como eran, con sus filas de acceso y reglas hechas a mano, o déjalos fuera del mapa.
+  'People in this profile. A person sits in one profile of the map: adding them here moves them from any other.': 'Personas de este perfil. Una persona está en un solo perfil del mapa: añadirla aquí la saca de cualquier otro.'
+  People who change: Personas que cambian
+  'People whose groups change when this map, in force, is put in force again: the map was edited since.': 'Personas cuyos grupos cambian cuando este mapa, en vigor, se vuelva a poner en vigor: el mapa se ha editado desde entonces.'
+  ? 'People whose groups in Odoo are not what this map left the last time it was put in force: somebody changed them outside ACL Manager.'
+  : 'Personas cuyos grupos en Odoo no son los que dejó este mapa la última vez que se puso en vigor: alguien los cambió fuera del Gestor ACL.'
+  People with pending changes: Personas con cambios pendientes
+  Permission map: Mapa de permisos
+  Permission maps: Mapas de permisos
+  Person: Persona
+  Person %s: Persona %s
+  Person moved: Persona movida
+  Pick records of a model in other forms without opening that model's menus or form.: Elegir registros de un modelo en otros formularios sin abrir los menús ni el formulario de ese modelo.
+  Portal and public users: Usuarios de portal y públicos
+  Portal and public users are always exempt.: Los usuarios de portal y públicos siempre son exentos.
+  Portal or public user: Usuario de portal o público
+  Profile: Perfil
+  Profile "%s": Perfil «%s»
+  Profile group: Grupo del perfil
+  Profile groups: Grupos del perfil
+  ? Profile in the map in force. Changing it moves the person there; their groups change when that map is put in force again (ACL Manager → Permission maps).
+  : Perfil en el mapa en vigor. Cambiarlo mueve a la persona allí; sus grupos cambian cuando ese mapa se vuelva a poner en vigor (Gestor ACL → Mapas de permisos).
+  Profile name: Nombre del perfil
+  Profiles: Perfiles
+  Proposed by: Propuesto por
+  Put in force: Poner en vigor
+  'Put in force: %s': 'Poner en vigor: %s'
+  ? 'Put in force: first the changes made by hand in Odoo, then who gains and loses what. Nothing is written until the last step; then Odoo is copied to the history and everybody changes at once.'
+  : 'Poner en vigor: primero los cambios hechos a mano en Odoo, luego quién gana y pierde qué. No se escribe nada hasta el último paso; entonces Odoo se copia al histórico y todos cambian a la vez.'
+  Put them in profile %s (the rest stays as extra groups): Ponerlo en el perfil %s (el resto queda como grupos extra)
+  Question: Pregunta
+  Readable fields: Campos legibles
+  Record rules: Reglas de registro
+  'Rule "%(name)s": model %(model)s is not installed': 'Regla «%(name)s»: el modelo %(model)s no está instalado'
+  Rule "%s": Regla «%s»
+  Save map: Guardar mapa
+  Selector: Selector
+  Selector %(profile)s / %(model)s: Selector %(profile)s / %(model)s
+  Selector group: Grupo selector
+  Selector rule: Regla del selector
+  'Selector: you may pick records of %(model)s, but you cannot open its form.': 'Selector: puedes elegir registros de %(model)s, pero no abrir su formulario.'
+  Selectors: Selectores
+  Sequence: Secuencia
+  Settings administrator: Administrador de Ajustes
+  Shared groups: Grupos compartidos
+  Snapshot: Instantánea
+  Snapshot saved as "%(name)s" (%(profiles)s profiles, %(users)s people): Instantánea guardada como «%(name)s» (%(profiles)s perfiles, %(users)s personas)
+  'Snapshot: a new map from what Odoo holds now. It takes nothing away from anybody.': 'Instantánea: un mapa nuevo con lo que Odoo tiene ahora. No quita nada a nadie.'
+  Stable technical code inside the map (e.g. office).: Código técnico estable dentro del mapa (p. ej. office).
+  State: Estado
+  Step: Paso
+  Summary: Resumen
+  Superuser: Superusuario
+  'Take a snapshot of what Odoo holds now: it is the first map.': 'Saca una instantánea de lo que Odoo tiene ahora: es el primer mapa.'
+  Take it away from %s: Quitárselo a %s
+  Take them out of the map: Sacarlo del mapa
+  Take this group out of the profile: Quitar este grupo del perfil
+  Take this person out of the map: Sacar a esta persona del mapa
+  Target in force: Destino en vigor
+  'That map is in force: what is copied waits as pending changes until it is put in force again.': 'Ese mapa está en vigor: lo copiado espera como cambios pendientes hasta volver a ponerlo en vigor.'
+  The AI engine is not installed.: El motor de IA no está instalado.
+  The agent answered %(n)s of %(total)s cases.: El agente respondió %(n)s de %(total)s casos.
+  'The agent did not answer: %s': 'El agente no respondió: %s'
+  The domain must be a list.: El dominio debe ser una lista.
+  'The file is not JSON: %s': 'El fichero no es JSON: %s'
+  The history is never changed.: El histórico nunca se cambia.
+  The history is never deleted.: El histórico nunca se borra.
+  The history record of the form Tools was opened from.: El registro del histórico de la ficha desde la que se abrió Herramientas.
+  The map Odoo follows. Only one map is in force; it changes when another one is put in force.: El mapa que sigue Odoo. Solo un mapa está en vigor; cambia cuando se pone otro en vigor.
+  The map chosen is emptied and gets what is copied. Nothing reaches Odoo until a map is put in force.: El mapa elegido se vacía y recibe lo copiado. Nada llega a Odoo hasta poner un mapa en vigor.
+  The map has no profile yet.: El mapa aún no tiene perfiles.
+  The map in force cannot be deleted. Put another map in force first.: El mapa en vigor no se puede borrar. Pon antes otro mapa en vigor.
+  The map in force was edited and this person changes when it is put in force again.: El mapa en vigor se editó y esta persona cambia cuando se vuelva a poner en vigor.
+  The map is gone.: El mapa ya no existe.
+  The map of the form Tools was opened from.: El mapa de la ficha desde la que se abrió Herramientas.
+  The map put in force right after this copy was taken.: El mapa puesto en vigor justo después de sacar esta copia.
+  ? The profile gives what its people share. Extra groups are what this person holds beyond it. Take one out here to remove it from this person only.
+  : El perfil da lo que comparten sus personas. Los grupos extra son lo que esta persona tiene además. Quita uno aquí para quitárselo solo a esta persona.
+  The snapshot is gone. Take it again.: La instantánea ya no está. Hazla otra vez.
+  This file is neither a permission map nor a history record.: Este fichero no es un mapa de permisos ni un registro del histórico.
+  This map is not in force. What you change here does nothing in Odoo until it is put in force.: Este mapa no está en vigor. Lo que cambies aquí no hace nada en Odoo hasta ponerlo en vigor.
+  ? 'This person is exempt (Settings administrator, portal or public): no map changes their groups, so this profile does nothing for them.'
+  : 'Esta persona es exenta (administrador de Ajustes, portal o público): ningún mapa cambia sus grupos, así que este perfil no hace nada para ella.'
+  'This person''s groups in Odoo are not what the map in force left them: somebody changed them outside ACL Manager.': 'Los grupos de esta persona en Odoo no son los que le dejó el mapa en vigor: alguien los cambió fuera del Gestor ACL.'
+  This person's profile in the map in force. Changing it moves them; their groups change on the next put in force.: El perfil de esta persona en el mapa en vigor. Cambiarlo la mueve; sus grupos cambian en la siguiente puesta en vigor.
+  ? This profile belongs to a map that is not in force. What you change here does nothing in Odoo until that map is put in force.
+  : Este perfil es de un mapa que no está en vigor. Lo que cambies aquí no hace nada en Odoo hasta poner ese mapa en vigor.
+  ? This profile belongs to the map in force. What you change here waits until <strong>Apply pending changes</strong> on the map.
+  : Este perfil es del mapa en vigor. Lo que cambies aquí espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa.
+  To bring them back under the maps, take it away and put them in a profile. Their groups change on the next put in force.: Para que vuelva a depender de los mapas, quítaselo y ponla en un perfil. Sus grupos cambian en la siguiente puesta en vigor.
+  'To make someone exempt, give them <strong>Administration: Settings</strong> in Settings → Users → Access rights.': 'Para hacer exento a alguien, dale <strong>Administración: Ajustes</strong> en Ajustes → Usuarios → Permisos de acceso.'
+  Tools: Herramientas
+  ? Two people share a profile when what they hold differs in at most this many groups. 0 makes one profile per exact set. What a person holds beyond the profile stays with them as extra groups.
+  : Dos personas comparten perfil cuando lo que tienen difiere como mucho en este número de grupos. Con 0 hay un perfil por cada conjunto exacto. Lo que una persona tenga además del perfil se queda con ella como grupos extra.
+  'Unknown fields on %(model)s: %(fields)s': 'Campos desconocidos en %(model)s: %(fields)s'
+  Use these answers: Usar estas respuestas
+  Users: Usuarios
+  Warnings: Avisos
+  ? 'What Odoo held right before a map was put in force. Nobody changes or deletes it. To go back to it: <strong>Tools → Copy onto a map</strong>, then put that map in force.'
+  : 'Lo que Odoo tenía justo antes de poner un mapa en vigor. Nadie lo cambia ni lo borra. Para volver a ello: <strong>Herramientas → Copiar sobre un mapa</strong> y luego pon ese mapa en vigor.'
+  ? What each managed person held right after this map was last put in force. Against it the map tells what was changed by hand since.
+  : Lo que cada persona gestionada tenía justo después de la última puesta en vigor de este mapa. Con eso el mapa sabe qué se ha cambiado a mano desde entonces.
+  What every person of this profile holds. Groups that come along with another one are left out.: Lo que tiene cada persona de este perfil. Se dejan fuera los grupos que vienen con otro.
+  What happened: Qué pasó
+  What this map is for: Para qué es este mapa
+  'Which records can be picked, as an Odoo domain. Empty: no limit of its own; a limit the person has through another group stays.': 'Qué registros se pueden elegir, como dominio de Odoo. Vacío: sin límite propio; el límite que la persona tenga por otro grupo se mantiene.'
+  Who gains and loses what: Quién gana y pierde qué
+  Why: Por qué
+  With a name: Con nombre
+  Writing %(user)s (%(n)s of %(total)s): Escribiendo %(user)s (%(n)s de %(total)s)
+  none: ninguno
+  people. Applying asks about each change first.: personas. Aplicar pregunta antes por cada cambio.
+  people. Nothing is written until <strong>Tools → Apply pending changes</strong>.: personas. No se escribe nada hasta <strong>Herramientas → Aplicar cambios pendientes</strong>.
+  "\"%(group)s\" is held by %(people)s, and no profile or extra group of the map gives it. What should the map do?": "«%(group)s» lo tienen %(people)s, y ningún perfil ni grupo extra del mapa lo da. ¿Qué debe hacer el mapa?"
+  "Holding groups outside this map:": "Con grupos fuera de este mapa:"
+  "Keep it: add it to the extra groups of these people": "Conservarlo: añadirlo a los grupos extra de estas personas"
+  "Outside the map": "Fuera del mapa"
+  "People of this map holding groups that no profile and no extra group of the map gives. Putting in force asks about each one: keep it as an extra group or take it away.": "Personas de este mapa con grupos que ningún perfil ni grupo extra del mapa da. Poner en vigor pregunta por cada uno: dejarlo como grupo extra o quitarlo."
+  "Take it away from these people": "Quitárselo a estas personas"
+  "Users with groups outside the map": "Usuarios con grupos fuera del mapa"
+  "people. No profile and no extra group gives them, so putting in force leaves them where they are. <strong>Tools → Apply pending changes</strong> asks about each one.": "personas. Ningún perfil ni grupo extra se los da, así que poner en vigor los deja donde están. <strong>Herramientas → Aplicar cambios pendientes</strong> pregunta por cada uno."
+  "This filter only takes = or !=": "Este filtro solo admite = o !="
+  "\"%s\" needs a model or a group that is not installed.": "«%s» necesita un modelo o un grupo que no está instalado."
+  "Available": "Disponible"
+  "By default anybody who sells reads every payment, also those to suppliers, banks and employees. Turned on, sales users read only customer payments. Whoever reads payments through another group (accounting) keeps all of them.": "De serie, cualquiera que vende lee todos los pagos, también los de proveedores, bancos y empleados. Encendida, quien vende solo lee los pagos de clientes. Quien lee los pagos por otro grupo (contabilidad) los conserva todos."
+  "Its model and its group are installed.": "Su modelo y su grupo están instalados."
+  "No safeguards yet": "Aún no hay salvaguardas"
+  "On": "Encendida"
+  "Rules": "Reglas"
+  "Safeguard": "Salvaguarda"
+  "Safeguards": "Salvaguardas"
+  "Sales read only customer payments": "Quien vende solo lee los pagos de clientes"
+  "What it does": "Qué hace"
+  "Changed in Odoo by hand since the map in force was last put in force, and the map you are putting in force does not agree; and groups people hold that no profile or extra group of the map gives (outside the map). Each case has its own answers. The proposal keeps what Odoo holds, except outside the map, where nothing is marked and you pick; Ask the agent words each case in your language and may propose another answer. Answers that keep something change this map.": "Cambiado a mano en Odoo desde la última vez que se puso en vigor el mapa en vigor, y el mapa que vas a poner en vigor no coincide; y grupos que tiene la gente y que ningún perfil ni grupo extra del mapa da (fuera del mapa). Cada caso tiene sus respuestas. La propuesta conserva lo que Odoo tiene, salvo fuera del mapa, donde no hay nada marcado y eliges tú; Preguntar al agente redacta cada caso en tu idioma y puede proponer otra respuesta. Las respuestas que conservan algo cambian este mapa."
+  "Nothing is marked: pick one. Kept, it becomes an extra group and shows on their cards; taken away, they lose it and what comes only with it.": "No hay nada marcado: elige. Si se conserva, pasa a grupo extra y se ve en sus tarjetas; si se quita, lo pierden junto con lo que solo venía con él."
+  "Filter": "Filtro"
+  "Group narrowed": "Grupo restringido"
+  "Technical model": "Modelo técnico"
+  "The group whose reading the rule narrows.": "El grupo al que la regla restringe lo que lee."
+  "What that group still reads, as an Odoo domain.": "Lo que ese grupo sigue leyendo, como dominio de Odoo."
+  "The safeguards this map turns on. Putting it in force turns these on and every other one off.": "Las salvaguardas que enciende este mapa. Al ponerlo en vigor se encienden estas y se apagan las demás."
+  "Safeguards to turn on or off": "Salvaguardas por encender o apagar"
+  "Safeguards of this map, in force, that Odoo does not hold yet, or that Odoo holds and the map no longer has.": "Salvaguardas de este mapa, en vigor, que Odoo aún no tiene, o que Odoo tiene y el mapa ya no."
+  "Turning safeguards on and off": "Encendiendo y apagando salvaguardas"
+  "Safeguards turned on": "Salvaguardas encendidas"
+  "Safeguards turned off": "Salvaguardas apagadas"
+  "Safeguards to turn on": "Salvaguardas por encender"
+  "Safeguards to turn off": "Salvaguardas por apagar"
+  "Whether its rules are in Odoo now. The map in force decides: change it on the map (Safeguards tab), then put it in force or apply the pending changes.": "Si sus reglas están ahora en Odoo. Lo decide el mapa en vigor: cámbialo en el mapa (pestaña Salvaguardas) y ponlo en vigor o aplica los cambios pendientes."
+  "Safeguards are turned on and off in a map: its Safeguards tab, then Put in force or Apply pending changes.": "Las salvaguardas se encienden y apagan en un mapa: su pestaña Salvaguardas, y luego Poner en vigor o Aplicar cambios pendientes."
+  "Safeguard %s": "Salvaguarda %s"
+  "Safeguard %s is not in this instance": "La salvaguarda %s no existe en esta instancia"
+  "Turned on and off by the map in force: its <strong>Safeguards</strong> tab, then Put in force or Apply pending changes.": "La enciende y apaga el mapa en vigor: su pestaña <strong>Salvaguardas</strong>, y luego Poner en vigor o Aplicar cambios pendientes."
+  "Safeguards to turn on or off: ": "Salvaguardas por encender o apagar: "
+  ". Nothing is written until ": ". No se escribe nada hasta "
+  "The safeguards this map turns on. Putting it in force turns these on and every other one off; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>.": "Las salvaguardas que enciende este mapa. Al ponerlo en vigor se encienden estas y se apagan las demás; en el mapa en vigor, un cambio espera a <strong>Herramientas → Aplicar cambios pendientes</strong>."
+  ". Nothing is written until <strong>Tools → Apply pending changes</strong>.": ". No se escribe nada hasta <strong>Herramientas → Aplicar cambios pendientes</strong>."
+  "Safeguard %(code)s filters otherwise here: %(here)s (the file says %(file)s). The rule of this instance is the one used.": "La salvaguarda %(code)s aquí filtra distinto: %(here)s (el fichero dice %(file)s). Se usa la regla de esta instancia."
+  "Confidential account": "Cuenta confidencial"
+  "Confidential accounts": "Cuentas confidenciales"
+  "See confidential information": "Ver información confidencial"
+  "Reads what the map in force marks confidential: its confidential accounts and contacts, and everything that names them. Whoever does not hold it does not see them.": "Lee lo que el mapa en vigor marca como confidencial: sus cuentas y contactos confidenciales, y todo lo que los nombra. Quien no lo tiene no lo ve."
+  "Account code": "Código de cuenta"
+  "An account code, or how codes start: 629 covers 6290000 and 6291000, also those made later.": "Un código de cuenta, o cómo empiezan los códigos: 629 cubre la 6290000 y la 6291000, también las que se creen después."
+  "Why": "Por qué"
+  "Accounts": "Cuentas"
+  "The accounts of this instance whose code starts so.": "Las cuentas de esta instancia cuyo código empieza así."
+  "Number of accounts": "Número de cuentas"
+  "A code is listed once per map.": "Un código va una sola vez en cada mapa."
+  "An account code has letters, digits, dots and dashes only: %s": "Un código de cuenta solo lleva letras, cifras, puntos y guiones: %s"
+  "Confidential accounts added": "Cuentas confidenciales añadidas"
+  "Confidential accounts taken away": "Cuentas confidenciales quitadas"
+  "Codes whose rules putting in force writes.": "Códigos cuyas reglas se escriben al poner en vigor."
+  "Codes whose rules putting in force takes away.": "Códigos cuyas reglas se quitan al poner en vigor."
+  "Confidential account %s": "Cuenta confidencial %s"
+  "%s is not an account code; it was left out": "%s no es un código de cuenta; se ha dejado fuera"
+  "No account of this instance starts with %s": "Ninguna cuenta de esta instancia empieza por %s"
+  "Accounting is not installed here: the confidential accounts are kept on the map but write no rule.": "Aquí no está instalada la contabilidad: las cuentas confidenciales se quedan en el mapa pero no escriben ninguna regla."
+  "Safeguard %s needs a model or a group that is not installed here: it stays off.": "La salvaguarda %s necesita un modelo o un grupo que aquí no está instalado: se queda apagada."
+  "Application": "Aplicación"
+  "See confidential information": "Ver información confidencial"
+  "Confidential contact": "Contacto confidencial"
+  "Confidential contacts": "Contactos confidenciales"
+  "Contact": "Contacto"
+  "A company or a person without company; a company covers its contacts, also those added later.": "Una empresa o una persona sin empresa; una empresa cubre sus contactos, también los que se añadan después."
+  "Contacts covered": "Contactos cubiertos"
+  "A contact is listed once per map.": "Un contacto va una sola vez en cada mapa."
+  "%s is a company of this database: hiding it would hide its own documents.": "%s es una empresa de esta base de datos: esconderla escondería sus propios documentos."
+  "%s is, or has, a person who logs in: hiding it would hide that person.": "%s es, o tiene, una persona que entra en Odoo: esconderlo escondería a esa persona."
+  "more than one contact has %(key)s %(value)s": "más de un contacto tiene %(key)s %(value)s"
+  "no contact here matches it": "aquí no coincide con ningún contacto"
+  "Accounts only those holding See confidential information read. Putting the map in force writes their rules; a map without any takes them away.": "Cuentas que solo leen quienes tienen Ver información confidencial. Al poner el mapa en vigor se escriben sus reglas; un mapa sin ninguna las quita."
+  "Contacts only those holding See confidential information read, with everything that names them. Putting the map in force writes their rules; a map without any takes them away.": "Contactos que solo leen quienes tienen Ver información confidencial, con todo lo que los nombra. Al poner el mapa en vigor se escriben sus reglas; un mapa sin ninguno las quita."
+  "Confidential information listed": "Información confidencial de la lista"
+  "Confidential accounts and contacts of this map.": "Cuentas y contactos confidenciales de este mapa."
+  "Confidential information to change": "Información confidencial por cambiar"
+  "Confidential information to change:": "Información confidencial por cambiar:"
+  "Confidential accounts and contacts of this map, in force, whose rules Odoo does not hold yet, or that Odoo holds and the map no longer lists.": "Cuentas y contactos confidenciales de este mapa, en vigor, cuyas reglas Odoo aún no tiene, o que Odoo tiene y el mapa ya no lista."
+  "People who see confidential information": "Personas que ven la información confidencial"
+  "People of this map whose profile or extra groups give See confidential information.": "Personas de este mapa cuyo perfil o grupos extra dan Ver información confidencial."
+  "Writing the rules of confidential information": "Escribiendo las reglas de la información confidencial"
+  "Confidential contacts added": "Contactos confidenciales añadidos"
+  "Confidential contacts taken away": "Contactos confidenciales quitados"
+  "Contacts whose rules putting in force writes.": "Contactos cuyas reglas se escriben al poner en vigor."
+  "Contacts whose rules putting in force takes away.": "Contactos cuyas reglas se quitan al poner en vigor."
+  "Confidential contact %s": "Contacto confidencial %s"
+  "Confidential contact %(name)s: %(why)s": "Contacto confidencial %(name)s: %(why)s"
+  "Nobody in this map holds <strong>See confidential information</strong>: in force, nobody would read the confidential information, accounting included.": "Nadie en este mapa tiene <strong>Ver información confidencial</strong>: en vigor, nadie leería la información confidencial, tampoco contabilidad."
+  "Accounts only the people holding <strong>See confidential information</strong> read: the account in the chart and every record that points at one (journal items, entries, analytic lines, journals and their bank account, payments, budgets, what a module installed later brings). For the others the account is not there. A code covers the accounts that start so (629 covers 6290000). Give that group to the profiles that may see them. Putting the map in force writes the rules; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>. <strong>Tools → Count what it hides</strong> says, model by model, what these lists hide.": "Cuentas que solo leen quienes tienen <strong>Ver información confidencial</strong>: la cuenta en el plan y todo registro que apunte a ella (apuntes, asientos, líneas analíticas, diarios y su cuenta bancaria, pagos, presupuestos, lo que traiga un módulo instalado después). Para los demás la cuenta no existe. Un código cubre las cuentas que empiezan así (629 cubre la 6290000). Da ese grupo a los perfiles que pueden verlas. Al poner el mapa en vigor se escriben las reglas; en el mapa en vigor, un cambio espera a <strong>Herramientas → Aplicar cambios pendientes</strong>. <strong>Herramientas → Contar lo que tapa</strong> dice, modelo a modelo, lo que tapan estas listas."
+  "Customers or suppliers only the people holding <strong>See confidential information</strong> read: special financial operations, not the ordinary cycle. Hidden with every record that points at them: the contact, its bank accounts, entries, invoices, payments, orders, opportunities, deliveries, tasks, what a module installed later brings. For the others the contact is not there. A company covers its contacts, also those added later. Putting the map in force writes the rules; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>. <strong>Tools → Count what it hides</strong> says, model by model, what these lists hide.": "Clientes o proveedores que solo leen quienes tienen <strong>Ver información confidencial</strong>: operaciones financieras especiales, no el ciclo ordinario. Se esconden con todo registro que apunte a ellos: el contacto, sus cuentas bancarias, asientos, facturas, pagos, pedidos, oportunidades, albaranes, tareas, lo que traiga un módulo instalado después. Para los demás el contacto no existe. Una empresa cubre sus contactos, también los que se añadan después. Al poner el mapa en vigor se escriben las reglas; en el mapa en vigor, un cambio espera a <strong>Herramientas → Aplicar cambios pendientes</strong>. <strong>Herramientas → Contar lo que tapa</strong> dice, modelo a modelo, lo que tapan estas listas."
+  "Count what it hides": "Contar lo que tapa"
+  "These confidential accounts would hide the company %s: one of its default accounts starts so. List the account codes more precisely.": "Estas cuentas confidenciales taparían la empresa %s: una de sus cuentas por defecto empieza así. Pon los códigos de cuenta con más precisión."
+  "These confidential contacts would hide the company %s of this database.": "Estos contactos confidenciales taparían la empresa %s de esta base de datos."
+  "Rules for holes Odoo leaves open, each one off until a map turns it on. ACL Manager brings some after installing or updating it; make more here, or ask the AI to propose one.": "Reglas para huecos que Odoo deja abiertos, cada una apagada hasta que un mapa la enciende. ACL Manager trae algunas al instalarlo o actualizarlo; crea más aquí, o pide a la IA que proponga una."
+  "On now: to change its model, group or filter, take it away from the map in force and apply the pending changes first.": "Encendida ahora: para cambiar su modelo, grupo o filtro, quítala antes del mapa en vigor y aplica los cambios pendientes."
+  "Sales read only their own orders": "Ventas solo lee sus propios pedidos"
+  "What it does and why": "Qué hace y por qué"
+  "The filter of %s is not an Odoo domain: it must be a list.": "El filtro de %s no es un dominio de Odoo: tiene que ser una lista."
+  "A safeguard ACL Manager brings cannot be deleted: it comes back with each update.": "Una salvaguarda que trae ACL Manager no se puede borrar: vuelve con cada actualización."
+  "Turn the safeguard off first: take it away from the map in force and apply the pending changes.": "Apaga antes la salvaguarda: quítala del mapa en vigor y aplica los cambios pendientes."
+  "%s has no external id: pick a group a module brings, so that a map file can name it.": "%s no tiene id externo: elige un grupo que traiga un módulo, para que un fichero de mapa pueda nombrarlo."
+  "The filter of %(code)s is not an Odoo domain: %(error)s": "El filtro de %(code)s no es un dominio de Odoo: %(error)s"
+  "A safeguard code has lowercase letters, digits and underscores only: %s": "El código de una salvaguarda solo lleva minúsculas, dígitos y guiones bajos: %s"
+  "Give the safeguard %s a name.": "Ponle un nombre a la salvaguarda %s."
+  "Say which group the safeguard %s narrows.": "Di qué grupo restringe la salvaguarda %s."
+  "A safeguard ACL Manager brings cannot be changed: it comes back with each update. Make another one.": "Una salvaguarda que trae ACL Manager no se puede cambiar: vuelve con cada actualización. Crea otra."
+  "The filter of %(code)s does not fit %(model)s: %(error)s": "El filtro de %(code)s no encaja con %(model)s: %(error)s"
+  "Safeguard %(code)s was not made here: %(why)s": "La salvaguarda %(code)s no se ha creado aquí: %(why)s"
+  "Lowercase letters, digits and underscores. It names the safeguard in a map file.": "Minúsculas, dígitos y guiones bajos. Nombra la salvaguarda en un fichero de mapa."
+  "Brought by ACL Manager": "La trae ACL Manager"
+  "ACL Manager brings it and updates it; it cannot be changed nor deleted here.": "ACL Manager la trae y la actualiza; aquí no se puede cambiar ni borrar."
+  "Name given": "Nombre"
+  "What it is called, for a safeguard made here.": "Cómo se llama, en una salvaguarda creada aquí."
+  "What it does and why, for a safeguard made here.": "Qué hace y por qué, en una salvaguarda creada aquí."
+  "The model whose rows the group reads narrowed, such as account.payment.": "El modelo cuyas filas lee el grupo restringidas, como account.payment."
+  "Group external id": "Id externo del grupo"
+  "The group whose reading the rule narrows, by the id its module gives it (sales_team.group_sale_salesman): a map file names it so in any database.": "El grupo cuya lectura restringe la regla, por el id que le da su módulo (sales_team.group_sale_salesman): un fichero de mapa lo nombra así en cualquier base de datos."
+  "The group whose reading the rule narrows. Only a group a module brings: a map file must be able to name it.": "El grupo cuya lectura restringe la regla. Solo un grupo que traiga un módulo: un fichero de mapa tiene que poder nombrarlo."
+  "Say which model the safeguard %s narrows.": "Di qué modelo restringe la salvaguarda %s."
