@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_profile_tree" model="ir.ui.view">
+        <field name="name">acl.profile.tree</field>
+        <field name="model">acl.profile</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name" optional="show"/>
+                <field name="name_source" optional="hide"/>
+                <field name="description" optional="show"/>
+                <field name="map_id" optional="show"/>
+                <field name="member_count" optional="show"/>
+                <field name="group_count" optional="show"/>
+                <field name="extra_count" optional="show"/>
+                <field name="user_ids" widget="many2many_tags" optional="hide"/>
+                <field name="group_ids" widget="many2many_tags" optional="hide"/>
+                <field name="code" optional="hide"/>
+                <field name="selector_count" optional="hide"/>
+                <field name="is_default" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_acl_profile_form" model="ir.ui.view">
+        <field name="name">acl.profile.form</field>
+        <field name="model">acl.profile</field>
+        <field name="arch" type="xml">
+            <form string="Profile">
+                <sheet>
+                    <field name="map_in_force" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('map_in_force', '=', False)]}">This profile belongs to the map in force. What you change here waits until <strong>Apply pending changes</strong> on the map.</div>
+                    <div class="alert alert-info" role="alert" attrs="{'invisible': [('map_in_force', '=', True)]}">This profile belongs to a map that is not in force. What you change here does nothing in Odoo until that map is put in force.</div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_members" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="member_count" widget="statinfo" string="Users"/>
+                        </button>
+                        <button name="action_open_groups" type="object"
+                                class="oe_stat_button" icon="fa-th-large">
+                            <field name="group_count" widget="statinfo" string="Groups"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <div class="o_acl_kind text-muted text-uppercase small">Profile <span class="o_acl_force_chip o_acl_force_on" attrs="{'invisible': [('map_in_force', '=', False)]}">In force</span><span class="o_acl_force_chip o_acl_force_off" attrs="{'invisible': [('map_in_force', '=', True)]}">Not in force</span></div>
+                        <h1><field name="name" placeholder="Profile name"/></h1>
+                    </div>
+                    <group>
+                        <field name="map_id"/>
+                        <field name="name_source"/>
+                        <field name="description" placeholder="What this profile lets people do, and what not: Propose names and descriptions fills it if empty"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="is_default"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="color"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Selectors" name="selectors">
+                            <p class="text-muted">Pick records of a model in other forms without opening that model's menus or form.</p>
+                            <field name="selector_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="model_id"/>
+                                    <field name="block_master_ui"/>
+                                    <field name="active"/>
+                                </tree>
+                                <form string="Selector">
+                                    <div class="o_acl_kind text-muted text-uppercase small">Selector</div>
+                                    <group>
+                                        <field name="model_id"/>
+                                        <field name="block_master_ui"/>
+                                        <field name="active"/>
+                                        <field name="field_whitelist"/>
+                                        <field name="domain_override"/>
+                                        <field name="selector_group_id"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

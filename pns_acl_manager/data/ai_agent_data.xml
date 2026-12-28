@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ai_agent_acl_manager" model="ai.agent">
+        <field name="name">ACL Manager</field>
+        <field name="code">pns_acl_manager</field>
+        <field name="sequence">20</field>
+        <field name="agent_type">inference</field>
+        <field name="origin">module</field>
+        <field name="module_name">pns_acl_manager</field>
+        <field name="default_context_codes">@pns_acl_manager</field>
+        <field name="description">Headless ACL helper. Names each profile with the job of
+its people where a machine named it, and describes it in one sentence where
+the description is empty (Propose names and descriptions). Before a map is put in force,
+words each change made by hand in Odoo as a question in the user's language
+and picks one of the answers the code allows (Ask the agent). Called through
+ai.execution.engine._chat_completion; no Chatboo skills. Wire text providers
+into this agent's provider chain. Baseline knowledge: @pns_acl_manager.</field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_safeguard_tree" model="ir.ui.view">
+        <field name="name">acl.safeguard.tree</field>
+        <field name="model">acl.safeguard</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="enabled"/>
+                <field name="factory" optional="show"/>
+                <field name="available" optional="show"/>
+                <field name="name"/>
+                <field name="model_label" optional="show"/>
+                <field name="description" optional="show"/>
+                <field name="model_name" optional="show"/>
+                <field name="group_name" optional="show"/>
+                <field name="domain" optional="show"/>
+                <field name="rule_ids" widget="many2many_tags" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_acl_safeguard_form" model="ir.ui.view">
+        <field name="name">acl.safeguard.form</field>
+        <field name="model">acl.safeguard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="alert alert-info" role="alert">Turned on and off by the map in force: its <strong>Safeguards</strong> tab, then Put in force or Apply pending changes.</div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('enabled', '=', False)]}">On now: to change its model, group or filter, take it away from the map in force and apply the pending changes first.</div>
+                    <div class="oe_title">
+                        <div class="o_acl_kind text-muted text-uppercase small">Safeguard</div>
+                        <h1 attrs="{'invisible': [('factory', '=', False)]}"><field name="name"/></h1>
+                        <h1 attrs="{'invisible': [('factory', '=', True)]}"><field name="title" placeholder="Sales read only their own orders" attrs="{'required': [('factory', '=', False)]}"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
+                            <field name="model_name" required="1" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
+                            <field name="model_label"/>
+                            <field name="group_id" options="{'no_create': True}" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
+                            <field name="group_ref" required="1" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
+                            <field name="domain" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
+                        </group>
+                        <group>
+                            <field name="enabled"/>
+                            <field name="available"/>
+                            <field name="factory" readonly="1"/>
+                            <field name="rule_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <field name="description" attrs="{'invisible': [('factory', '=', False)]}"/>
+                    <field name="note" placeholder="What it does and why" attrs="{'invisible': [('factory', '=', True)]}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_acl_safeguard" model="ir.actions.act_window">
+        <field name="name">Safeguards</field>
+        <field name="res_model">acl.safeguard</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No safeguards yet</p>
+            <p>Rules for holes Odoo leaves open, each one off until a map turns it on. ACL Manager brings some after installing or updating it; make more here, or ask the AI to propose one.</p>
+        </field>
+    </record>
+</odoo>
