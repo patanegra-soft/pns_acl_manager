@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Before views/res_users_views.xml: the user form must be valid when
+         this module adds its tab. See res.groups._acl_refresh_user_groups_view. -->
+    <function model="res.groups" name="_acl_refresh_user_groups_view"/>
+</odoo>

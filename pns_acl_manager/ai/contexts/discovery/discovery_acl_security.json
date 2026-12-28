@@ -1,0 +1,22 @@
+{
+  "code": "discovery_acl_security",
+  "tipo": "discovery",
+  "target": "acl_security",
+  "priority": 82,
+  "soft_depends": ["acl_diagnosis"],
+  "source_module": "pns_acl_manager",
+  "triggers": [
+    "acl",
+    "acl.map",
+    "acl.profile",
+    "acl.selector",
+    "acl.history",
+    "permission map",
+    "access profile",
+    "access rights",
+    "accesserror",
+    "access error",
+    "selector",
+    "ir.rule"
+  ]
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_profile_member_form" model="ir.ui.view">
+        <field name="name">acl.profile.member.form</field>
+        <field name="model">acl.profile.member</field>
+        <field name="arch" type="xml">
+            <form string="Member">
+                <field name="map_in_force" invisible="1"/>
+                <field name="is_exempt" invisible="1"/>
+                <div class="alert alert-secondary" role="alert" attrs="{'invisible': [('is_exempt', '=', False)]}">This person is exempt (Settings administrator, portal or public): no map changes their groups, so this profile does nothing for them.</div>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('map_in_force', '=', False)]}">Map in force. Moving this person or changing their extra groups waits until <strong>Apply pending changes</strong> on the map.</div>
+                <div class="alert alert-info" role="alert" attrs="{'invisible': [('map_in_force', '=', True)]}">This map is not in force. What you change here does nothing in Odoo until it is put in force.</div>
+                <div class="oe_title">
+                    <div class="o_acl_kind text-muted text-uppercase small">Member <span class="o_acl_force_chip o_acl_force_on" attrs="{'invisible': [('map_in_force', '=', False)]}">In force</span><span class="o_acl_force_chip o_acl_force_off" attrs="{'invisible': [('map_in_force', '=', True)]}">Not in force</span></div>
+                    <h1><field name="user_id" options="{'no_create': True}"/></h1>
+                </div>
+                <group>
+                    <field name="profile_id"/>
+                    <field name="map_id" readonly="1"/>
+                    <field name="extra_group_ids" widget="many2many_tags"/>
+                    <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company" options="{'no_create': True}"/>
+                </group>
+                <p class="text-muted">The profile gives what its people share. Extra groups are what this person holds beyond it. Take one out here to remove it from this person only.</p>
+                <div groups="base.group_multi_company">
+                    <button name="action_another_profile" type="object" icon="fa-plus"
+                            string="Another profile in other companies" class="btn-secondary"/>
+                </div>
+                <p class="text-muted" groups="base.group_multi_company">Companies: where this person works. Putting the map in force writes them as the companies the user may enter, and Odoo hides the rest. Left empty, their companies stay as they are. A different job in another company (Sales here, Accounting there) is <strong>Another profile in other companies</strong>: each profile is then narrowed to its companies, on the models that have a company. What companies share (contacts, products) is not split, and menus show in every company.</p>
+            </form>
+        </field>
+    </record>
+
+    <!-- One more profile of the same person, for other companies. -->
+    <record id="view_acl_profile_member_another" model="ir.ui.view">
+        <field name="name">acl.profile.member.another</field>
+        <field name="model">acl.profile.member</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Another profile in other companies">
+                <p class="text-muted">This person keeps their profile in the map. Here they get one more, for other companies: putting the map in force narrows each profile to its companies.</p>
+                <group>
+                    <field name="user_id" readonly="1" force_save="1"/>
+                    <field name="profile_id" options="{'no_create': True}"
+                           domain="[('map_id', '=', context.get('acl_map_id'))]"/>
+                    <field name="company_ids" widget="many2many_tags" required="1"
+                           options="{'no_create': True}"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- The + of a column: choose the person; the column gives the profile.
+         Only people not in this map yet: inside the map, a card is dragged. -->
+    <record id="view_acl_profile_member_quick_create" model="ir.ui.view">
+        <field name="name">acl.profile.member.quick.create</field>
+        <field name="model">acl.profile.member</field>
+        <field name="arch" type="xml">
+            <form string="Add a person">
+                <group>
+                    <field name="user_id" options="{'no_create': True}"
+                           domain="[('share', '=', False), ('acl_in_map_ids', '!=', context.get('acl_board_map_id'))]"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_acl_profile_member_kanban" model="ir.ui.view">
+        <field name="name">acl.profile.member.kanban</field>
+        <field name="model">acl.profile.member</field>
+        <field name="arch" type="xml">
+            <kanban js_class="acl_board" default_group_by="profile_id"
+                    class="o_kanban_small_column o_acl_board"
+                    group_create="false" quick_create="true"
+                    quick_create_view="pns_acl_manager.view_acl_profile_member_quick_create">
+                <field name="profile_id"/>
+                <field name="user_id"/>
+                <field name="map_id"/>
+                <field name="color"/>
+                <field name="extra_count"/>
+                <field name="company_ids"/>
+                <field name="is_pending"/>
+                <field name="is_hand_changed"/>
+                <field name="is_exempt"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="oe_kanban_details">
+                                <a t-if="!record.is_exempt.raw_value" type="delete" role="button"
+                                   class="o_acl_card_delete float-right float-end text-muted"
+                                   title="Take this person out of the map"><i class="fa fa-trash"/></a>
+                                <strong><field name="user_id"/></strong>
+                                <span t-if="record.is_exempt.raw_value" class="badge badge-secondary bg-secondary float-right float-end" title="No map changes this person's groups">Exempt</span>
+                                <span t-if="record.is_pending.raw_value" class="badge badge-warning bg-warning float-right float-end" title="Changes when the map is put in force again">Pending</span>
+                                <span t-if="record.is_hand_changed.raw_value" class="badge badge-danger bg-danger float-right float-end" title="Changed in Odoo outside ACL Manager">By hand</span>
+                                <div t-if="record.extra_count.raw_value" class="text-muted">
+                                    <i class="fa fa-plus-circle"/>
+                                    <field name="extra_count"/>
+                                    <t t-if="record.extra_count.raw_value === 1">extra group</t>
+                                    <t t-else="">extra groups</t>
+                                </div>
+                                <div groups="base.group_multi_company" t-if="record.company_ids.raw_value.length" class="text-muted">
+                                    <i class="fa fa-building-o"/> <field name="company_ids" widget="many2many_tags"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_acl_profile_member_search" model="ir.ui.view">
+        <field name="name">acl.profile.member.search</field>
+        <field name="model">acl.profile.member</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="profile_id"/>
+                <field name="map_id"/>
+                <!-- The board is one map (its title says which); on the left,
+                     some of its profiles. -->
+                <searchpanel>
+                    <field name="profile_id" select="multi" icon="fa-sitemap" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+</odoo>

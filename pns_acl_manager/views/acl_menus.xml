@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_acl_root"
+              name="ACL Manager"
+              web_icon="pns_acl_manager,static/description/icon.png"
+              sequence="48"
+              groups="base.group_system"/>
+
+    <!-- A map holds everything: profiles, and in each profile its groups
+         and its people. They open from the map, never on their own. -->
+    <menuitem id="menu_acl_maps"
+              name="Permission maps"
+              parent="menu_acl_root"
+              action="action_acl_map"
+              sequence="10"/>
+
+    <menuitem id="menu_acl_safeguard"
+              name="Safeguards"
+              parent="menu_acl_root"
+              action="action_acl_safeguard"
+              sequence="30"/>
+
+    <menuitem id="menu_acl_exempt"
+              name="Exempt users"
+              parent="menu_acl_root"
+              action="action_acl_exempt"
+              sequence="40"/>
+
+    <!-- Then what happened: the history (things are done with it) and the
+         log (only read). The snapshot is a button next to Create in the
+         Permission maps list. -->
+    <menuitem id="menu_acl_history"
+              name="History"
+              parent="menu_acl_root"
+              action="action_acl_history"
+              sequence="50"/>
+
+    <menuitem id="menu_acl_log"
+              name="Log"
+              parent="menu_acl_root"
+              action="action_acl_event"
+              sequence="60"/>
+</odoo>

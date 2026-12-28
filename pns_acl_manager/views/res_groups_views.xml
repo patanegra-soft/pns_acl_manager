@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_groups_form_acl" model="ir.ui.view">
+        <field name="name">res.groups.form.acl</field>
+        <field name="model">res.groups</field>
+        <field name="inherit_id" ref="base.view_groups_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="ACL profiles" name="acl_profiles" groups="base.group_system">
+                    <field name="acl_profile_group_ids" nolabel="1" readonly="1">
+                        <tree>
+                            <field name="map_id"/>
+                            <field name="profile_id"/>
+                            <field name="member_count"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

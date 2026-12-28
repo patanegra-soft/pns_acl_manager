@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_acl" model="ir.ui.view">
+        <field name="name">res.users.form.acl</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="before">
+                <page string="ACL" name="acl_profile" groups="base.group_system">
+                    <field name="acl_exempt_reason" invisible="1"/>
+                    <div class="alert alert-info" role="alert" attrs="{'invisible': [('acl_exempt_reason', '=', False)]}">Exempt: no map changes this person's groups. To bring them under the maps, take away Administration: Settings in Access rights.</div>
+                    <p class="text-muted">Profile in the map in force. Changing it moves the person there; their groups change when that map is put in force again (ACL Manager → Permission maps).</p>
+                    <group>
+                        <field name="acl_exempt_reason" readonly="1" attrs="{'invisible': [('acl_exempt_reason', '=', False)]}"/>
+                        <field name="acl_map_id" readonly="1"/>
+                        <field name="acl_profile_id"
+                               options="{'no_create_edit': True}"
+                               domain="[('map_id.in_force', '=', True)]"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
