@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="ACL Manager assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/css" href="/pns_acl_manager/static/src/css/acl_board.css"/>
+            <script type="text/javascript" src="/pns_acl_manager/static/src/js/acl_tools_v14.js"/>
+            <script type="text/javascript" src="/pns_acl_manager/static/src/js/acl_board_v14.js"/>
+        </xpath>
+    </template>
+</odoo>
