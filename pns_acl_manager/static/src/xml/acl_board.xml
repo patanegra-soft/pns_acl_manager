@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pns_acl_manager.AclBoardRenderer" t-inherit="web.KanbanRenderer" t-inherit-mode="primary">
+        <xpath expr="//t[@t-foreach='this.getGroupsOrRecords()']" position="before">
+            <div t-if="this.props.list.isGrouped and this.board.map" class="o_acl_map_column">
+                <div class="o_acl_kind text-muted text-uppercase small" t-out="this.mapKind"/>
+                <a class="o_acl_map_name" t-on-click="() => this.openMap()" t-out="this.board.map.name"/>
+                <span t-attf-class="o_acl_force_chip {{ this.board.map.in_force ? 'o_acl_force_on' : 'o_acl_force_off' }}"
+                      t-out="this.board.map.state"/>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-foreach='this.getGroupsOrRecords()']" position="after">
+            <div t-if="this.props.list.isGrouped and this.exempt.users.length"
+                 class="o_acl_exempt_column" t-att-title="this.exemptHint">
+                <div class="o_acl_exempt_title" t-out="this.exemptTitle"/>
+                <div t-foreach="this.exempt.users" t-as="user" t-key="user.id"
+                     class="o_acl_exempt_card" t-on-click="() => this.openExempt(user.id)">
+                    <strong t-out="user.name"/>
+                    <div class="text-muted small" t-out="user.reason"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

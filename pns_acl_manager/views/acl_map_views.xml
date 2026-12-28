@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_map_tree" model="ir.ui.view">
+        <field name="name">acl.map.tree</field>
+        <field name="model">acl.map</field>
+        <field name="arch" type="xml">
+            <tree decoration-bf="in_force">
+                <field name="name" optional="show"/>
+                <field name="in_force" invisible="1"/>
+                <field name="force_state" widget="badge" optional="show"
+                       decoration-success="force_state == 'in_force'"
+                       decoration-muted="force_state == 'not_in_force'"/>
+                <field name="pending_state" widget="badge" optional="show"
+                       decoration-warning="pending_state == 'pending'"/>
+                <field name="put_in_force_at" optional="show"/>
+                <field name="profile_count" optional="show"/>
+                <field name="member_count" optional="show"/>
+                <field name="history_id" optional="hide"/>
+                <field name="description" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- The map holds everything: its profiles here; each profile holds
+         its groups and its people. The boards move them, on this map. -->
+    <record id="view_acl_map_form" model="ir.ui.view">
+        <field name="name">acl.map.form</field>
+        <field name="model">acl.map</field>
+        <field name="arch" type="xml">
+            <form string="Permission map">
+                <sheet>
+                    <field name="in_force" invisible="1"/>
+                    <field name="pending_count" invisible="1"/>
+                    <field name="hand_count" invisible="1"/>
+                    <field name="outside_count" invisible="1"/>
+                    <field name="safeguard_pending_count" invisible="1"/>
+                    <field name="confidential_pending_count" invisible="1"/>
+                    <field name="confidential_viewer_count" invisible="1"/>
+                    <field name="confidential_count" invisible="1"/>
+                    <div class="alert alert-info" role="alert" attrs="{'invisible': [('in_force', '=', True)]}">Not in force. What you change in this map, its profiles or its people does nothing in Odoo until <strong>Tools → Put in force</strong>.</div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('in_force', '=', False), ('pending_count', '=', 0)]}">In force, with changes not yet in Odoo: <field name="pending_count" readonly="1" class="oe_inline"/> people. Nothing is written until <strong>Tools → Apply pending changes</strong>.</div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('in_force', '=', False), ('hand_count', '=', 0)]}">Changed by hand in Odoo since this map was put in force: <field name="hand_count" readonly="1" class="oe_inline"/> people. Applying asks about each change first.</div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('in_force', '=', False), ('outside_count', '=', 0)]}">Holding groups outside this map: <field name="outside_count" readonly="1" class="oe_inline"/> people. No profile and no extra group gives them, so putting in force leaves them where they are. <strong>Tools → Apply pending changes</strong> asks about each one.</div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('in_force', '=', False), ('safeguard_pending_count', '=', 0)]}">Safeguards to turn on or off: <field name="safeguard_pending_count" readonly="1" class="oe_inline"/>. Nothing is written until <strong>Tools → Apply pending changes</strong>.</div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('in_force', '=', False), ('confidential_pending_count', '=', 0)]}">Confidential information to change: <field name="confidential_pending_count" readonly="1" class="oe_inline"/>. Nothing is written until <strong>Tools → Apply pending changes</strong>.</div>
+                    <div class="alert alert-success" role="alert" attrs="{'invisible': ['|', '|', '|', '|', '|', ('in_force', '=', False), ('pending_count', '!=', 0), ('hand_count', '!=', 0), ('outside_count', '!=', 0), ('safeguard_pending_count', '!=', 0), ('confidential_pending_count', '!=', 0)]}">In force. Odoo holds what this map says.</div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_members" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="member_count" widget="statinfo" string="Users"/>
+                        </button>
+                        <button name="action_open_groups" type="object"
+                                class="oe_stat_button" icon="fa-th-large"
+                                string="Groups"/>
+                        <button name="action_open_history" type="object"
+                                class="oe_stat_button" icon="fa-history"
+                                string="History"/>
+                    </div>
+                    <div class="oe_title">
+                        <div class="o_acl_kind text-muted text-uppercase small">Permission map <span class="o_acl_force_chip o_acl_force_on" attrs="{'invisible': [('in_force', '=', False)]}">In force</span><span class="o_acl_force_chip o_acl_force_off" attrs="{'invisible': [('in_force', '=', True)]}">Not in force</span></div>
+                        <h1><field name="name" placeholder="Map name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="put_in_force_at"/>
+                        </group>
+                        <group>
+                            <field name="history_id" attrs="{'invisible': [('history_id', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What this map is for"/>
+                    <notebook>
+                        <page string="Profiles" name="profiles">
+                            <p class="text-muted">Each profile holds its groups and its people. Moving a person to another profile gives and takes the groups when the map is put in force. People and groups are added, moved and taken out on the <strong>Users</strong> and <strong>Groups</strong> boards above.</p>
+                            <field name="profile_ids">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="description" optional="show"/>
+                                    <field name="member_count" optional="show"/>
+                                    <field name="group_count" optional="show"/>
+                                    <field name="extra_count" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Safeguards" name="safeguards">
+                            <p class="text-muted">The safeguards this map turns on. Putting it in force turns these on and every other one off; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>.</p>
+                            <field name="safeguard_ids" options="{'no_create': True}">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="model_label"/>
+                                    <field name="available"/>
+                                    <field name="enabled"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Confidential accounts" name="confidential_accounts">
+                            <p class="text-muted">Accounts only the people holding <strong>See confidential information</strong> read: the account in the chart and every record that points at one (journal items, entries, analytic lines, journals and their bank account, payments, budgets, what a module installed later brings). For the others the account is not there. A code covers the accounts that start so (629 covers 6290000). Give that group to the profiles that may see them. Putting the map in force writes the rules; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>. <strong>Tools → Count what it hides</strong> says, model by model, what these lists hide.</p>
+                            <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('confidential_count', '=', 0), ('confidential_viewer_count', '!=', 0)]}">Nobody in this map holds <strong>See confidential information</strong>: in force, nobody would read the confidential information, accounting included.</div>
+                            <field name="confidential_account_ids">
+                                <tree editable="bottom">
+                                    <field name="code"/>
+                                    <field name="note" optional="show"/>
+                                    <field name="account_count" optional="show"/>
+                                    <field name="account_names" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Confidential contacts" name="confidential_contacts">
+                            <p class="text-muted">Customers or suppliers only the people holding <strong>See confidential information</strong> read: special financial operations, not the ordinary cycle. Hidden with every record that points at them: the contact, its bank accounts, entries, invoices, payments, orders, opportunities, deliveries, tasks, what a module installed later brings. For the others the contact is not there. A company covers its contacts, also those added later. Putting the map in force writes the rules; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>. <strong>Tools → Count what it hides</strong> says, model by model, what these lists hide.</p>
+                            <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('confidential_count', '=', 0), ('confidential_viewer_count', '!=', 0)]}">Nobody in this map holds <strong>See confidential information</strong>: in force, nobody would read the confidential information, accounting included.</div>
+                            <field name="confidential_partner_ids">
+                                <tree editable="bottom">
+                                    <field name="partner_id" options="{'no_create': True}"/>
+                                    <field name="note" optional="show"/>
+                                    <field name="contact_count" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_acl_map_search" model="ir.ui.view">
+        <field name="name">acl.map.search</field>
+        <field name="model">acl.map</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="in_force" string="In force" domain="[('in_force', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_acl_map" model="ir.actions.act_window">
+        <field name="name">Permission maps</field>
+        <field name="res_model">acl.map</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No permission maps yet</p>
+            <p>Take a snapshot of what Odoo holds now: it is the first map.</p>
+        </field>
+    </record>
+</odoo>
