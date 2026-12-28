@@ -1,0 +1,9 @@
+docs/_oldversions
+
+# Apps icons under common/static/description/ (*.png, *.svg) must stay tracked.
+# icon.svg = source matrix; icon.png = Apps/UI export. Never gitignore these.
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/

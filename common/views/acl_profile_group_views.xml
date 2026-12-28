@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The + of a column: choose the group; the column gives the profile. -->
+    <record id="view_acl_profile_group_quick_create" model="ir.ui.view">
+        <field name="name">acl.profile.group.quick.create</field>
+        <field name="model">acl.profile.group</field>
+        <field name="arch" type="xml">
+            <form string="Add a group">
+                <group>
+                    <field name="group_id" options="{'no_create': True}"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_acl_profile_group_form" model="ir.ui.view">
+        <field name="name">acl.profile.group.form</field>
+        <field name="model">acl.profile.group</field>
+        <field name="arch" type="xml">
+            <form string="Profile group">
+                <field name="map_in_force" invisible="1"/>
+                <field name="is_selector" invisible="1"/>
+                <field name="is_pending" invisible="1"/>
+                <div class="alert alert-secondary" role="alert" attrs="{'invisible': [('is_selector', '=', False)]}">A selector of this profile made this group and keeps it.</div>
+                <div class="oe_title">
+                    <div class="o_acl_kind text-muted text-uppercase small">Profile group <span class="o_acl_force_chip o_acl_force_on" attrs="{'invisible': [('map_in_force', '=', False)]}">In force</span><span class="o_acl_force_chip o_acl_force_off" attrs="{'invisible': [('map_in_force', '=', True)]}">Not in force</span> <span class="badge badge-warning bg-warning" title="Changes when the map is put in force again" attrs="{'invisible': [('is_pending', '=', False)]}">Pending</span></div>
+                    <h1><field name="group_id" options="{'no_create': True}"/></h1>
+                </div>
+                <group>
+                    <group>
+                        <field name="profile_id"/>
+                        <field name="map_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="member_count"/>
+                        <field name="other_profile_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_acl_profile_group_kanban" model="ir.ui.view">
+        <field name="name">acl.profile.group.kanban</field>
+        <field name="model">acl.profile.group</field>
+        <field name="arch" type="xml">
+            <kanban js_class="acl_board" default_group_by="profile_id"
+                    class="o_kanban_small_column o_acl_board"
+                    group_create="false" quick_create="true"
+                    quick_create_view="pns_acl_manager.view_acl_profile_group_quick_create">
+                <field name="profile_id"/>
+                <field name="group_id"/>
+                <field name="map_id"/>
+                <field name="color"/>
+                <field name="is_selector"/>
+                <field name="is_pending"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="oe_kanban_details">
+                                <a t-if="!record.is_selector.raw_value" type="delete" role="button"
+                                   class="o_acl_card_delete float-right float-end text-muted"
+                                   title="Take this group out of the profile"><i class="fa fa-trash"/></a>
+                                <strong><field name="group_id"/></strong>
+                                <span t-if="record.is_selector.raw_value" class="badge badge-secondary bg-secondary float-right float-end" title="Made by a selector of this profile">Selector</span>
+                                <span t-if="record.is_pending.raw_value" class="badge badge-warning bg-warning float-right float-end" title="Changes when the map is put in force again">Pending</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_acl_profile_group_search" model="ir.ui.view">
+        <field name="name">acl.profile.group.search</field>
+        <field name="model">acl.profile.group</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="group_id"/>
+                <field name="profile_id"/>
+                <field name="map_id"/>
+                <!-- The board is one map (its title says which); on the left,
+                     some of its profiles. -->
+                <searchpanel>
+                    <field name="profile_id" select="multi" icon="fa-sitemap" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+</odoo>
