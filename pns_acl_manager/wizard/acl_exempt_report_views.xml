@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_exempt_report_form" model="ir.ui.view">
+        <field name="name">acl.exempt.report.form</field>
+        <field name="model">acl.exempt.report</field>
+        <field name="arch" type="xml">
+            <form string="Exempt users">
+                <div class="alert alert-info" role="alert">
+                    <p>No map ever changes the groups of these people: putting a map in force passes them by. ACL Manager keeps no list of them; Odoo decides.</p>
+                    <ul class="mb-0">
+                        <li>To make someone exempt, give them <strong>Administration: Settings</strong> in Settings → Users → Access rights.</li>
+                        <li>To bring them back under the maps, take it away and put them in a profile. Their groups change on the next put in force.</li>
+                        <li>Portal and public users are always exempt.</li>
+                    </ul>
+                </div>
+                <field name="user_ids" nolabel="1" readonly="1">
+                    <tree>
+                        <field name="name"/>
+                        <field name="login"/>
+                        <field name="acl_exempt_reason"/>
+                        <field name="active"/>
+                    </tree>
+                </field>
+                <group>
+                    <field name="external_count"/>
+                </group>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_acl_exempt" model="ir.actions.server">
+        <field name="name">Exempt users</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.action_acl_exempt()
+        </field>
+    </record>
+</odoo>

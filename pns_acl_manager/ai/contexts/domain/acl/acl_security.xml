@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<context>
+    <metadata>
+        <code>acl_security</code>
+        <category>domain</category>
+        <description>User permissions with ACL Manager: permission maps, profiles and each person's extra groups, selectors, the history and putting a map in force</description>
+        <author>System</author>
+        <version>3.13</version>
+        <created_at>2026-07-23</created_at>
+        <modified_at>2026-12-28</modified_at>
+        <is_fallback>true</is_fallback>
+    </metadata>
+
+    <domain_knowledge>
+# Access control (PNS ACL Manager)
+
+**Module:** `pns_acl_manager` (agentic, Apache-2.0). Seed agent
+`pns_acl_manager` (inference): names and describes each profile
+(**Propose names and descriptions**: the name only where a machine wrote
+it, the description only where it is empty) and words
+the questions about changes made by hand before a map is put in force
+(**Ask the agent**). Through `ai.execution.engine._chat_completion`; **no
+Chatboo skills**.
+
+ACL Manager does not replace Odoo security. It says who holds which Odoo
+groups, and writes that. Access rows (`ir.model.access`) and record rules
+(`ir.rule`) belong to the groups; ACL Manager never writes them, except the
+pieces of a selector and the rules of the safeguards and of the confidential
+accounts of the map in force.
+
+## The words (one concept, one word: model, field, screen)
+
+- **Permission map** (`acl.map`): the profiles that apply at one time.
+  **One map is in force** (`in_force`); the others wait. Default name:
+  `date_time_database`.
+- **Profile** (`acl.profile`): what some people share, a set of Odoo
+  groups. A group may be in several profiles of the same map. Its name
+  (`name`) is the job of its people; `name_source` says who named it, and
+  the agent never renames one a person wrote. Its description
+  (`description`) is one sentence with what it lets people do, and what
+  not.
+- **Member** (`acl.profile.member`): a person in **one** profile of a map,
+  with their **extra groups** (`extra_group_ids`): what that person holds
+  beyond the profile. A person's groups = profile + extra groups. Their
+  companies (`company_ids`) are the companies they work in: putting the map
+  in force writes them as the user's `company_ids`; empty keeps theirs.
+  A person may sit in one profile per company (each with its companies, no
+  company in two): putting in force writes rules (named `ACL Companies: ` plus the model)
+  that narrow each profile to its companies on models with `company_id`.
+- **Profile group** (`acl.profile.group`): one group in one profile.
+- **Safeguard** (`acl.safeguard`): an optional rule for a hole Odoo leaves
+  open, off until a map turns it on. A map lists the safeguards it turns
+  on (`acl.map.safeguard_ids`), as it lists its profiles; putting it in
+  force turns those on and every other one off. On, it narrows what one
+  group reads in one model; every other group reading that model is left
+  as it was (one rule for everybody that only cuts, never widens). Off, its
+  rules go. A safeguard is a row (`model_name`,
+  `group_ref` = the group's external id, `domain`): ACL Manager brings some
+  (`factory`, not changed nor deleted), and a person makes more; to propose
+  one, create an `acl.safeguard` with `code`, `title`, `note`, `model_name`,
+  `group_ref` and `domain`. One whose model or group is not installed is not
+  available. First one brought: sales users read only customer payments.
+- **Confidential account** (`acl.confidential.account`): an account code,
+  or how codes start (`629` covers `6290000`), listed on a map
+  (`acl.map.confidential_account_ids`). Putting the map in force writes one
+  rule for everybody per model that holds an account, read from the fields
+  installed: whoever does not hold **See confidential information**
+  (`pns_acl_manager.group_confidential`) does not read those accounts in
+  the chart nor any record that points at one. For them the account is not
+  there; ordinary banks do not belong in the list (their payments would
+  go). A list that would hide a company of the database is refused.
+  *Tools → Count what it hides* says, model by model, how many rows go,
+  and putting the map in force shows it before the last button. Nothing
+  of the count is kept on the map.
+  The group goes in the profiles that may read them. Exempt users get it
+  by hand.
+- **Confidential contact** (`acl.confidential.partner`): a company (with
+  its contacts, also later ones) or a person without company, listed on a
+  map (`acl.map.confidential_partner_ids`): special financial operations,
+  not the ordinary cycle. Same key, **See confidential information**:
+  whoever does not hold it does not read the contact nor any record that
+  points at it, on every model installed (a module installed later
+  included). A company of the database or a contact who logs in cannot be
+  listed. A rule hides the record, not a copy of the name typed elsewhere.
+- **Selector** (`acl.selector`): pick records of a model in other forms
+  without its menus or form. It makes its own group and read access row,
+  and a rule only when it has a domain (without one it adds no limit and
+  takes none away). Its readable fields are the only ones a person who
+  reads the model only through selectors reads, groups by or exports;
+  filtering by another field still works (pickers need it).
+- **History** (`acl.history`): what Odoo held right before a map was put in
+  force: every internal user's groups (exempt included, for reference),
+  groups, access rows and rules made by hand. **Never changed nor
+  deleted.**
+- **Log** (`acl.event`): only the fact (map copied onto map, map put in
+  force, person moved).
+- **Exempt** (`exempt`): Settings administrators, superuser, portal and
+  public users. No map ever changes their groups.
+
+## Invariants
+
+1. One map in force. Changes touch one map; nothing reaches Odoo until a
+   map is put in force (**Put in force**, or **Apply pending changes** on
+   the map in force).
+2. Putting in force first copies what Odoo holds to the history, then
+   writes everyone at once.
+3. One profile per person per map.
+4. A difference of one or two groups is an **extra group**, never a new
+   profile.
+5. What Odoo gives every internal user is not managed.
+6. Exempt users are never rewritten. Why each one is:
+   `res.users.acl_exempt_reason`.
+7. Settings-only (`base.group_system`).
+8. Removed, do not propose: roles, undo, scan, `acl.change`, `acl.grant`,
+   dated maps.
+
+## Changes made by hand
+
+Before a map is put in force, groups changed in Odoo outside ACL Manager
+are listed as cases: **gained**, **lost**, **not in the map** (a new
+person) and **archived**. So are groups people of the map hold that no
+profile and no extra group gives (**outside the map**, one case per group):
+kept as extra groups or taken away. A map never leaves a group unseen. The code fixes the answers each case allows; the
+agent writes the question and why in the user's language and picks one of
+those answers, never another.
+
+## Taking a permission away
+
+- From **one person**: remove the group from their extra groups.
+- From **everybody in a profile**: remove the group from the profile.
+- If the profile gives it and only one person must lose it, take it out of
+  the profile and add it to the extra groups of the people who keep it.
+
+Say which of the three it is and who else is affected.
+
+## Chatboo / MCP
+
+Work on a map that is not in force via `safe_plan_request`: create a map,
+a profile with `group_ids`, a member (a person already in another profile
+of that map moves). **Putting in force is a button**, never imitated by
+writing groups on `res.users`. A change to the map in force is pending
+until **Apply pending changes**.
+
+Read field names from `_fields`; do not invent aliases:
+
+```python
+models = [m['model'] for m in find_models('acl')]
+field_names = sorted(env['acl.map']._fields)
+```
+    </domain_knowledge>
+</context>

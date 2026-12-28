@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_force_wizard_form" model="ir.ui.view">
+        <field name="name">acl.force.wizard.form</field>
+        <field name="model">acl.force.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Put in force">
+                <field name="step" invisible="1"/>
+                <field name="applying" invisible="1"/>
+                <div class="o_pns_preview_lead"><strong>Nothing has been written yet.</strong> Putting in force first copies what Odoo holds now to the history, then writes everything at once: if anything fails, nobody changes.</div>
+                <group>
+                    <group>
+                        <field name="map_id"/>
+                        <field name="previous_id" attrs="{'invisible': [('previous_id', '=', False)]}"/>
+                    </group>
+                    <group>
+                        <field name="case_count" attrs="{'invisible': [('step', '!=', 'hand')]}"/>
+                        <field name="user_count" attrs="{'invisible': [('step', '!=', 'plan')]}"/>
+                    </group>
+                </group>
+                <div attrs="{'invisible': [('step', '!=', 'hand')]}">
+                    <p class="text-muted">Changed in Odoo by hand since the map in force was last put in force, and the map you are putting in force does not agree; and groups people hold that no profile or extra group of the map gives (outside the map). Each case has its own answers. The proposal keeps what Odoo holds, except outside the map, where nothing is marked and you pick; Ask the agent words each case in your language and may propose another answer. Answers that keep something change this map.</p>
+                    <field name="agent_note" readonly="1" attrs="{'invisible': [('agent_note', '=', False)]}"/>
+                    <field name="case_ids" nolabel="1">
+                        <tree editable="bottom" create="false" delete="false">
+                            <field name="sequence" invisible="1"/>
+                            <field name="kind"/>
+                            <field name="user_id" attrs="{'invisible': [('kind', '=', 'outside')]}"/>
+                            <field name="user_ids" widget="many2many_tags" attrs="{'invisible': [('kind', '!=', 'outside')]}"/>
+                            <field name="group_id"/>
+                            <field name="question"/>
+                            <field name="reason"/>
+                            <field name="choice_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="proposed_by"/>
+                        </tree>
+                    </field>
+                </div>
+                <div attrs="{'invisible': [('step', '!=', 'plan')]}">
+                    <field name="safeguard_on_count" invisible="1"/>
+                    <field name="safeguard_off_count" invisible="1"/>
+                    <group attrs="{'invisible': [('safeguard_on_count', '=', 0), ('safeguard_off_count', '=', 0)]}">
+                        <field name="safeguard_on_ids" widget="many2many_tags" attrs="{'invisible': [('safeguard_on_count', '=', 0)]}"/>
+                        <field name="safeguard_off_ids" widget="many2many_tags" attrs="{'invisible': [('safeguard_off_count', '=', 0)]}"/>
+                    </group>
+                    <group attrs="{'invisible': [('confidential_added', '=', False), ('confidential_removed', '=', False), ('confidential_partners_added', '=', False), ('confidential_partners_removed', '=', False)]}">
+                        <field name="confidential_added" attrs="{'invisible': [('confidential_added', '=', False)]}"/>
+                        <field name="confidential_removed" attrs="{'invisible': [('confidential_removed', '=', False)]}"/>
+                        <field name="confidential_partners_added" attrs="{'invisible': [('confidential_partners_added', '=', False)]}"/>
+                        <field name="confidential_partners_removed" attrs="{'invisible': [('confidential_partners_removed', '=', False)]}"/>
+                    </group>
+                    <div class="text-muted" attrs="{'invisible': [('company_rule_count', '=', 0)]}">
+                        People in one profile per company: on <field name="company_rule_count" class="oe_inline" readonly="1"/> models with a company, each profile reaches only its companies and the rows without one. What companies share (contacts, products) is not split.
+                    </div>
+                    <field name="hidden_count" invisible="1"/>
+                    <div attrs="{'invisible': [('hidden_count', '=', 0)]}">
+                        <p class="text-muted">What the confidential lists hide from whoever lacks <strong>See confidential information</strong>, model by model. Look for configuration (taxes, fiscal positions, stock locations): Odoo computes with the rows the person reads.</p>
+                        <field name="hidden_ids" nolabel="1">
+                            <tree>
+                                <field name="kind"/>
+                                <field name="name"/>
+                                <field name="model" optional="hide"/>
+                                <field name="count"/>
+                            </tree>
+                        </field>
+                    </div>
+                    <div class="text-muted" attrs="{'invisible': [('user_count', '!=', 0)]}">Nobody's permissions change.</div>
+                    <field name="line_ids" nolabel="1" attrs="{'invisible': [('user_count', '=', 0)]}">
+                        <tree>
+                            <field name="user_id"/>
+                            <field name="added_group_ids" widget="many2many_tags"/>
+                            <field name="removed_group_ids" widget="many2many_tags"/>
+                            <field name="added_company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
+                            <field name="removed_company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
+                        </tree>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_next" type="object" string="Use these answers"
+                            class="btn-primary" icon="fa-arrow-right"
+                            attrs="{'invisible': [('step', '!=', 'hand')]}"/>
+                    <button name="action_ask_agent" type="object" string="Ask the agent"
+                            class="btn-secondary" icon="fa-magic"
+                            attrs="{'invisible': [('step', '!=', 'hand')]}"/>
+                    <button name="action_confirm" type="object" string="Put in force"
+                            class="btn-primary" icon="fa-bolt"
+                            attrs="{'invisible': [('step', '!=', 'plan')]}"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Where the progress dialog of the count goes back to. -->
+    <record id="action_acl_force_reopen" model="ir.actions.server">
+        <field name="name">Back to put in force</field>
+        <field name="model_id" ref="model_acl_force_wizard"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model._reopen_last()
+        </field>
+    </record>
+</odoo>

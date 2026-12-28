@@ -1,0 +1,23 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_acl_map_system,acl.map system,model_acl_map,base.group_system,1,1,1,1
+access_acl_profile_system,acl.profile system,model_acl_profile,base.group_system,1,1,1,1
+access_acl_profile_member_system,acl.profile.member system,model_acl_profile_member,base.group_system,1,1,1,1
+access_acl_profile_group_system,acl.profile.group system,model_acl_profile_group,base.group_system,1,1,1,1
+access_acl_selector_system,acl.selector system,model_acl_selector,base.group_system,1,1,1,1
+access_acl_history_system,acl.history system,model_acl_history,base.group_system,1,0,0,0
+access_acl_event_system,acl.event system,model_acl_event,base.group_system,1,0,0,0
+access_acl_snapshot_wizard_system,acl.snapshot.wizard system,model_acl_snapshot_wizard,base.group_system,1,1,1,1
+access_acl_snapshot_wizard_line_system,acl.snapshot.wizard.line system,model_acl_snapshot_wizard_line,base.group_system,1,1,1,1
+access_acl_force_wizard_system,acl.force.wizard system,model_acl_force_wizard,base.group_system,1,1,1,1
+access_acl_force_case_system,acl.force.case system,model_acl_force_case,base.group_system,1,1,1,1
+access_acl_force_option_system,acl.force.option system,model_acl_force_option,base.group_system,1,1,1,1
+access_acl_force_line_system,acl.force.line system,model_acl_force_line,base.group_system,1,1,1,1
+access_acl_force_hidden_system,acl.force.hidden system,model_acl_force_hidden,base.group_system,1,1,1,1
+access_acl_copy_wizard_system,acl.copy.wizard system,model_acl_copy_wizard,base.group_system,1,1,1,1
+access_acl_copy_missing_system,acl.copy.missing system,model_acl_copy_missing,base.group_system,1,1,1,1
+access_acl_tools_wizard_system,acl.tools.wizard system,model_acl_tools_wizard,base.group_system,1,1,1,1
+access_acl_map_import_wizard_system,acl.map.import.wizard system,model_acl_map_import_wizard,base.group_system,1,1,1,1
+access_acl_exempt_report_system,acl.exempt.report system,model_acl_exempt_report,base.group_system,1,1,1,1
+access_acl_safeguard_system,acl.safeguard system,model_acl_safeguard,base.group_system,1,1,1,1
+access_acl_confidential_account_system,acl.confidential.account system,model_acl_confidential_account,base.group_system,1,1,1,1
+access_acl_confidential_partner_system,acl.confidential.partner system,model_acl_confidential_partner,base.group_system,1,1,1,1
