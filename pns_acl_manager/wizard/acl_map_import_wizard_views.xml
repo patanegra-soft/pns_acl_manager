@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_map_import_wizard_form" model="ir.ui.view">
+        <field name="name">acl.map.import.wizard.form</field>
+        <field name="model">acl.map.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import a map">
+                <group>
+                    <field name="json_filename" invisible="1"/>
+                    <field name="json_file" filename="json_filename"/>
+                </group>
+                <div class="text-muted">A map, or a history record, exported from this or another instance. It arrives as a new map, not in force. Nothing else is written: people are found by their login, groups a module brings by their technical id, groups made by hand by their name. What is not here is left out and said.</div>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary" icon="fa-upload"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_acl_map_import_wizard_result_form" model="ir.ui.view">
+        <field name="name">acl.map.import.wizard.result.form</field>
+        <field name="model">acl.map.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import result">
+                <group>
+                    <field name="result_status" readonly="1"/>
+                    <field name="map_id" readonly="1"/>
+                    <field name="result_created"/>
+                    <field name="result_skipped"/>
+                </group>
+                <group string="Created" attrs="{'invisible': [('result_created_names', '=', False)]}">
+                    <field name="result_created_names" nolabel="1" readonly="1"/>
+                </group>
+                <group string="Left out" attrs="{'invisible': [('result_skipped_names', '=', False)]}">
+                    <field name="result_skipped_names" nolabel="1" readonly="1"/>
+                </group>
+                <group string="Warnings" attrs="{'invisible': [('result_warnings', '=', False)]}">
+                    <field name="result_warnings" nolabel="1" readonly="1"/>
+                </group>
+                <group string="Errors" attrs="{'invisible': [('result_errors', '=', False)]}">
+                    <field name="result_errors" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_open_map" type="object" string="Open the map"
+                            class="btn-primary"
+                            attrs="{'invisible': [('map_id', '=', False)]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_acl_map_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import a map</field>
+        <field name="res_model">acl.map.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_acl_map_import_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,96 @@
+/* Boards: a profile column title may hold two lines
+   (the suggestion, then the name in brackets). */
+.o_acl_board .o_kanban_group:not(.o_column_folded) .o_kanban_header_title {
+    height: auto;
+    min-height: 50px;
+}
+.o_acl_board .o_kanban_group:not(.o_column_folded) .o_kanban_header .o_column_title {
+    white-space: pre-line;
+    line-height: 1.25;
+    padding: 4px 0;
+}
+
+/* Exempt users: a column of the board that only reads. Its own classes, so
+   cards cannot be dragged into it or out of it. */
+.o_acl_exempt_column {
+    flex: 0 0 auto;
+    width: 300px;
+    padding: 0 16px;
+    opacity: 0.75;
+}
+.o_acl_exempt_column .o_acl_exempt_title {
+    padding: 12px 0 8px;
+    font-size: 1.1em;
+}
+.o_acl_exempt_column .o_acl_exempt_card {
+    cursor: pointer;
+    background: #f3f3f3;
+    border: 1px dashed #bbb;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+/* Log: one chip per kind of event, its colours set by acl.event. */
+.o_acl_chip {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+/* Board cards: a bin to take the card out, seen when the pointer is over
+   the card (a touch screen always shows it). */
+.o_acl_board .o_acl_card_delete {
+    margin-inline-start: 6px;
+    opacity: 0;
+}
+.o_acl_board .o_kanban_record:hover .o_acl_card_delete,
+.o_acl_board .o_acl_card_delete:focus {
+    opacity: 1;
+}
+@media (hover: none) {
+    .o_acl_board .o_acl_card_delete {
+        opacity: 1;
+    }
+}
+
+/* In force or not: a chip on the forms and on the first column of a board.
+   Green only when in force. */
+.o_acl_force_chip {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+    vertical-align: middle;
+    white-space: nowrap;
+    margin-inline-start: 8px;
+}
+.o_acl_force_on {
+    background: #28a745;
+    color: #fff;
+}
+.o_acl_force_off {
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+/* Boards: the first column says which map, and whether it is in force. */
+.o_acl_map_column {
+    flex: 0 0 auto;
+    width: 200px;
+    padding: 12px 16px;
+}
+.o_acl_map_column .o_acl_map_name {
+    display: block;
+    margin: 4px 0 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    word-break: break-word;
+}
+.o_acl_map_column .o_acl_force_chip {
+    margin-inline-start: 0;
+}

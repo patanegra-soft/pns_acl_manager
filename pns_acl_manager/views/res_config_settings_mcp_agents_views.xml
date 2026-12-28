@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Agentic protocol piece 2: owned Settings entry (Agent Protocol link). -->
+    <record id="res_config_settings_view_form_acl_manager_mcp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.acl.manager.mcp.agents</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="pns_ai_mcp.res_config_settings_view_form_mcp"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='mcp_internal_agents']" position="inside">
+                <setting id="mcp_agent_acl_manager" string="ACL Manager"
+                         help="Headless ACL helper: names profiles and words the questions about changes made by hand (pns_acl_manager · inference · code pns_acl_manager). Use Configuration for providers, contexts and skills.">
+                    <div class="content-group">
+                        <h3 class="text-muted mt8 mb8 h5">Agent Protocol</h3>
+                        <button name="action_open_module_agent" type="object"
+                                string="Configuration" class="btn-link" icon="fa-external-link"
+                                context="{'agent_code': 'pns_acl_manager'}"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
