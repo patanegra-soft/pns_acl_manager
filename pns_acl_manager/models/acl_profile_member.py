@@ -94,7 +94,8 @@ class AclProfileMember(models.Model):
         string='Exempt',
         compute='_compute_flags',
         help='No map changes this person\'s groups (Settings administrator, '
-             'portal or public): the profile here does nothing.',
+             'portal or public), except See confidential information, which '
+             'follows the profile here.',
     )
     is_pending = fields.Boolean(
         string='Pending',

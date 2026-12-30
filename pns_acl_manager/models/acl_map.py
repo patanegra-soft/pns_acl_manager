@@ -18,7 +18,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 
 from odoo.addons.pns_base.utils.compat import USER_GROUPS_FIELD
 
-from ..utils import acl_state, clustering, company_rules
+from ..utils import acl_state, clustering, company_rules, confidential, map_original
 
 _logger = logging.getLogger(__name__)
 
@@ -106,6 +106,22 @@ class AclMap(models.Model):
              'and groups of each profile when the map was last put in force. '
              'The rules by company are written from it.',
     )
+    original_json = fields.Text(
+        string='Original',
+        readonly=True,
+        copy=False,
+        help='What the map held when it was last put in force or accepted. '
+             'Against it the map tells what changed since, and goes back.',
+    )
+    copied_json = fields.Text(
+        string='Last copied', readonly=True, copy=False,
+        help='What the map held right after something was copied onto it. If '
+             'it still holds that, there is nothing of anybody to save before '
+             'the next copy.',
+    )
+    original_at = fields.Datetime(
+        string='Original from', readonly=True, copy=False,
+    )
     safeguard_ids = fields.Many2many(
         'acl.safeguard', 'acl_map_safeguard_rel', 'map_id', 'safeguard_id',
         string='Safeguards',
@@ -129,6 +145,12 @@ class AclMap(models.Model):
         help='Contacts only those holding See confidential information read, '
              'with everything that names them. Putting the map in force '
              'writes their rules; a map without any takes them away.',
+    )
+    confidential_strict = fields.Boolean(
+        string='Strict with exempt users',
+        help='Off: an exempt person (Settings administrator) in no profile '
+             'of the map keeps See confidential information. On: only a '
+             'profile of the map gives it.',
     )
     confidential_count = fields.Integer(
         string='Confidential information listed', compute='_compute_counts',
@@ -269,6 +291,7 @@ class AclMap(models.Model):
                     _('Map "%s" created') % acl_map.name,
                     acl_map=acl_map,
                 )
+        maps._keep_original()
         return maps
 
     def copy(self, default=None):
@@ -284,6 +307,7 @@ class AclMap(models.Model):
             'description': default.get('description', self.description) or False,
         })
         self._copy_onto(target)
+        target._keep_original()
         self.env['acl.event']._log(
             'copy',
             _('"%(source)s" copied onto "%(target)s"') % {
@@ -321,6 +345,108 @@ class AclMap(models.Model):
         for acl_map in self:
             acl_map.display_name = acl_map._label()
 
+    # ── The original, and what changed since ────────────────────────────
+
+    def _keep_original(self):
+        """What the map holds now becomes its original."""
+        now = fields.Datetime.now()
+        for acl_map in self:
+            acl_map.sudo().write({
+                'original_json': json.dumps(map_original.take(acl_map)),
+                'original_at': now,
+            })
+
+    def _original(self):
+        """The original as a dict, or None: a map edited before originals
+        were kept has none until it is applied."""
+        self.ensure_one()
+        try:
+            return json.loads(self.sudo().original_json or 'null')
+        except ValueError:
+            return None
+
+    def _original_changes(self):
+        """What undoing the changes would do, one sentence each."""
+        self.ensure_one()
+        original = self._original()
+        return map_original.changes(self, original) if original else []
+
+    def _save_before_copy(self):
+        """Another map with what this one holds, before something is copied
+        onto it. None when nothing would be lost: it is empty, it is as its
+        original (undoing goes back there), or it is a copy nobody edited."""
+        self.ensure_one()
+        held = map_original.take(self)
+        if not any(held.values()):
+            return self.browse()
+        kept = [self.sudo().original_json, self.sudo().copied_json]
+        if held in [json.loads(text) for text in kept if text]:
+            return self.browse()
+        when = fields.Datetime.context_timestamp(self, fields.Datetime.now())
+        return self.copy({
+            'name': _('%(map)s (before copying, %(when)s)') % {
+                'map': self.name, 'when': when.strftime('%Y-%m-%d %H:%M'),
+            },
+        })
+
+    def _keep_copied(self):
+        self.ensure_one()
+        self.sudo().copied_json = json.dumps(map_original.take(self))
+
+    def _discard_changes(self):
+        """The map holds its original again. Only the map is written."""
+        self.ensure_one()
+        self._check_admin()
+        original = self._original()
+        if not original:
+            raise UserError(_('This map has no original to go back to.'))
+        count = len(map_original.changes(self, original))
+        map_original.restore(self, original)
+        # A profile made again is another record: the original names it anew.
+        self.sudo().original_json = json.dumps(map_original.take(self))
+        self.env['acl.event']._log(
+            'discard',
+            _('Changes of "%(map)s" undone (%(count)s)') % {
+                'map': self.name, 'count': count,
+            },
+            acl_map=self,
+        )
+
+    def _accept_changes(self):
+        """A map that is not in force: what it holds is its original. One in
+        force is settled by applying it."""
+        self.ensure_one()
+        self._check_admin()
+        if self.in_force:
+            raise UserError(_('The map in force is accepted by applying its pending changes.'))
+        self._keep_original()
+        self.env['acl.event']._log(
+            'accept', _('Changes of "%s" accepted') % self.name, acl_map=self,
+        )
+
+    def _join_original(self, profile, user):
+        """A person Odoo put in a profile by itself: not an edit."""
+        self.ensure_one()
+        original = self._original()
+        if original:
+            map_original.add_member(original, profile.id, user.id)
+            self.sudo().original_json = json.dumps(original)
+
+    @api.model
+    def _keep_missing_originals(self):
+        """Maps made before originals were kept: what they hold now is their
+        original, unless it is the map in force with changes waiting (nobody
+        knows what it held before them)."""
+        for acl_map in self.search([('original_json', '=', False)]):
+            if acl_map.in_force and any((
+                acl_map._pending_user_ids(),
+                *acl_map._safeguard_changes(),
+                *acl_map._confidential_changes(),
+                *acl_map._confidential_partner_changes(),
+            )):
+                continue
+            acl_map._keep_original()
+
     # ── Groups and people ───────────────────────────────────────────────
 
     @api.model
@@ -342,6 +468,33 @@ class AclMap(models.Model):
             ('id', '!=', SUPERUSER_ID),
         ])
         return users.filtered(lambda u: not u._acl_is_exempt())
+
+    def _planned_key(self):
+        """``[(user, current ids, new ids)]`` for the exempt people whose key
+        (*See confidential information*) is not what this map says. Nothing
+        else of theirs is touched: the key alone follows the map, so the map
+        is the one place that says who reads the confidential information.
+        In no profile of the map they keep what they hold, unless the map is
+        strict with them: then nobody gives them the key and they lose it.
+        Nothing is written."""
+        self.ensure_one()
+        key = self.env.ref(confidential.GROUP_XMLID, raise_if_not_found=False)
+        if not key:
+            return []
+        Users = self.env['res.users']
+        wanted = self._wanted()
+        plan = []
+        domain = [('share', '=', False), ('id', '!=', SUPERUSER_ID)]
+        if not self.confidential_strict:
+            domain.append(('id', 'in', self.member_ids.mapped('user_id').ids))
+        for user in Users.sudo().search(domain).filtered(lambda u: u._acl_is_exempt()):
+            current = set(user[USER_GROUPS_FIELD].ids)
+            wants = key.id in wanted.get(user.id, set())
+            if wants == (key.id in Users._acl_groups_closure(current)):
+                continue
+            new_ids = current | {key.id} if wants else current - {key.id}
+            plan.append((user, current, new_ids))
+        return plan
 
     @api.model
     def _held(self, user):
@@ -447,23 +600,10 @@ class AclMap(models.Model):
         self.ensure_one()
         if not self.in_force:
             return set()
-        Users = self.env['res.users']
-        floor = self._floor_group_ids()
-        applied = self._applied()
-        managed = self._managed_before()
-        wanted = self._wanted()
         wanted_companies = self._wanted_companies()
         applied_companies = self._applied_companies()
-        pending = set()
+        pending = set(self._pending_groups())
         for user in self._users_to_manage():
-            base = applied.get(user.id, set())
-            # What stays brings back what it implies, as Odoo does on write:
-            # the same count as the plan of Put in force.
-            after = Users._acl_groups_closure(
-                (base - managed) | wanted.get(user.id, set()),
-            ) - floor
-            if after != base:
-                pending.add(user.id)
             companies = wanted_companies.get(user.id)
             if companies and companies != applied_companies.get(
                 user.id, set(user.company_ids.ids),
@@ -475,7 +615,72 @@ class AclMap(models.Model):
         for uid in set(wanted_split) | set(applied_split):
             if wanted_split.get(uid) != applied_split.get(uid):
                 pending.add(uid)
+        # An exempt person whose key is not what the map says.
+        pending.update(user.id for user, _cur, _new in self._planned_key())
         return pending
+
+    def _pending_groups(self):
+        """``{user_id: (group ids to get, group ids to lose)}`` if this map
+        were put in force again, from what it left last time."""
+        self.ensure_one()
+        Users = self.env['res.users']
+        floor = self._floor_group_ids()
+        applied = self._applied()
+        managed = self._managed_before()
+        wanted = self._wanted()
+        out = {}
+        for user in self._users_to_manage():
+            base = applied.get(user.id, set())
+            # What stays brings back what it implies, as Odoo does on write:
+            # the same count as the plan of Put in force.
+            after = Users._acl_groups_closure(
+                (base - managed) | wanted.get(user.id, set()),
+            ) - floor
+            if after != base:
+                out[user.id] = (after - base, base - after)
+        return out
+
+    def _pending_lines(self):
+        """What is pending on the map in force, one sentence each."""
+        self.ensure_one()
+        if not self.in_force:
+            return []
+        Users = self.env['res.users'].sudo().with_context(active_test=False)
+        closure = Users._acl_groups_closure
+        groups = self._pending_groups()
+        for user, current, new_ids in self._planned_key():
+            before, after = closure(current), closure(new_ids)
+            groups[user.id] = (after - before, before - after)
+        lines = []
+
+        def names(ids):
+            picks = self.env['res.groups'].sudo().browse(sorted(Users._acl_groups_choices(ids)))
+            return ', '.join(picks.mapped('full_name'))
+
+        for user in Users.browse(sorted(self._pending_user_ids())).sorted('name'):
+            gets, loses = groups.get(user.id, (set(), set()))
+            if gets:
+                lines.append(_('%(user)s would get: %(groups)s') % {
+                    'user': user.name, 'groups': names(gets),
+                })
+            if loses:
+                lines.append(_('%(user)s would lose: %(groups)s') % {
+                    'user': user.name, 'groups': names(loses),
+                })
+            if not gets and not loses:
+                lines.append(_('%s would work in other companies') % user.name)
+        turned_on, turned_off = self._safeguard_changes()
+        lines += [_('Safeguard "%s" would be turned on') % s.name for s in turned_on]
+        lines += [_('Safeguard "%s" would be turned off') % s.name for s in turned_off]
+        codes, gone_codes = self._confidential_changes()
+        partners, gone_partners = self._confidential_partner_changes()
+        hidden = [_('Account %s') % code for code in codes]
+        hidden += [_('Contact %s') % p.sudo().display_name for p in partners]
+        shown = [_('Account %s') % code for code in gone_codes]
+        shown += [_('Contact %s') % p.sudo().display_name for p in gone_partners]
+        lines += [_('%s would become confidential') % name for name in hidden]
+        lines += [_('%s would stop being confidential') % name for name in shown]
+        return lines
 
     def _outside(self, managed=None):
         """``{group_id: set(user ids)}``: groups members hold that no profile
@@ -535,7 +740,7 @@ class AclMap(models.Model):
             new_ids -= set(force_remove.get(user.id, ())) - want
             if Users._acl_groups_closure(new_ids) != Users._acl_groups_closure(current):
                 plan.append((user, current, new_ids))
-        return plan
+        return plan + self._planned_key()
 
     def _apply_to_odoo(self, previous_managed=None, force_remove=None, job=None):
         """Write each person's groups. ``[(user, added, removed)]`` as read
@@ -804,6 +1009,7 @@ class AclMap(models.Model):
         if job:
             job.step(92, _('Keeping what each person holds now'))
         self._store_applied()
+        self._keep_original()
         self._apply_company_rules(job=job)
         if job:
             job.step(95, _('Turning safeguards on and off'))
@@ -1026,6 +1232,7 @@ class AclMap(models.Model):
             raise UserError(_('A map cannot be copied onto itself.'))
         target._clear()
         target.safeguard_ids = [(6, 0, self.safeguard_ids.ids)]
+        target.confidential_strict = self.confidential_strict
         target.confidential_account_ids = [(5, 0, 0)] + [
             (0, 0, {'code': row.code, 'note': row.note})
             for row in self.confidential_account_ids
@@ -1091,20 +1298,34 @@ class AclMap(models.Model):
         self.ensure_one()
         self._check_admin()
         from odoo.addons.pns_acl_manager.utils import map_io
+        return self._download(
+            'acl_map', map_io.export_map(self), _('Export a map'),
+            _('Map "%s" exported.') % self.name, _('Map "%s" exported') % self.name,
+        )
+
+    def action_export_restrictions(self):
+        """Download its safeguards and confidential lists, without its
+        profiles."""
+        self.ensure_one()
+        self._check_admin()
+        from odoo.addons.pns_acl_manager.utils import map_io
+        said = _('Restrictions of "%s" exported') % self.name
+        return self._download(
+            'acl_restrictions', map_io.export_restrictions(self),
+            _('Export restrictions'), said, said,
+        )
+
+    def _download(self, kind, data, title, summary, event):
         from odoo.addons.pns_base.utils import portable_io
         filename = portable_io.build_export_filename(
-            self.env, 'acl_map', 'json', tag=self.name,
+            self.env, kind, 'json', tag=self.name,
         )
-        attachment = portable_io.write_json_attachment(
-            self.env, filename, map_io.export_map(self),
-        )
-        self.env['acl.event']._log(
-            'export', _('Map "%s" exported') % self.name, acl_map=self,
-        )
+        attachment = portable_io.write_json_attachment(self.env, filename, data)
+        self.env['acl.event']._log('export', event, acl_map=self)
         return portable_io.open_export_wizard(
             self.env,
-            dialog_title=_('Export a map'),
-            summary_text=_('Map "%s" exported.') % self.name,
+            dialog_title=title,
+            summary_text=summary,
             count=1,
             attachment=attachment,
         )
@@ -1193,12 +1414,14 @@ def board_action(model, acl_map, title, empty, hint, profile=None):
 def expand_profiles(records, profiles, domain, order=None):
     """Every profile of the map on a board is a column, even with nobody in it:
     it is where cards are dragged. The left panel picks the map, then may pick
-    some of its profiles."""
+    some of its profiles. Always in the order of the profiles: an empty one
+    does not go last."""
     map_ids = set(profiles.mapped('map_id').ids) | ids_of(domain, 'map_id')
     if not map_ids:
         return profiles
-    found = profiles | profiles.search(
-        [('map_id', 'in', list(map_ids))], order=order,
+    found = profiles.search(
+        ['|', ('id', 'in', profiles.ids), ('map_id', 'in', list(map_ids))],
+        order=order,
     )
     picked = ids_of(domain, 'profile_id')
     if picked:

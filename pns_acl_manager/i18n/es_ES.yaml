@@ -8,6 +8,110 @@ module: pns_acl_manager
 # from this file + the scanned #: bindings.
 
 messages:
+  'Last copied': 'Lo último copiado'
+  'What the map held right after something was copied onto it. If it still holds that, there is nothing of anybody to save before the next copy.': 'Lo que tenía el mapa justo después de copiarle algo encima. Si sigue igual, no hay trabajo de nadie que guardar antes de la siguiente copia.'
+  '%(map)s (before copying, %(when)s)': '%(map)s (antes de copiar, %(when)s)'
+  '%(user)s would get: %(groups)s': '%(user)s recibiría: %(groups)s'
+  '%(user)s would lose: %(groups)s': '%(user)s perdería: %(groups)s'
+  '%s would work in other companies': '%s trabajaría en otras empresas'
+  'Safeguard "%s" would be turned on': 'La salvaguarda «%s» se activaría'
+  'Safeguard "%s" would be turned off': 'La salvaguarda «%s» se quitaría'
+  '%s would become confidential': '%s pasaría a ser confidencial'
+  '%s would stop being confidential': '%s dejaría de ser confidencial'
+  'Copied': 'Copiado'
+  'Copied onto "%s"': 'Copiado sobre «%s»'
+  'What this map held is saved in another map': 'Lo que tenía este mapa queda guardado en otro mapa'
+  'Pending: Odoo holds something else now. If you apply it': 'Pendiente: Odoo tiene ahora otra cosa. Si lo aplicas'
+  'Nothing is pending: Odoo already holds what this map gives.': 'No queda nada pendiente: Odoo ya tiene lo que da este mapa.'
+  'This record is from before 3.0.70 and does not have the map: its profiles cannot come back with their names. They are made again by joining people who held nearly the same, and each one is named after the categories of its groups.': 'Este registro es anterior a la 3.0.70 y no lleva el mapa: sus perfiles no pueden volver con sus nombres. Se rehacen juntando a quienes tenían casi lo mismo, y cada uno se llama como las categorías de sus grupos.'
+  'The profiles are made again by joining people who held nearly the same, with other names. To get them as they were, choose the map put in force.': 'Los perfiles se rehacen juntando a quienes tenían casi lo mismo, con otros nombres. Para tenerlos como estaban, elige el mapa que se puso en vigor.'
+  'The record is what Odoo held right before that moment. What changed in Odoo since then comes out as pending on the map in force.': 'El registro es lo que Odoo tenía justo antes de ese momento. Lo que haya cambiado en Odoo desde entonces saldrá como pendiente en el mapa en vigor.'
+  'The map chosen is emptied and gets what is copied. If it has changes not kept anywhere, they are saved first in another map. Nothing reaches Odoo until a map is put in force.': 'El mapa elegido se vacía y recibe lo que se copia. Si tiene cambios que no están guardados en ningún sitio, antes se guardan en otro mapa. Nada llega a Odoo hasta que un mapa se pone en vigor.'
+  'Export restrictions': 'Exportar restricciones'
+  'Import restrictions': 'Importar restricciones'
+  'Import restrictions onto a map': 'Importar restricciones sobre un mapa'
+  'Export restrictions: download only its safeguards, confidential accounts and confidential contacts, without profiles, groups or people.': 'Exportar restricciones: descarga solo sus salvaguardas, cuentas confidenciales y contactos confidenciales, sin perfiles, grupos ni personas.'
+  'Import restrictions: bring those three from a file onto this map. Its profiles, groups and people stay as they are.': 'Importar restricciones: trae esas tres cosas de un fichero a este mapa. Sus perfiles, grupos y personas quedan como están.'
+  'This file has restrictions only, no profiles. Open the map that gets them: Tools, Import restrictions.': 'Este fichero solo tiene restricciones, sin perfiles. Abre el mapa que las recibe: Herramientas, Importar restricciones.'
+  'This file has no restrictions: choose one exported with Export restrictions, a map or a history record.': 'Este fichero no tiene restricciones: elige uno sacado con Exportar restricciones, un mapa o un registro del histórico.'
+  'Restrictions imported onto "%s"': 'Restricciones importadas sobre «%s»'
+  'Restrictions of "%s" exported': 'Restricciones de «%s» exportadas'
+  'Take out what the file does not have': 'Quitar lo que el fichero no tiene'
+  'Off: what the file has is added to the map and nothing is taken out. On: the map ends with the restrictions of the file and no other.': 'Sin marcar: lo del fichero se añade al mapa y no se quita nada. Marcado: el mapa queda con las restricciones del fichero y ninguna más.'
+  'Choose the JSON file.': 'Elige el fichero JSON.'
+  'Result': 'Resultado'
+  'Details': 'Detalles'
+  'Added to the map': 'Añadido al mapa'
+  'Taken out of the map': 'Quitado del mapa'
+  'Safeguards made in this database': 'Salvaguardas creadas en esta base'
+  'The map already had it: nothing changed.': 'El mapa ya lo tenía: no ha cambiado nada.'
+  'This map gets the safeguards, confidential accounts and confidential contacts of the file. Its profiles, groups and people stay as they are. The file may have only restrictions, or be a whole map or a history record: the rest of it is not read.': 'Este mapa recibe las salvaguardas, cuentas confidenciales y contactos confidenciales del fichero. Sus perfiles, grupos y personas quedan como están. El fichero puede tener solo restricciones, o ser un mapa entero o un registro del histórico: lo demás no se lee.'
+  'Who may see confidential information does not travel: each profile of this map says it.': 'Quién puede ver la información confidencial no viaja: lo dice cada perfil de este mapa.'
+  'This map is in force: what changed waits here until you apply the pending changes.': 'Este mapa está en vigor: lo que ha cambiado espera aquí hasta que apliques los cambios pendientes.'
+  'Cancel pending changes': 'Cancelar cambios pendientes'
+  'Discard changes': 'Descartar cambios'
+  'Accept changes': 'Dar por bueno'
+  'Cancel pending changes: the map goes back to how it was when it was last applied. First it lists what would be undone.': 'Cancelar cambios pendientes: el mapa vuelve a como estaba la última vez que se aplicó. Antes enseña lo que se va a deshacer.'
+  'Cancel pending changes: available from the next time this map is applied. What it held before these changes was not kept.': 'Cancelar cambios pendientes: disponible a partir de la próxima vez que se aplique este mapa. No se guardó cómo estaba antes de estos cambios.'
+  'Discard changes: the map goes back to its original. First it lists what would be undone.': 'Descartar cambios: el mapa vuelve a su original. Antes enseña lo que se va a deshacer.'
+  'Accept changes: the map as it is now becomes its original, the point Discard changes comes back to.': 'Dar por bueno: el mapa tal como está ahora pasa a ser su original, el punto al que vuelve Descartar cambios.'
+  'Copy onto a map: a new map, or one that exists, gets the map put in force then, or what Odoo held right before. To go back to it, put that map in force.': 'Copiar sobre un mapa: un mapa nuevo, o uno que ya existe, recibe el mapa que se puso en vigor entonces, o lo que Odoo tenía justo antes. Para volver a ello, pon ese mapa en vigor.'
+  'What Odoo held right before a map was put in force, and that map with its profiles. Nobody changes or deletes it. To go back to either: <strong>Tools → Copy onto a map</strong>, then put that map in force.': 'Lo que Odoo tenía justo antes de poner un mapa en vigor, y ese mapa con sus perfiles. Nadie lo cambia ni lo borra. Para volver a cualquiera de los dos: <strong>Herramientas → Copiar sobre un mapa</strong> y luego pon ese mapa en vigor.'
+  'Each time a map is put in force, what Odoo held right before and the map itself are kept here. Nobody changes or deletes it.': 'Cada vez que se pone un mapa en vigor, aquí quedan lo que Odoo tenía justo antes y el propio mapa. Nadie lo cambia ni lo borra.'
+  'The map goes back to how it was when it was last applied. All of this is undone at once. Nobody''s permissions in Odoo change: these changes had not reached Odoo.': 'El mapa vuelve a como estaba la última vez que se aplicó. Todo esto se deshace de una vez. Los permisos de nadie cambian en Odoo: estos cambios aún no habían llegado.'
+  'The map goes back to its original. All of this is undone at once. Nobody''s permissions in Odoo change: this map is not in force.': 'El mapa vuelve a su original. Todo esto se deshace de una vez. Los permisos de nadie cambian en Odoo: este mapa no está en vigor.'
+  'The map as it is now becomes its original: from here on, Discard changes comes back to this point. It could no longer undo this:': 'El mapa tal como está ahora pasa a ser su original: a partir de aquí, Descartar cambios vuelve a este punto. Ya no se podría deshacer esto:'
+  'Changes of a map': 'Cambios de un mapa'
+  'Changes of a map since its original': 'Cambios de un mapa desde su original'
+  'Changes': 'Cambios'
+  'Original from': 'Original del'
+  'Original': 'Mapa original'
+  'Has an original': 'Tiene original'
+  'Changes since the original': 'Cambios desde el original'
+  'What the map held when it was last put in force or accepted. Against it the map tells what changed since, and goes back.': 'Lo que tenía el mapa cuando se puso en vigor o se dio por bueno por última vez. Con ello el mapa dice qué ha cambiado desde entonces, y vuelve atrás.'
+  'Undo the changes': 'Deshacer los cambios'
+  'Accept the changes': 'Dar por buenos los cambios'
+  'What to do': 'Qué hacer'
+  'Map when the list was shown': 'Mapa cuando se enseñó la lista'
+  'If somebody edits the map meanwhile, nothing is done: the list shown would not be what is undone.': 'Si alguien edita el mapa mientras tanto, no se hace nada: la lista enseñada no sería lo que se deshace.'
+  'This map has no changes to undo.': 'Este mapa no tiene cambios que deshacer.'
+  'This map has no original to go back to.': 'Este mapa no tiene un original al que volver.'
+  'The map was edited after this list was shown. Close it and open it again to see what would be undone now.': 'El mapa se editó después de enseñar esta lista. Ciérrala y ábrela otra vez para ver qué se desharía ahora.'
+  'The map in force is accepted by applying its pending changes.': 'El mapa en vigor se da por bueno aplicando sus cambios pendientes.'
+  'Changes of "%(map)s" undone (%(count)s)': 'Cambios de «%(map)s» deshechos (%(count)s)'
+  'Changes of "%s" accepted': 'Cambios de «%s» dados por buenos'
+  'Changes undone': 'Cambios deshechos'
+  'Changes accepted': 'Cambios dados por buenos'
+  'The map': 'El mapa'
+  'The map put in force, with its profiles, as it was then. Records from before 3.0.70 do not have it.': 'El mapa que se puso en vigor, con sus perfiles, como estaba entonces. Los registros anteriores a la 3.0.70 no lo tienen.'
+  'The history has the map': 'El histórico tiene el mapa'
+  'The map put in force, with its profiles': 'El mapa que se puso en vigor, con sus perfiles'
+  'What Odoo held right before': 'Lo que Odoo tenía justo antes'
+  'What to copy': 'Qué copiar'
+  'The map as it was put in force then; what no longer exists in Odoo is left out. Or what each person held right before, to undo that put in force: its profiles are made again by joining people who held nearly the same.': 'El mapa como se puso en vigor entonces; lo que ya no existe en Odoo se queda fuera. O lo que tenía cada persona justo antes, para deshacer aquella puesta en vigor: los perfiles se vuelven a hacer juntando a quienes tenían casi lo mismo.'
+  'Profile "%s" comes back, with its groups': 'El perfil «%s» vuelve, con sus grupos'
+  'Profile "%(profile)s" gives again: %(groups)s': 'El perfil «%(profile)s» vuelve a dar: %(groups)s'
+  'Profile "%(profile)s" no longer gives: %(groups)s': 'El perfil «%(profile)s» deja de dar: %(groups)s'
+  'New users join profile "%s" again': 'Los usuarios nuevos vuelven a entrar en el perfil «%s»'
+  'New users no longer join profile "%s"': 'Los usuarios nuevos dejan de entrar en el perfil «%s»'
+  'Selector of %(model)s comes back to profile "%(profile)s"': 'El selector de %(model)s vuelve al perfil «%(profile)s»'
+  'Selector of %(model)s leaves profile "%(profile)s"': 'El selector de %(model)s sale del perfil «%(profile)s»'
+  'Selector of %(model)s in profile "%(profile)s" goes back to how it was': 'El selector de %(model)s en el perfil «%(profile)s» vuelve a como estaba'
+  'Profile "%s" goes away: it was added': 'El perfil «%s» desaparece: se había añadido'
+  'Safeguard "%s" is on again in the map': 'La salvaguarda «%s» vuelve a estar puesta en el mapa'
+  'Safeguard "%s" is off again in the map': 'La salvaguarda «%s» vuelve a estar quitada en el mapa'
+  'Account %s': 'La cuenta %s'
+  'Contact %s': 'El contacto %s'
+  '%s is confidential again': '%s vuelve a la lista confidencial'
+  '%s is no longer confidential': '%s sale de la lista confidencial'
+  '%(user)s leaves the map: they were added to %(profile)s': '%(user)s sale del mapa: se había añadido a %(profile)s'
+  '%(user)s comes back to the map, in %(profile)s': '%(user)s vuelve al mapa, en %(profile)s'
+  '%(user)s goes back from %(now)s to %(before)s': '%(user)s vuelve de %(now)s a %(before)s'
+  '%(user)s has these extra groups again: %(groups)s': '%(user)s vuelve a tener estos grupos extra: %(groups)s'
+  '%(user)s no longer has these extra groups: %(groups)s': '%(user)s deja de tener estos grupos extra: %(groups)s'
+  '%(user)s works again in: %(companies)s': '%(user)s vuelve a trabajar en: %(companies)s'
+  'as Odoo has them': 'las que tenga en Odoo'
+  '%s has their extra groups in the profile they were in': '%s vuelve a tener sus grupos extra en el perfil donde estaban'
   'Users · %s': 'Usuarios · %s'
   'Groups · %s': 'Grupos · %s'
   'extra group': 'grupo extra'
@@ -94,7 +198,6 @@ messages:
   '%s (in force)': '%s (en vigor)'
   '%s holds groups the map manages but is in no profile of the map. Where should they go?': '%s tiene grupos que el mapa gestiona pero no está en ningún perfil del mapa. ¿Dónde va?'
   '%s is archived and still in the map.': '%s está archivado y sigue en el mapa.'
-  '%s is exempt here: no map changes them': '%s es exento aquí: ningún mapa le cambia'
   '%s profiles': '%s perfiles'
   '(made again: %s)': '(hechos de nuevo: %s)'
   ? '<strong>Nothing has been written yet.</strong> Putting in force first copies what Odoo holds now to the history, then writes everything at once: if anything fails, nobody changes.'
@@ -156,7 +259,6 @@ messages:
   Copy history: Copiar histórico
   Copy map: Copiar mapa
   Copy onto a map: Copiar sobre un mapa
-  'Copy onto a map: a new map, or one that exists, gets what Odoo held then. To go back to it, put that map in force.': 'Copiar sobre un mapa: un mapa nuevo, o uno que ya existe, recibe lo que Odoo tenía entonces. Para volver a ello, pon ese mapa en vigor.'
   'Copy: this map onto a new map or onto another one.': 'Copiar: este mapa sobre un mapa nuevo o sobre otro.'
   Copying what Odoo holds to the history: Copiando al histórico lo que Odoo tiene
   Created: Creado
@@ -170,7 +272,6 @@ messages:
   : Cada perfil tiene sus grupos y sus personas. Mover a una persona a otro perfil le da y le quita los grupos cuando el mapa se pone en vigor. Las personas y los grupos se añaden, se mueven y se quitan en los tableros <strong>Usuarios</strong> y <strong>Grupos</strong>, arriba.
   ? 'Each row is a profile: people who hold nearly the same, and what they all share. What one of them holds beyond it stays with that person as an extra group, so the map takes nothing away from anybody. Exempt users are left out. Change Differences allowed and group again for fewer or more profiles.'
   : 'Cada fila es un perfil: personas que tienen casi lo mismo, y lo que todas comparten. Lo que una tenga de más se queda con esa persona como grupo extra, así que el mapa no quita nada a nadie. Los exentos se dejan fuera. Cambia Diferencias permitidas y vuelve a agrupar para tener menos o más perfiles.'
-  Each time a map is put in force, what Odoo held right before is kept here. Nobody changes or deletes it.: Cada vez que un mapa se pone en vigor, aquí se guarda lo que Odoo tenía justo antes. Nadie lo cambia ni lo borra.
   ? 'Empty: a new map. A map chosen here is emptied and gets what is copied; if it is in force, the copy is pending until it is put in force again.'
   : 'Vacío: un mapa nuevo. El mapa elegido aquí se vacía y recibe lo copiado; si está en vigor, la copia queda pendiente hasta volver a ponerlo en vigor.'
   Errors: Errores
@@ -292,12 +393,17 @@ messages:
   'Maps that have this person in a profile. The + of the Users board offers only who is not in its map yet.': 'Mapas que tienen a esta persona en un perfil. El + del tablero Usuarios solo ofrece a quien aún no está en su mapa.'
   No groups in this map yet: Aún no hay grupos en este mapa
   No history yet: Aún no hay histórico
-  No map changes this person's groups: Ningún mapa cambia los grupos de esta persona
-  'No map changes this person''s groups (Settings administrator, portal or public): the profile here does nothing.': 'Ningún mapa cambia los grupos de esta persona (administrador de Ajustes, portal o público): el perfil aquí no hace nada.'
-  'No map ever changes the groups of an exempt person. Odoo decides it: Administration: Settings, or the user type.': 'Ningún mapa cambia nunca los grupos de una persona exenta. Lo decide Odoo: Administración: Ajustes, o el tipo de usuario.'
-  ? 'No map ever changes the groups of these people: putting a map in force passes them by. ACL Manager keeps no list of them; Odoo decides.'
-  : 'Ningún mapa cambia nunca los grupos de estas personas: poner un mapa en vigor las deja como están. El Gestor ACL no guarda una lista de ellas; lo decide Odoo.'
+  No map changes this person's groups, except See confidential information: Ningún mapa cambia los grupos de esta persona, salvo Ver información confidencial
+  'No map changes this person''s groups (Settings administrator, portal or public), except See confidential information, which follows the profile here.': 'Ningún mapa cambia los grupos de esta persona (administrador de Ajustes, portal o público), salvo Ver información confidencial, que sigue al perfil de aquí.'
+  'No map changes the groups of an exempt person, except See confidential information: it follows their profile in the map in force; in no profile they keep it, unless the map is strict with exempt users. Odoo decides who is exempt: Administration: Settings, or the user type.': 'Ningún mapa cambia los grupos de una persona exenta, salvo Ver información confidencial: sigue a su perfil en el mapa en vigor; fuera de todo perfil la conserva, salvo que el mapa sea estricto con los exentos. Quién es exento lo decide Odoo: Administración: Ajustes, o el tipo de usuario.'
+  ? 'No map changes the groups of these people: putting a map in force passes them by, except See confidential information, which follows their profile when they are in one; in no profile they keep it, unless the map is strict with exempt users. ACL Manager keeps no list of them; Odoo decides.'
+  : 'Ningún mapa cambia los grupos de estas personas: poner un mapa en vigor las deja como están, salvo Ver información confidencial, que sigue a su perfil cuando están en uno; fuera de todo perfil la conservan, salvo que el mapa sea estricto con los exentos. El Gestor ACL no guarda una lista de ellas; lo decide Odoo.'
   No permission maps yet: Aún no hay mapas de permisos
+  Strict with exempt users: Estricto con los exentos
+  'Off: an exempt person (Settings administrator) in no profile of the map keeps See confidential information. On: only a profile of the map gives it.': 'Desmarcado: una persona exenta (administrador de Ajustes) que no está en ningún perfil del mapa conserva Ver información confidencial. Marcado: solo la da un perfil del mapa.'
+  The map is strict with exempt users again: El mapa vuelve a ser estricto con los exentos
+  The map is no longer strict with exempt users: El mapa deja de ser estricto con los exentos
+  Drag to change the order of the profiles: Arrastra para cambiar el orden de los perfiles
   Nobody in this map yet: Aún no hay nadie en este mapa
   Nobody logs in as %s in this instance: Nadie entra como %s en esta instancia
   Nobody's permissions change.: No cambia el permiso de nadie.
@@ -307,7 +413,7 @@ messages:
   Not in the map: Fuera del mapa
   Nothing to copy.: No hay nada que copiar.
   Number of extra groups: Número de grupos extra
-  Odoo decides who is exempt. It is changed in Settings → Users → Access rights, not here.: Odoo decide quién es exento. Se cambia en Ajustes → Usuarios → Permisos de acceso, no aquí.
+  'Odoo decides who is exempt, in Settings → Users → Access rights. Drag a card onto a profile to put the person in it: only See confidential information follows the profile.': 'Odoo decide quién es exento, en Ajustes → Usuarios → Permisos de acceso. Arrastra una tarjeta a un perfil para meter a la persona: solo Ver información confidencial sigue al perfil.'
   Odoo groups every member of this profile gets when its map is put in force.: Grupos de Odoo que recibe cada miembro de este perfil cuando su mapa se pone en vigor.
   Only administrators change permissions.: Solo los administradores cambian permisos.
   Only one map can be in force.: Solo un mapa puede estar en vigor.
@@ -398,7 +504,6 @@ messages:
   The history is never deleted.: El histórico nunca se borra.
   The history record of the form Tools was opened from.: El registro del histórico de la ficha desde la que se abrió Herramientas.
   The map Odoo follows. Only one map is in force; it changes when another one is put in force.: El mapa que sigue Odoo. Solo un mapa está en vigor; cambia cuando se pone otro en vigor.
-  The map chosen is emptied and gets what is copied. Nothing reaches Odoo until a map is put in force.: El mapa elegido se vacía y recibe lo copiado. Nada llega a Odoo hasta poner un mapa en vigor.
   The map has no profile yet.: El mapa aún no tiene perfiles.
   The map in force cannot be deleted. Put another map in force first.: El mapa en vigor no se puede borrar. Pon antes otro mapa en vigor.
   The map in force was edited and this person changes when it is put in force again.: El mapa en vigor se editó y esta persona cambia cuando se vuelva a poner en vigor.
@@ -410,8 +515,8 @@ messages:
   The snapshot is gone. Take it again.: La instantánea ya no está. Hazla otra vez.
   This file is neither a permission map nor a history record.: Este fichero no es un mapa de permisos ni un registro del histórico.
   This map is not in force. What you change here does nothing in Odoo until it is put in force.: Este mapa no está en vigor. Lo que cambies aquí no hace nada en Odoo hasta ponerlo en vigor.
-  ? 'This person is exempt (Settings administrator, portal or public): no map changes their groups, so this profile does nothing for them.'
-  : 'Esta persona es exenta (administrador de Ajustes, portal o público): ningún mapa cambia sus grupos, así que este perfil no hace nada para ella.'
+  ? 'This person is exempt (Settings administrator, portal or public): no map changes their groups, except See confidential information, which follows this profile.'
+  : 'Esta persona es exenta (administrador de Ajustes, portal o público): ningún mapa cambia sus grupos, salvo Ver información confidencial, que sigue a este perfil.'
   'This person''s groups in Odoo are not what the map in force left them: somebody changed them outside ACL Manager.': 'Los grupos de esta persona en Odoo no son los que le dejó el mapa en vigor: alguien los cambió fuera del Gestor ACL.'
   This person's profile in the map in force. Changing it moves them; their groups change on the next put in force.: El perfil de esta persona en el mapa en vigor. Cambiarlo la mueve; sus grupos cambian en la siguiente puesta en vigor.
   ? This profile belongs to a map that is not in force. What you change here does nothing in Odoo until that map is put in force.
@@ -427,8 +532,6 @@ messages:
   Use these answers: Usar estas respuestas
   Users: Usuarios
   Warnings: Avisos
-  ? 'What Odoo held right before a map was put in force. Nobody changes or deletes it. To go back to it: <strong>Tools → Copy onto a map</strong>, then put that map in force.'
-  : 'Lo que Odoo tenía justo antes de poner un mapa en vigor. Nadie lo cambia ni lo borra. Para volver a ello: <strong>Herramientas → Copiar sobre un mapa</strong> y luego pon ese mapa en vigor.'
   ? What each managed person held right after this map was last put in force. Against it the map tells what was changed by hand since.
   : Lo que cada persona gestionada tenía justo después de la última puesta en vigor de este mapa. Con eso el mapa sabe qué se ha cambiado a mano desde entonces.
   What every person of this profile holds. Groups that come along with another one are left out.: Lo que tiene cada persona de este perfil. Se dejan fuera los grupos que vienen con otro.

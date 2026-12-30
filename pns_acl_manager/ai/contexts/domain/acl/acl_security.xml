@@ -5,7 +5,7 @@
         <category>domain</category>
         <description>User permissions with ACL Manager: permission maps, profiles and each person's extra groups, selectors, the history and putting a map in force</description>
         <author>System</author>
-        <version>3.13</version>
+        <version>3.18</version>
         <created_at>2026-07-23</created_at>
         <modified_at>2026-12-28</modified_at>
         <is_fallback>true</is_fallback>
@@ -72,8 +72,8 @@ accounts of the map in force.
   *Tools → Count what it hides* says, model by model, how many rows go,
   and putting the map in force shows it before the last button. Nothing
   of the count is kept on the map.
-  The group goes in the profiles that may read them. Exempt users get it
-  by hand.
+  The group goes in the profiles that may read them. It follows the
+  profile for everybody in the map, exempt people included.
 - **Confidential contact** (`acl.confidential.partner`): a company (with
   its contacts, also later ones) or a person without company, listed on a
   map (`acl.map.confidential_partner_ids`): special financial operations,
@@ -90,12 +90,26 @@ accounts of the map in force.
   filtering by another field still works (pickers need it).
 - **History** (`acl.history`): what Odoo held right before a map was put in
   force: every internal user's groups (exempt included, for reference),
-  groups, access rows and rules made by hand. **Never changed nor
-  deleted.**
+  groups, access rows and rules made by hand; and that map, with its
+  profiles. **Never changed nor deleted.**
+- **Original** (`acl.map.original_json`): what a map held when it was last
+  applied, made or accepted. Against it Tools says what changed and undoes
+  it: **Cancel pending changes** (in force), **Discard changes** (not in
+  force); **Accept changes** makes what it holds now the original. Only the
+  map is written.
+- **Restrictions** of a map: its safeguards, confidential accounts and
+  confidential contacts. Tools of any map exports them alone and imports
+  them onto it, without touching profiles; they are added unless asked to
+  take out the rest.
 - **Log** (`acl.event`): only the fact (map copied onto map, map put in
   force, person moved).
 - **Exempt** (`exempt`): Settings administrators, superuser, portal and
-  public users. No map ever changes their groups.
+  public users. No map changes their groups, except **See confidential
+  information**: an exempt person in a profile of the map gets it or loses
+  it as that profile says. An exempt person in no profile keeps it if
+  they hold it, unless the map is **Strict with exempt users**
+  (`acl.map.confidential_strict`, off by default): then putting it in force
+  takes it away. On the Users board their cards are dragged onto a profile.
 
 ## Invariants
 
@@ -108,10 +122,13 @@ accounts of the map in force.
 4. A difference of one or two groups is an **extra group**, never a new
    profile.
 5. What Odoo gives every internal user is not managed.
-6. Exempt users are never rewritten. Why each one is:
-   `res.users.acl_exempt_reason`.
+6. Exempt users are never rewritten, except the key **See confidential
+   information**: it follows their profile, and in no profile it stays
+   unless the map is strict with exempt users. Why
+   each one is exempt: `res.users.acl_exempt_reason`.
 7. Settings-only (`base.group_system`).
-8. Removed, do not propose: roles, undo, scan, `acl.change`, `acl.grant`,
+8. Removed, do not propose: roles, undoing a put in force (copy its
+   history onto a map and put that in force), scan, `acl.change`, `acl.grant`,
    dated maps.
 
 ## Changes made by hand

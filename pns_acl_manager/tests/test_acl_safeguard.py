@@ -3,12 +3,15 @@
 # Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
 """Safeguards: off by default; on narrows one group, the others keep all."""
 
+import base64
+import json
 from unittest.mock import patch
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.pns_acl_manager.models import acl_safeguard
+from odoo.addons.pns_acl_manager.utils import map_io
 from odoo.addons.pns_base.utils.compat import USER_GROUPS_FIELD
 
 
@@ -277,3 +280,119 @@ class TestAclSafeguard(TransactionCase):
         imported = map_io.Importer(self.env).run(data)
         self.assertFalse(self.Safeguard.search([('code', '=', 'acme_own')]))
         self.assertTrue(any('acme_own' in w for w in imported.warnings))
+
+
+@tagged('post_install', '-at_install', 'pns_acl_manager')
+class TestAclRestrictions(TransactionCase):
+    """Safeguards and confidential lists travel without the profiles."""
+
+    def setUp(self):
+        super().setUp()
+        suffix = self.env.cr.dbname
+        Partner = self.env['res.partner'].sudo()
+        self.acme = Partner.create({
+            'name': 'ACME Inversiones Ejemplo SL', 'is_company': True, 'ref': 'ACL-RES-1',
+        })
+        self.other = Partner.create({
+            'name': 'ACME Fondos Ejemplo SL', 'is_company': True, 'ref': 'ACL-RES-2',
+        })
+        self.on, self.off = [
+            self.env['acl.safeguard'].create({
+                'code': code,
+                'title': code,
+                'model_name': 'res.partner.category',
+                'group_ref': 'base.group_user',
+                'domain': "[('id', '=', 0)]",
+            }) for code in ('acme_res_on', 'acme_res_off')
+        ]
+        self.group = self.env['res.groups'].create({'name': 'ACME sales %s' % suffix})
+        self.source = self._map('ACME source', '9998', self.acme, self.on)
+        self.target = self._map('ACME target', '9997', self.other, self.off)
+
+    def _map(self, name, code, partner, safeguard):
+        acl_map = self.env['acl.map'].create({
+            'name': name,
+            'safeguard_ids': [(6, 0, safeguard.ids)],
+            'confidential_account_ids': [(0, 0, {'code': code, 'note': 'ACME why'})],
+            'confidential_partner_ids': [(0, 0, {'partner_id': partner.id})],
+        })
+        self.env['acl.profile'].create({
+            'map_id': acl_map.id, 'name': name, 'group_ids': [(6, 0, self.group.ids)],
+        })
+        acl_map._keep_original()
+        return acl_map
+
+    def _import(self, data, **values):
+        action = self.env['acl.restrictions.wizard']._open(self.target)
+        wizard = self.env['acl.restrictions.wizard'].browse(action['res_id'])
+        wizard.write(dict(
+            values, json_file=base64.b64encode(json.dumps(data).encode('utf-8')).decode(),
+        ))
+        wizard.action_import()
+        return wizard
+
+    def _codes(self):
+        return sorted(self.target.confidential_account_ids.mapped('code'))
+
+    def test_the_file_has_restrictions_only(self):
+        data = map_io.export_restrictions(self.source)
+        self.assertEqual(
+            set(data),
+            {'what', 'map', 'safeguards', 'confidential_accounts', 'confidential_partners'},
+        )
+        with self.assertRaises(UserError):
+            map_io.import_file(self.env, data)
+
+    def test_they_are_added_and_the_profiles_stay(self):
+        profiles = self.target.profile_ids
+        wizard = self._import(map_io.export_restrictions(self.source))
+        self.assertEqual(self._codes(), ['9997', '9998'])
+        self.assertEqual(
+            self.target.confidential_partner_ids.mapped('partner_id'), self.acme | self.other)
+        self.assertEqual(
+            self.target.safeguard_ids, self.on | self.off,
+            'One that is off in the file is not turned off here.')
+        self.assertEqual(self.target.profile_ids, profiles)
+        self.assertEqual(profiles.group_ids, self.group)
+        self.assertIn('9998', wizard.result_html)
+        self.assertNotIn('9997', wizard.result_text)
+        # Again: nothing twice.
+        self._import(map_io.export_restrictions(self.source))
+        self.assertEqual(self._codes(), ['9997', '9998'])
+        # As any edit: the map goes back.
+        self.target._discard_changes()
+        self.assertEqual(self._codes(), ['9997'])
+        self.assertEqual(self.target.safeguard_ids, self.off)
+
+    def test_replace_leaves_those_of_the_file(self):
+        wizard = self._import(map_io.export_restrictions(self.source), replace=True)
+        self.assertEqual(self._codes(), ['9998'])
+        self.assertEqual(self.target.confidential_partner_ids.partner_id, self.acme)
+        self.assertEqual(self.target.safeguard_ids, self.on)
+        self.assertIn('9997', wizard.result_text, 'What goes is said.')
+
+    def test_a_list_the_file_lacks_is_left_alone(self):
+        data = map_io.export_restrictions(self.source)
+        del data['confidential_accounts'], data['safeguards']
+        self._import(data, replace=True)
+        self.assertEqual(self._codes(), ['9997'])
+        self.assertEqual(self.target.safeguard_ids, self.off)
+        self.assertEqual(self.target.confidential_partner_ids.partner_id, self.acme)
+
+    def test_a_whole_map_gives_its_restrictions(self):
+        self._import(map_io.export_map(self.source))
+        self.assertEqual(self._codes(), ['9997', '9998'])
+        self.assertEqual(self.target.profile_ids.mapped('name'), ['ACME target'])
+
+    def test_a_file_without_restrictions_is_refused(self):
+        for data in ({'what': 'acl.map', 'profiles': []}, {'what': 'ai.skill'}, []):
+            with self.assertRaises(UserError):
+                self._import(data)
+
+    def test_on_the_map_in_force_they_wait(self):
+        self.target._put_in_force()
+        held = self.env['acl.confidential.account']._held_codes()
+        self._import(map_io.export_restrictions(self.source))
+        self.assertEqual(self.env['acl.confidential.account']._held_codes(), held)
+        self.assertFalse(self.on.enabled)
+        self.assertIn('9998', self.target._confidential_changes()[0])
