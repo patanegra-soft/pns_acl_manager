@@ -2,6 +2,21 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-3.0.79_owl2-3.0.79_owl3-3.0.79 (2026-12-30)
+
+- Tablero de grupos: soltar un grupo en un perfil que ya lo tenía dejaba la tarjeta repetida, los siguientes movimientos sin guardar y un aviso de descartar cambios. Ahora se mueve igual que la tarjeta de una persona.
+- Tras mover una tarjeta se vuelven a leer el tablero y las cifras del panel izquierdo.
+
+## owl1-3.0.78_owl2-3.0.78_owl3-3.0.78 (2026-12-30)
+
+- La ficha de una persona o de un perfil del mapa en vigor avisa de cambios pendientes solo cuando los hay.
+- La ficha de una salvaguarda ya no enseña avisos fijos.
+
+## owl1-3.0.77_owl2-3.0.77_owl3-3.0.77 (2026-12-30)
+
+- Salvaguarda nueva, apagada hasta que la encienda un mapa: Solo contabilidad lee toda la contabilidad. Quien factura sin las funciones de contabilidad ya no lee nóminas, bancos ni facturas de proveedor ajenas; conserva las de cliente, las suyas y los pagos de estas.
+- Salvo quien tenga, un campo nuevo de las salvaguardas: los grupos que quedan fuera. Sin él funcionan como antes.
+
 ## owl1-3.0.76_owl2-3.0.76_owl3-3.0.76 (2026-12-30)
 
 - Borrar un perfil, copiar sobre un mapa o deshacer sus cambios ya no falla justo después de poner en vigor un mapa con preguntas.

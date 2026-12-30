@@ -205,9 +205,25 @@ deleted. Anybody who administers the maps makes more in the *Safeguards*
 menu, or asks the AI to propose one. Saving checks that the filter is an
 Odoo domain and, when the model is installed, that it reads fields the model
 has. A safeguard turned on is turned off (taken away from the map in force)
-before its model, group or filter change. One whose model or group is not
+before its model, group or filter change. *Except who has* names groups left
+out: with it, everybody of the group narrowed is narrowed unless they have
+one of those, whatever other group they read the model through. One whose model or group is not
 installed shows as not available and cannot be turned on, so ACL Manager
-depends on no business module. These rules, the confidential information's
+depends on no business module.
+
+It brings two. *Sales read only customer payments*, and *Only accounting
+reads the whole accounting* (`own_invoices`): Odoo opens every journal entry,
+payroll and banks included, to anybody who invoices, and every vendor bill to
+anybody who buys. Turned on, whoever has neither the accounting features
+(`account.group_account_readonly`) nor the billing administration reads the
+customer invoices their groups allow, the other invoices they are
+responsible for or made, and the payments of all these (without them the
+invoice would not open on Odoo 14 to 16). One switch covers invoices, journal
+items, payments, bank statements and the invoice analysis. From Odoo 17 a
+vendor bill has no person responsible: there only who made it counts. Analytic
+items and the figures of the accounting dashboard are not covered.
+
+These rules, the confidential information's
 and the selectors' are the only ones ACL Manager writes.
 
 A **selector** (`acl.selector`) lets a profile pick records of a model in
