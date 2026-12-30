@@ -1,8 +1,9 @@
 /**
  * Users and Groups boards (Odoo 14). A first column says which map the
  * board shows and whether it is in force. The Users board also has a last
- * column with the exempt users; it only reads: Odoo decides who is exempt,
- * and it is changed in Settings, not here.
+ * column with the exempt users: Odoo decides who is exempt (Settings), and a
+ * card dragged onto a profile puts that person in it. The profiles keep the
+ * order a person gives them, dragging a column or a row of the left panel.
  *
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
@@ -10,10 +11,113 @@
 odoo.define('pns_acl_manager.acl_board', function (require) {
     "use strict";
 
+    const KanbanController = require('web.KanbanController');
     const KanbanRenderer = require('web.KanbanRenderer');
     const KanbanView = require('web.KanbanView');
     const viewRegistry = require('web.view_registry');
     const { _t } = require('web.core');
+    const EXEMPT_TYPE = 'application/x-acl-exempt-user';
+    const PROFILE_TYPE = 'application/x-acl-profile';
+    const PANEL_ROW = '.o_search_panel_filter_value';
+
+    /** The profile of a row of the left panel: the id of its checkbox ends with it. */
+    function profileOfRow(row) {
+        const input = row.querySelector('input[id]');
+        const found = /_input_(\d+)$/.exec(input ? input.id : '');
+        return found ? parseInt(found[1], 10) : null;
+    }
+
+    /** Whether the pointer is on the lower half of the row. */
+    function isLowerHalf(row, clientY) {
+        const box = row.getBoundingClientRect();
+        return clientY > box.top + box.height / 2;
+    }
+
+    const AclBoardController = KanbanController.extend({
+        start: function () {
+            const self = this;
+            return this._super.apply(this, arguments).then(function () {
+                self._bindPanelOrder();
+            });
+        },
+
+        /**
+         * A dragged column: the server keeps the order of the whole map, also
+         * of the profiles this board does not show.
+         * @override
+         */
+        _resequenceColumns: function (ids) {
+            const state = this.model.get(this.handle, {raw: true});
+            if (state.groupedBy[0] !== 'profile_id') {
+                return this._super.apply(this, arguments);
+            }
+            return this._saveProfileOrder(ids);
+        },
+
+        _saveProfileOrder: function (ids) {
+            const self = this;
+            return this._rpc({
+                model: 'acl.profile',
+                method: 'board_resequence',
+                args: [ids],
+            }).then(function () {
+                // No extension has this action: it only reads the left panel
+                // and the board again.
+                self.searchModel.dispatch('aclProfileOrderChanged');
+            });
+        },
+
+        _clearPanelMarks: function () {
+            this.$('.o_acl_drop_before, .o_acl_drop_after')
+                .removeClass('o_acl_drop_before o_acl_drop_after');
+        },
+
+        /** The rows of the left panel are dragged up and down. */
+        _bindPanelOrder: function () {
+            const self = this;
+            this.$el.on('mouseover.acl_order', PANEL_ROW, function () {
+                if (profileOfRow(this)) {
+                    this.setAttribute('draggable', 'true');
+                    this.setAttribute('title', _t("Drag to change the order of the profiles"));
+                }
+            });
+            this.$el.on('dragstart.acl_order', PANEL_ROW, function (ev) {
+                const transfer = ev.originalEvent.dataTransfer;
+                transfer.setData(PROFILE_TYPE, String(profileOfRow(this)));
+                transfer.effectAllowed = 'move';
+            });
+            this.$el.on('dragover.acl_order', PANEL_ROW, function (ev) {
+                const transfer = ev.originalEvent.dataTransfer;
+                if (Array.from(transfer.types || []).indexOf(PROFILE_TYPE) === -1) {
+                    return;
+                }
+                ev.preventDefault();
+                transfer.dropEffect = 'move';
+                self._clearPanelMarks();
+                this.classList.add(isLowerHalf(this, ev.originalEvent.clientY)
+                    ? 'o_acl_drop_after' : 'o_acl_drop_before');
+            });
+            this.$el.on('dragend.acl_order', PANEL_ROW, this._clearPanelMarks.bind(this));
+            this.$el.on('drop.acl_order', PANEL_ROW, function (ev) {
+                const moved = parseInt(ev.originalEvent.dataTransfer.getData(PROFILE_TYPE), 10);
+                const target = profileOfRow(this);
+                self._clearPanelMarks();
+                if (!moved || !target) {
+                    return;
+                }
+                ev.preventDefault();
+                if (moved === target) {
+                    return;
+                }
+                const ids = self.$(PANEL_ROW).toArray().map(profileOfRow).filter(function (id) {
+                    return id && id !== moved;
+                });
+                const after = isLowerHalf(this, ev.originalEvent.clientY) ? 1 : 0;
+                ids.splice(ids.indexOf(target) + after, 0, moved);
+                self._saveProfileOrder(ids);
+            });
+        },
+    });
 
     const AclBoardRenderer = KanbanRenderer.extend({
         _renderView: function () {
@@ -70,14 +174,20 @@ odoo.define('pns_acl_manager.acl_board', function (require) {
             const self = this;
             const $column = $('<div>', {
                 class: 'o_acl_exempt_column',
-                title: _t("Odoo decides who is exempt. It is changed in Settings → Users → Access rights, not here."),
+                title: _t("Odoo decides who is exempt, in Settings → Users → Access rights. Drag a card onto a profile to put the person in it: only See confidential information follows the profile."),
             });
             $column.append($('<div>', {
                 class: 'o_acl_exempt_title',
                 text: _t("Exempt users") + ' (' + users.length + ')',
             }));
             users.forEach(function (user) {
-                const $card = $('<div>', {class: 'o_acl_exempt_card'});
+                // attr(), not a property of $('<div>', {...}): there jQuery calls
+                // the method of that name, and jQuery UI has a draggable().
+                const $card = $('<div>', {class: 'o_acl_exempt_card'}).attr('draggable', 'true');
+                $card.on('dragstart', function (ev) {
+                    ev.originalEvent.dataTransfer.setData(EXEMPT_TYPE, String(user.id));
+                    ev.originalEvent.dataTransfer.effectAllowed = 'move';
+                });
                 $card.append($('<strong>', {text: user.name}));
                 $card.append($('<div>', {class: 'text-muted small', text: user.reason}));
                 $card.on('click', function () {
@@ -91,11 +201,53 @@ odoo.define('pns_acl_manager.acl_board', function (require) {
                 $column.append($card);
             });
             this.$el.append($column);
+            this._bindExemptDrop();
+        },
+
+        /**
+         * An exempt card dropped on a profile column puts that person in the
+         * profile (a person already in the map moves). Only the key of the
+         * confidential information follows the profile for them.
+         */
+        _bindExemptDrop: function () {
+            const self = this;
+            this.$el.off('.acl_exempt');
+            this.$el.on('dragover.acl_exempt', '.o_kanban_group', function (ev) {
+                const types = Array.from(ev.originalEvent.dataTransfer.types || []);
+                if (types.indexOf(EXEMPT_TYPE) !== -1 && self._exemptProfileOf(this)) {
+                    ev.preventDefault();
+                    ev.originalEvent.dataTransfer.dropEffect = 'move';
+                }
+            });
+            this.$el.on('drop.acl_exempt', '.o_kanban_group', function (ev) {
+                const userId = parseInt(ev.originalEvent.dataTransfer.getData(EXEMPT_TYPE), 10);
+                const profileId = self._exemptProfileOf(this);
+                if (!userId || !profileId) {
+                    return;
+                }
+                ev.preventDefault();
+                self._rpc({
+                    model: 'acl.profile.member',
+                    method: 'create',
+                    args: [{profile_id: profileId, user_id: userId}],
+                }).then(function () {
+                    self.trigger_up('reload');
+                });
+            });
+        },
+
+        _exemptProfileOf: function (element) {
+            const column = (this.widgets || []).find(function (widget) {
+                return widget.$el && widget.$el[0] === element;
+            });
+            const value = column && column.id;
+            return Number.isInteger(value) ? value : null;
         },
     });
 
     const AclBoardView = KanbanView.extend({
         config: _.extend({}, KanbanView.prototype.config, {
+            Controller: AclBoardController,
             Renderer: AclBoardRenderer,
         }),
     });

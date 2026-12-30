@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
-"""History: what Odoo held right before a map was put in force.
+"""History: what Odoo held right before a map was put in force, and that map.
 
-A record is made only then, and nobody changes or deletes it. It is read
-from Odoo, not from the map: what somebody changed by hand is in it too.
+A record is made only then, and nobody changes or deletes it. What Odoo held
+is read from Odoo, not from the map: what somebody changed by hand is in it
+too. The map goes along with its profiles, as it was put in force.
 """
 
 import json
@@ -13,7 +14,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import html_escape as escape
 
-from ..utils import acl_state
+from ..utils import acl_state, map_original
 
 
 class AclHistory(models.Model):
@@ -39,6 +40,11 @@ class AclHistory(models.Model):
     )
     previous_map_name = fields.Char(string='Map in force before', readonly=True)
     state_json = fields.Text(string='State', readonly=True)
+    map_json = fields.Text(
+        string='The map', readonly=True,
+        help='The map put in force, with its profiles, as it was then. '
+             'Records from before 3.0.70 do not have it.',
+    )
     user_count = fields.Integer(string='Internal users', readonly=True)
     handmade_group_count = fields.Integer(
         string='Groups made by hand', readonly=True,
@@ -95,7 +101,11 @@ class AclHistory(models.Model):
         state = acl_state.capture(self.env)
         now = fields.Datetime.now()
         stamp = fields.Datetime.context_timestamp(self, now).strftime('%Y-%m-%d %H:%M')
+        # For whoever reads the exported file; here it is copied by id.
+        from ..utils import map_io
+        state['applied_map'] = map_io.export_map(acl_map)
         return self.sudo().create({
+            'map_json': json.dumps(map_original.take(acl_map)),
             'name': '%s · %s' % (stamp, acl_map.name),
             'date': now,
             'author_id': self.env.user.id,
@@ -120,7 +130,8 @@ class AclHistory(models.Model):
     # ── Buttons: read it, never change it ───────────────────────────────
 
     def action_copy_onto_map(self):
-        """Make a map, or replace one, from what Odoo held then."""
+        """Make a map, or replace one, from the map put in force then or
+        from what Odoo held right before."""
         self.ensure_one()
         self.env['acl.map']._check_admin()
         wizard = self.env['acl.copy.wizard'].create({

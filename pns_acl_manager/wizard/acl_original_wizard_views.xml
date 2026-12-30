@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_original_wizard_form" model="ir.ui.view">
+        <field name="name">acl.original.wizard.form</field>
+        <field name="model">acl.original.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Changes of a map">
+                <field name="mode" invisible="1"/>
+                <field name="map_in_force" invisible="1"/>
+                <h3><field name="map_id" readonly="1" options="{'no_open': True}"/></h3>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('mode', '!=', 'discard'), ('map_in_force', '=', False)]}">The map goes back to how it was when it was last applied. All of this is undone at once. Nobody's permissions in Odoo change: these changes had not reached Odoo.</div>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', ('mode', '!=', 'discard'), ('map_in_force', '=', True)]}">The map goes back to its original. All of this is undone at once. Nobody's permissions in Odoo change: this map is not in force.</div>
+                <div class="alert alert-info" role="alert" attrs="{'invisible': [('mode', '!=', 'accept')]}">The map as it is now becomes its original: from here on, Discard changes comes back to this point. It could no longer undo this:</div>
+                <group>
+                    <field name="original_at" string="Original from"/>
+                </group>
+                <field name="changes_html" nolabel="1" readonly="1" widget="pns_html_readonly"/>
+                <footer>
+                    <button name="action_confirm" string="Cancel pending changes" type="object" class="btn-primary" icon="fa-undo"
+                            attrs="{'invisible': ['|', ('mode', '!=', 'discard'), ('map_in_force', '=', False)]}"/>
+                    <button name="action_confirm" string="Discard changes" type="object" class="btn-primary" icon="fa-undo"
+                            attrs="{'invisible': ['|', ('mode', '!=', 'discard'), ('map_in_force', '=', True)]}"/>
+                    <button name="action_confirm" string="Accept changes" type="object" class="btn-primary" icon="fa-check"
+                            attrs="{'invisible': [('mode', '!=', 'accept')]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -10,8 +10,8 @@
     padding: 4px 0;
 }
 
-/* Exempt users: a column of the board that only reads. Its own classes, so
-   cards cannot be dragged into it or out of it. */
+/* Exempt users: a column of the board with its own classes, so member cards
+   cannot be dragged into it. Its cards are dragged onto a profile. */
 .o_acl_exempt_column {
     flex: 0 0 auto;
     width: 300px;
@@ -23,7 +23,7 @@
     font-size: 1.1em;
 }
 .o_acl_exempt_column .o_acl_exempt_card {
-    cursor: pointer;
+    cursor: grab;
     background: #f3f3f3;
     border: 1px dashed #bbb;
     padding: 8px;
@@ -93,4 +93,12 @@
 }
 .o_acl_map_column .o_acl_force_chip {
     margin-inline-start: 0;
+}
+
+/* Left panel of a board: where the dragged profile would go. */
+.o_search_panel_filter_value.o_acl_drop_before {
+    box-shadow: 0 -2px 0 #28a745;
+}
+.o_search_panel_filter_value.o_acl_drop_after {
+    box-shadow: 0 2px 0 #28a745;
 }

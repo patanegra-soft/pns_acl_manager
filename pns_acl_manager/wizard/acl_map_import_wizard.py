@@ -3,9 +3,6 @@
 # Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
 """Import a map, or a history file, as a new map that is not in force."""
 
-import base64
-import json
-
 from odoo import _, fields, models
 from odoo.exceptions import UserError
 
@@ -28,11 +25,7 @@ class AclMapImportWizard(models.TransientModel):
         self.env['acl.map']._check_admin()
         if not self.json_file:
             raise UserError(_('Choose the JSON file of a map.'))
-        try:
-            data = json.loads(base64.b64decode(self.json_file).decode('utf-8'))
-        except (ValueError, UnicodeDecodeError) as exc:
-            raise UserError(_('The file is not JSON: %s') % exc) from exc
-        result = map_io.import_file(self.env, data)
+        result = map_io.import_file(self.env, map_io.load(self.json_file))
         self.map_id = result.acl_map
         return self._apply_operation_result(
             view_xmlid='pns_acl_manager.view_acl_map_import_wizard_result_form',
