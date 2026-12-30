@@ -14,7 +14,9 @@
                  class="o_acl_exempt_column" t-att-title="exemptHint">
                 <div class="o_acl_exempt_title" t-esc="exemptTitle"/>
                 <div t-foreach="exempt.users" t-as="user" t-key="user.id"
-                     class="o_acl_exempt_card" t-on-click="() => this.openExempt(user.id)">
+                     class="o_acl_exempt_card" draggable="true"
+                     t-on-dragstart="(ev) => this.dragExempt(ev, user.id)"
+                     t-on-click="() => this.openExempt(user.id)">
                     <strong t-esc="user.name"/>
                     <div class="text-muted small" t-esc="user.reason"/>
                 </div>

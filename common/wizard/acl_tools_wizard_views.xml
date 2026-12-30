@@ -12,6 +12,8 @@
                 <field name="history_id" invisible="1" force_save="1"/>
                 <field name="map_in_force" invisible="1"/>
                 <field name="map_changes" invisible="1"/>
+                <field name="map_edits" invisible="1"/>
+                <field name="map_has_original" invisible="1"/>
 
                 <div attrs="{'invisible': ['|', ('map_id', '!=', False), ('history_id', '!=', False)]}">
                     <div class="alert alert-info" role="alert">
@@ -28,8 +30,14 @@
                         <ul class="mb-0">
                             <li attrs="{'invisible': [('map_in_force', '=', True)]}">Put in force: first the changes made by hand in Odoo, then who gains and loses what. Nothing is written until the last step; then Odoo is copied to the history and everybody changes at once.</li>
                             <li attrs="{'invisible': ['|', ('map_in_force', '=', False), ('map_changes', '=', 0)]}">Apply pending changes: the same steps, for what changed in this map since it was put in force.</li>
+                            <li attrs="{'invisible': ['|', ('map_in_force', '=', False), ('map_edits', '=', 0)]}">Cancel pending changes: the map goes back to how it was when it was last applied. First it lists what would be undone.</li>
+                            <li attrs="{'invisible': ['|', '|', ('map_in_force', '=', False), ('map_changes', '=', 0), ('map_has_original', '=', True)]}">Cancel pending changes: available from the next time this map is applied. What it held before these changes was not kept.</li>
+                            <li attrs="{'invisible': ['|', ('map_in_force', '=', True), ('map_edits', '=', 0)]}">Discard changes: the map goes back to its original. First it lists what would be undone.</li>
+                            <li attrs="{'invisible': ['|', ('map_in_force', '=', True), ('map_edits', '=', 0)]}">Accept changes: the map as it is now becomes its original, the point Discard changes comes back to.</li>
                             <li>Copy: this map onto a new map or onto another one.</li>
                             <li>Export: download this map as JSON, to take it to another instance.</li>
+                            <li>Export restrictions: download only its safeguards, confidential accounts and confidential contacts, without profiles, groups or people.</li>
+                            <li>Import restrictions: bring those three from a file onto this map. Its profiles, groups and people stay as they are.</li>
                             <li>Count what it hides: model by model, the rows whoever lacks See confidential information would not read with this map's confidential lists. Look for configuration (taxes, fiscal positions, stock locations).</li>
                             <li>Propose names and descriptions: the ACL Manager agent names each profile with the job of its people and says in one sentence what it lets them do, from its groups. A name a person wrote and a description already written stay.</li>
                         </ul>
@@ -41,7 +49,7 @@
                     <h3><field name="history_id" readonly="1" force_save="1" options="{'no_open': True}"/></h3>
                     <div class="alert alert-info" role="alert">
                         <ul class="mb-0">
-                            <li>Copy onto a map: a new map, or one that exists, gets what Odoo held then. To go back to it, put that map in force.</li>
+                            <li>Copy onto a map: a new map, or one that exists, gets the map put in force then, or what Odoo held right before. To go back to it, put that map in force.</li>
                             <li>Export: download this record as JSON.</li>
                         </ul>
                     </div>
@@ -57,9 +65,19 @@
                             attrs="{'invisible': ['|', ('map_id', '=', False), ('map_in_force', '=', True)]}"/>
                     <button name="action_map_put_in_force" string="Apply pending changes" type="object" class="btn-primary" icon="fa-check"
                             attrs="{'invisible': ['|', '|', ('map_id', '=', False), ('map_in_force', '=', False), ('map_changes', '=', 0)]}"/>
+                    <button name="action_map_discard" string="Cancel pending changes" type="object" class="btn-secondary" icon="fa-undo"
+                            attrs="{'invisible': ['|', '|', ('map_id', '=', False), ('map_in_force', '=', False), ('map_edits', '=', 0)]}"/>
+                    <button name="action_map_discard" string="Discard changes" type="object" class="btn-secondary" icon="fa-undo"
+                            attrs="{'invisible': ['|', '|', ('map_id', '=', False), ('map_in_force', '=', True), ('map_edits', '=', 0)]}"/>
+                    <button name="action_map_accept" string="Accept changes" type="object" class="btn-secondary" icon="fa-check"
+                            attrs="{'invisible': ['|', '|', ('map_id', '=', False), ('map_in_force', '=', True), ('map_edits', '=', 0)]}"/>
                     <button name="action_map_copy" string="Copy" type="object" class="btn-secondary" icon="fa-clone"
                             attrs="{'invisible': [('map_id', '=', False)]}"/>
                     <button name="action_map_export" string="Export" type="object" class="btn-secondary" icon="fa-download"
+                            attrs="{'invisible': [('map_id', '=', False)]}"/>
+                    <button name="action_map_export_restrictions" string="Export restrictions" type="object" class="btn-secondary" icon="fa-download"
+                            attrs="{'invisible': [('map_id', '=', False)]}"/>
+                    <button name="action_map_import_restrictions" string="Import restrictions" type="object" class="btn-secondary" icon="fa-upload"
                             attrs="{'invisible': [('map_id', '=', False)]}"/>
                     <button name="action_map_count" string="Count what it hides" type="object" class="btn-secondary" icon="fa-calculator"
                             attrs="{'invisible': [('map_id', '=', False)]}"/>

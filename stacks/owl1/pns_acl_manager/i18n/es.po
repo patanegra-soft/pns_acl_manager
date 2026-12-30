@@ -57,9 +57,24 @@ msgid "%(holders)s of %(mates)s other people in %(profile)s also have it."
 msgstr "%(holders)s de las otras %(mates)s personas de %(profile)s también lo tienen."
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "%(map)s (before copying, %(when)s)"
+msgstr "%(map)s (antes de copiar, %(when)s)"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_snapshot_wizard.py:0
 msgid "%(profiles)s profiles from %(users)s people. A profile is what its people share; what one of them holds beyond it stays with that person. Saving makes a map that is not in force."
 msgstr "%(profiles)s perfiles de %(users)s personas. Un perfil es lo que comparten sus personas; lo que una tenga de más se queda con esa persona. Al guardar se crea un mapa que no está en vigor."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%(user)s comes back to the map, in %(profile)s"
+msgstr "%(user)s vuelve al mapa, en %(profile)s"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%(user)s goes back from %(now)s to %(before)s"
+msgstr "%(user)s vuelve de %(now)s a %(before)s"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
@@ -67,9 +82,19 @@ msgid "%(user)s has \"%(group)s\" in Odoo, and the map does not give it. What sh
 msgstr "%(user)s tiene «%(group)s» en Odoo y el mapa no se lo da. ¿Qué hace el mapa?"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%(user)s has these extra groups again: %(groups)s"
+msgstr "%(user)s vuelve a tener estos grupos extra: %(groups)s"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_profile_member.py:0
 msgid "%(user)s is in two profiles of this map for the same company: %(companies)s."
 msgstr "%(user)s está en dos perfiles de este mapa para la misma empresa: %(companies)s."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%(user)s leaves the map: they were added to %(profile)s"
+msgstr "%(user)s sale del mapa: se había añadido a %(profile)s"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_profile_member.py:0
@@ -80,6 +105,26 @@ msgstr "%(user)s movido: %(old)s → %(new)s"
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
 msgid "%(user)s no longer has \"%(group)s\" in Odoo, and the map gives it. What should the map do?"
 msgstr "%(user)s ya no tiene «%(group)s» en Odoo y el mapa se lo da. ¿Qué hace el mapa?"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%(user)s no longer has these extra groups: %(groups)s"
+msgstr "%(user)s deja de tener estos grupos extra: %(groups)s"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%(user)s works again in: %(companies)s"
+msgstr "%(user)s vuelve a trabajar en: %(companies)s"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "%(user)s would get: %(groups)s"
+msgstr "%(user)s recibiría: %(groups)s"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "%(user)s would lose: %(groups)s"
+msgstr "%(user)s perdería: %(groups)s"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/utils/map_io.py:0
@@ -107,6 +152,11 @@ msgid "%s has no external id: pick a group a module brings, so that a map file c
 msgstr "%s no tiene id externo: elige un grupo que traiga un módulo, para que un fichero de mapa pueda nombrarlo."
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%s has their extra groups in the profile they were in"
+msgstr "%s vuelve a tener sus grupos extra en el perfil donde estaban"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
 msgid "%s holds groups the map manages but is in no profile of the map. Where should they go?"
 msgstr "%s tiene grupos que el mapa gestiona pero no está en ningún perfil del mapa. ¿Dónde va?"
@@ -122,14 +172,19 @@ msgid "%s is archived and still in the map."
 msgstr "%s está archivado y sigue en el mapa."
 
 #. module: pns_acl_manager
-#: code:addons/pns_acl_manager/utils/map_io.py:0
-msgid "%s is exempt here: no map changes them"
-msgstr "%s es exento aquí: ningún mapa le cambia"
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%s is confidential again"
+msgstr "%s vuelve a la lista confidencial"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_profile_member.py:0
 msgid "%s is in more than one profile of this map: each of them needs the companies it is for."
 msgstr "%s está en más de un perfil de este mapa: cada uno necesita las empresas para las que vale."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "%s is no longer confidential"
+msgstr "%s sale de la lista confidencial"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/utils/map_io.py:0
@@ -145,6 +200,21 @@ msgstr "%s es, o tiene, una persona que entra en Odoo: esconderlo escondería a 
 #: code:addons/pns_acl_manager/utils/map_io.py:0
 msgid "%s profiles"
 msgstr "%s perfiles"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "%s would become confidential"
+msgstr "%s pasaría a ser confidencial"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "%s would stop being confidential"
+msgstr "%s dejaría de ser confidencial"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "%s would work in other companies"
+msgstr "%s trabajaría en otras empresas"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
@@ -240,6 +310,23 @@ msgid "AI"
 msgstr "IA"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_original_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Accept changes"
+msgstr "Dar por bueno"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Accept changes: the map as it is now becomes its original, the point Discard changes comes back to."
+msgstr "Dar por bueno: el mapa tal como está ahora pasa a ser su original, el punto al que vuelve Descartar cambios."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_original_wizard__mode__accept
+msgid "Accept the changes"
+msgstr "Dar por buenos los cambios"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
 msgid "Accept the loss: take it out of the extra groups of %s"
 msgstr "Aceptar la pérdida: quitarlo de los grupos extra de %s"
@@ -258,6 +345,11 @@ msgstr "Acceso «%s»"
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_history__access_count
 msgid "Access rows"
 msgstr "Filas de acceso"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Account %s"
+msgstr "La cuenta %s"
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_confidential_account__code
@@ -308,6 +400,11 @@ msgstr "Añadir una persona"
 #: code:addons/pns_acl_manager/models/acl_profile_member.py:0
 msgid "Add a person with the + of a profile column, or drag a card to move it. One profile per person inside the map."
 msgstr "Añade a una persona con el + de la columna de un perfil, o arrastra una tarjeta para moverla. Un perfil por persona dentro del mapa."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
+msgid "Added to the map"
+msgstr "Añadido al mapa"
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_force_wizard__agent_note
@@ -453,6 +550,23 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_original_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Cancel pending changes"
+msgstr "Cancelar cambios pendientes"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Cancel pending changes: available from the next time this map is applied. What it held before these changes was not kept."
+msgstr "Cancelar cambios pendientes: disponible a partir de la próxima vez que se aplique este mapa. No se guardó cómo estaba antes de estos cambios."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Cancel pending changes: the map goes back to how it was when it was last applied. First it lists what would be undone."
+msgstr "Cancelar cambios pendientes: el mapa vuelve a como estaba la última vez que se aplicó. Antes enseña lo que se va a deshacer."
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_profile__color
 msgid "Card colour"
 msgstr "Color de la tarjeta"
@@ -489,9 +603,44 @@ msgid "Changed in Odoo outside ACL Manager"
 msgstr "Cambiado en Odoo fuera del Gestor ACL"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_original_wizard__changes_html
+msgid "Changes"
+msgstr "Cambios"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_event__event_type__accept
+msgid "Changes accepted"
+msgstr "Cambios dados por buenos"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_tools_wizard__map_changes
 msgid "Changes not yet in Odoo"
 msgstr "Cambios aún no en Odoo"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Changes of \"%(map)s\" undone (%(count)s)"
+msgstr "Cambios de «%(map)s» deshechos (%(count)s)"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Changes of \"%s\" accepted"
+msgstr "Cambios de «%s» dados por buenos"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+msgid "Changes of a map"
+msgstr "Cambios de un mapa"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_tools_wizard__map_edits
+msgid "Changes since the original"
+msgstr "Cambios desde el original"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_event__event_type__discard
+msgid "Changes undone"
+msgstr "Cambios deshechos"
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_group_kanban
@@ -510,8 +659,15 @@ msgid "Choose the JSON file of a map."
 msgstr "Elige el fichero JSON de un mapa."
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
+msgid "Choose the JSON file."
+msgstr "Elige el fichero JSON."
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_exempt_report_form
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_result_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
 msgid "Close"
 msgstr "Cerrar"
@@ -664,6 +820,11 @@ msgid "Contact"
 msgstr "Contacto"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Contact %s"
+msgstr "El contacto %s"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_confidential_partner__contact_count
 msgid "Contacts covered"
 msgstr "Contactos cubiertos"
@@ -682,6 +843,16 @@ msgstr "Contactos cuyas reglas se quitan al poner en vigor."
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_force_wizard__confidential_partners_added
 msgid "Contacts whose rules putting in force writes."
 msgstr "Contactos cuyas reglas se escriben al poner en vigor."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__done
+msgid "Copied"
+msgstr "Copiado"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
+msgid "Copied onto \"%s\""
+msgstr "Copiado sobre «%s»"
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
@@ -708,8 +879,8 @@ msgstr "Copiar sobre un mapa"
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
-msgid "Copy onto a map: a new map, or one that exists, gets what Odoo held then. To go back to it, put that map in force."
-msgstr "Copiar sobre un mapa: un mapa nuevo, o uno que ya existe, recibe lo que Odoo tenía entonces. Para volver a ello, pon ese mapa en vigor."
+msgid "Copy onto a map: a new map, or one that exists, gets the map put in force then, or what Odoo held right before. To go back to it, put that map in force."
+msgstr "Copiar sobre un mapa: un mapa nuevo, o uno que ya existe, recibe el mapa que se puso en vigor entonces, o lo que Odoo tenía justo antes. Para volver a ello, pon ese mapa en vigor."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
@@ -785,6 +956,12 @@ msgid "Description"
 msgstr "Descripción"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__result_html
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__result_html
+msgid "Details"
+msgstr "Detalles"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__max_differences
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_snapshot_wizard__max_differences
 msgid "Differences allowed"
@@ -796,9 +973,27 @@ msgid "Discard"
 msgstr "Descartar"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_original_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Discard changes"
+msgstr "Descartar cambios"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Discard changes: the map goes back to its original. First it lists what would be undone."
+msgstr "Descartar cambios: el mapa vuelve a su original. Antes enseña lo que se va a deshacer."
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_selector__domain_override
 msgid "Domain"
 msgstr "Dominio"
+
+#. module: pns_acl_manager
+#. openerp-web
+#: code:addons/pns_acl_manager/static/src/js/acl_board_v14.js:0
+msgid "Drag to change the order of the profiles"
+msgstr "Arrastra para cambiar el orden de los perfiles"
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_form
@@ -812,8 +1007,8 @@ msgstr "Cada fila es un perfil: personas que tienen casi lo mismo, y lo que toda
 
 #. module: pns_acl_manager
 #: model_terms:ir.actions.act_window,help:pns_acl_manager.action_acl_history
-msgid "Each time a map is put in force, what Odoo held right before is kept here. Nobody changes or deletes it."
-msgstr "Cada vez que un mapa se pone en vigor, aquí se guarda lo que Odoo tenía justo antes. Nadie lo cambia ni lo borra."
+msgid "Each time a map is put in force, what Odoo held right before and the map itself are kept here. Nobody changes or deletes it."
+msgstr "Cada vez que se pone un mapa en vigor, aquí quedan lo que Odoo tenía justo antes y el propio mapa. Nadie lo cambia ni lo borra."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_copy_wizard__target_map_id
@@ -883,6 +1078,17 @@ msgid "Export a map"
 msgstr "Exportar un mapa"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Export restrictions"
+msgstr "Exportar restricciones"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Export restrictions: download only its safeguards, confidential accounts and confidential contacts, without profiles, groups or people."
+msgstr "Exportar restricciones: descarga solo sus salvaguardas, cuentas confidenciales y contactos confidenciales, sin perfiles, grupos ni personas."
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
 msgid "Export: download this map as JSON, to take it to another instance."
 msgstr "Exportar: descarga este mapa en JSON para llevarlo a otra instancia."
@@ -906,6 +1112,7 @@ msgstr "Grupos extra"
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map_import_wizard__json_filename
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__json_filename
 msgid "File name"
 msgstr "Nombre del fichero"
 
@@ -1060,6 +1267,11 @@ msgid "Groups · %s"
 msgstr "Grupos · %s"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_tools_wizard__map_has_original
+msgid "Has an original"
+msgstr "Tiene original"
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.res_config_settings_view_form_acl_manager_mcp
 msgid "Headless ACL helper: names profiles and words the questions about changes made by hand (pns_acl_manager · inference · code pns_acl_manager). Use Configuration for providers, contexts and skills."
 msgstr "Ayudante ACL sin interfaz: pone nombre a los perfiles y redacta las preguntas sobre los cambios hechos a mano (pns_acl_manager · inferencia · código pns_acl_manager). Usa Configuración para proveedores, contextos y skills."
@@ -1115,7 +1327,13 @@ msgid "Holding groups outside this map:"
 msgstr "Con grupos fuera de este mapa:"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_original_wizard__seen
+msgid "If somebody edits the map meanwhile, nothing is done: the list shown would not be what is undone."
+msgstr "Si alguien edita el mapa mientras tanto, no se hace nada: la lista enseñada no sería lo que se deshace."
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
 msgid "Import"
 msgstr "Importar"
@@ -1125,6 +1343,18 @@ msgstr "Importar"
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_form
 msgid "Import a map"
 msgstr "Importar un mapa"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Import restrictions"
+msgstr "Importar restricciones"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Import restrictions: bring those three from a file onto this map. Its profiles, groups and people stay as they are."
+msgstr "Importar restricciones: trae esas tres cosas de un fichero a este mapa. Sus perfiles, grupos y personas quedan como están."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_result_form
@@ -1137,6 +1367,7 @@ msgid "Import: bring a map, or a history record, exported elsewhere. It arrives 
 msgstr "Importar: trae un mapa, o un registro del histórico, exportado en otro sitio. Llega como un mapa nuevo, sin poner en vigor, y no cambia nada en Odoo."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__done
 #: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_event__event_type__import
 msgid "Imported"
 msgstr "Importado"
@@ -1220,6 +1451,7 @@ msgstr "Su modelo y su grupo están instalados."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map_import_wizard__json_file
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__json_file
 msgid "JSON file"
 msgstr "Fichero JSON"
 
@@ -1265,6 +1497,11 @@ msgid "Kind"
 msgstr "Tipo"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map__copied_json
+msgid "Last copied"
+msgstr "Lo último copiado"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map__put_in_force_at
 msgid "Last put in force"
 msgstr "Última puesta en vigor"
@@ -1280,6 +1517,7 @@ msgid "Leave them without a profile: they lose what the map manages"
 msgstr "Dejarlo sin perfil: pierde lo que el mapa gestiona"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_result_form
 msgid "Left out"
 msgstr "Fuera"
@@ -1439,6 +1677,11 @@ msgid "Map put in force"
 msgstr "Mapa puesto en vigor"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_original_wizard__seen
+msgid "Map when the list was shown"
+msgstr "Mapa cuando se enseñó la lista"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_res_users__acl_in_map_ids
 msgid "Maps that have this person in a profile. The + of the Users board offers only who is not in its map yet."
 msgstr "Mapas que tienen a esta persona en un perfil. El + del tablero Usuarios solo ofrece a quien aún no está en su mapa."
@@ -1538,6 +1781,16 @@ msgid "New map name"
 msgstr "Nombre del mapa nuevo"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "New users join profile \"%s\" again"
+msgstr "Los usuarios nuevos vuelven a entrar en el perfil «%s»"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "New users no longer join profile \"%s\""
+msgstr "Los usuarios nuevos dejan de entrar en el perfil «%s»"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/utils/map_io.py:0
 msgid "No account of this instance starts with %s"
 msgstr "Ninguna cuenta de esta instancia empieza por %s"
@@ -1558,24 +1811,24 @@ msgid "No history yet"
 msgstr "Aún no hay histórico"
 
 #. module: pns_acl_manager
-#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_kanban
-msgid "No map changes this person's groups"
-msgstr "Ningún mapa cambia los grupos de esta persona"
-
-#. module: pns_acl_manager
-#: model:ir.model.fields,help:pns_acl_manager.field_acl_profile_member__is_exempt
-msgid "No map changes this person's groups (Settings administrator, portal or public): the profile here does nothing."
-msgstr "Ningún mapa cambia los grupos de esta persona (administrador de Ajustes, portal o público): el perfil aquí no hace nada."
-
-#. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_res_users__acl_exempt_reason
-msgid "No map ever changes the groups of an exempt person. Odoo decides it: Administration: Settings, or the user type."
-msgstr "Ningún mapa cambia nunca los grupos de una persona exenta. Lo decide Odoo: Administración: Ajustes, o el tipo de usuario."
+msgid "No map changes the groups of an exempt person, except See confidential information: it follows their profile in the map in force; in no profile they keep it, unless the map is strict with exempt users. Odoo decides who is exempt: Administration: Settings, or the user type."
+msgstr "Ningún mapa cambia los grupos de una persona exenta, salvo Ver información confidencial: sigue a su perfil en el mapa en vigor; fuera de todo perfil la conserva, salvo que el mapa sea estricto con los exentos. Quién es exento lo decide Odoo: Administración: Ajustes, o el tipo de usuario."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_exempt_report_form
-msgid "No map ever changes the groups of these people: putting a map in force passes them by. ACL Manager keeps no list of them; Odoo decides."
-msgstr "Ningún mapa cambia nunca los grupos de estas personas: poner un mapa en vigor las deja como están. El Gestor ACL no guarda una lista de ellas; lo decide Odoo."
+msgid "No map changes the groups of these people: putting a map in force passes them by, except See confidential information, which follows their profile when they are in one; in no profile they keep it, unless the map is strict with exempt users. ACL Manager keeps no list of them; Odoo decides."
+msgstr "Ningún mapa cambia los grupos de estas personas: poner un mapa en vigor las deja como están, salvo Ver información confidencial, que sigue a su perfil cuando están en uno; fuera de todo perfil la conservan, salvo que el mapa sea estricto con los exentos. El Gestor ACL no guarda una lista de ellas; lo decide Odoo."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_profile_member__is_exempt
+msgid "No map changes this person's groups (Settings administrator, portal or public), except See confidential information, which follows the profile here."
+msgstr "Ningún mapa cambia los grupos de esta persona (administrador de Ajustes, portal o público), salvo Ver información confidencial, que sigue al perfil de aquí."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_kanban
+msgid "No map changes this person's groups, except See confidential information"
+msgstr "Ningún mapa cambia los grupos de esta persona, salvo Ver información confidencial"
 
 #. module: pns_acl_manager
 #: model_terms:ir.actions.act_window,help:pns_acl_manager.action_acl_map
@@ -1634,6 +1887,11 @@ msgstr "No hay nada marcado: elige. Si se conserva, pasa a grupo extra y se ve e
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
+msgid "Nothing is pending: Odoo already holds what this map gives."
+msgstr "No queda nada pendiente: Odoo ya tiene lo que da este mapa."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
 msgid "Nothing to copy."
 msgstr "No hay nada que copiar."
 
@@ -1655,13 +1913,23 @@ msgstr "Número de usuarios"
 #. module: pns_acl_manager
 #. openerp-web
 #: code:addons/pns_acl_manager/static/src/js/acl_board_v14.js:0
-msgid "Odoo decides who is exempt. It is changed in Settings → Users → Access rights, not here."
-msgstr "Odoo decide quién es exento. Se cambia en Ajustes → Usuarios → Permisos de acceso, no aquí."
+msgid "Odoo decides who is exempt, in Settings → Users → Access rights. Drag a card onto a profile to put the person in it: only See confidential information follows the profile."
+msgstr "Odoo decide quién es exento, en Ajustes → Usuarios → Permisos de acceso. Arrastra una tarjeta a un perfil para meter a la persona: solo Ver información confidencial sigue al perfil."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_profile__group_ids
 msgid "Odoo groups every member of this profile gets when its map is put in force."
 msgstr "Grupos de Odoo que recibe cada miembro de este perfil cuando su mapa se pone en vigor."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_map__confidential_strict
+msgid "Off: an exempt person (Settings administrator) in no profile of the map keeps See confidential information. On: only a profile of the map gives it."
+msgstr "Desmarcado: una persona exenta (administrador de Ajustes) que no está en ningún perfil del mapa conserva Ver información confidencial. Marcado: solo la da un perfil del mapa."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_restrictions_wizard__replace
+msgid "Off: what the file has is added to the map and nothing is taken out. On: the map ends with the restrictions of the file and no other."
+msgstr "Sin marcar: lo del fichero se añade al mapa y no se quita nada. Marcado: el mapa queda con las restricciones del fichero y ninguna más."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_safeguard__enabled
@@ -1699,7 +1967,9 @@ msgid "Open Tools from the record this acts on."
 msgstr "Abre Herramientas desde el registro sobre el que actúa."
 
 #. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_result_form
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
 msgid "Open the map"
 msgstr "Abrir el mapa"
 
@@ -1712,6 +1982,17 @@ msgstr "Abrir los mapas"
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_force_case__option_ids
 msgid "Options"
 msgstr "Opciones"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map__original_json
+msgid "Original"
+msgstr "Mapa original"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map__original_at
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+msgid "Original from"
+msgstr "Original del"
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_profile_group__other_profile_ids
@@ -1746,6 +2027,11 @@ msgstr "Cambios pendientes aplicados"
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 msgid "Pending changes of \"%s\" applied"
 msgstr "Cambios pendientes de «%s» aplicados"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
+msgid "Pending: Odoo holds something else now. If you apply it"
+msgstr "Pendiente: Odoo tiene ahora otra cosa. Si lo aplicas"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_map.py:0
@@ -1807,9 +2093,11 @@ msgstr "Personas con cambios pendientes"
 #: code:addons/pns_acl_manager/static/src/js/acl_board_v14.js:0
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_event__map_id
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_force_wizard__map_id
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_original_wizard__map_id
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_profile__map_id
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_profile_group__map_id
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_profile_member__map_id
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__map_id
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_tools_wizard__map_id
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_form
 msgid "Permission map"
@@ -1868,9 +2156,29 @@ msgid "Profile"
 msgstr "Perfil"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Profile \"%(profile)s\" gives again: %(groups)s"
+msgstr "El perfil «%(profile)s» vuelve a dar: %(groups)s"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Profile \"%(profile)s\" no longer gives: %(groups)s"
+msgstr "El perfil «%(profile)s» deja de dar: %(groups)s"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/utils/map_io.py:0
 msgid "Profile \"%s\""
 msgstr "Perfil «%s»"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Profile \"%s\" comes back, with its groups"
+msgstr "El perfil «%s» vuelve, con sus grupos"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Profile \"%s\" goes away: it was added"
+msgstr "El perfil «%s» desaparece: se había añadido"
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_form
@@ -1988,6 +2296,22 @@ msgid "Record rules"
 msgstr "Reglas de registro"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_io.py:0
+msgid "Restrictions imported onto \"%s\""
+msgstr "Restricciones importadas sobre «%s»"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Restrictions of \"%s\" exported"
+msgstr "Restricciones de «%s» exportadas"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__result_text
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__result_text
+msgid "Result"
+msgstr "Resultado"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_force_hidden__count
 msgid "Rows hidden"
@@ -2018,6 +2342,26 @@ msgstr "Reglas para huecos que Odoo deja abiertos, cada una apagada hasta que un
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_safeguard_form
 msgid "Safeguard"
 msgstr "Salvaguarda"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Safeguard \"%s\" is off again in the map"
+msgstr "La salvaguarda «%s» vuelve a estar quitada en el mapa"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Safeguard \"%s\" is on again in the map"
+msgstr "La salvaguarda «%s» vuelve a estar puesta en el mapa"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Safeguard \"%s\" would be turned off"
+msgstr "La salvaguarda «%s» se quitaría"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "Safeguard \"%s\" would be turned on"
+msgstr "La salvaguarda «%s» se activaría"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/utils/map_io.py:0
@@ -2056,6 +2400,11 @@ msgstr "Salvaguardas"
 #: code:addons/pns_acl_manager/models/acl_safeguard.py:0
 msgid "Safeguards are turned on and off in a map: its Safeguards tab, then Put in force or Apply pending changes."
 msgstr "Las salvaguardas se encienden y apagan en un mapa: su pestaña Salvaguardas, y luego Poner en vigor o Aplicar cambios pendientes."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
+msgid "Safeguards made in this database"
+msgstr "Salvaguardas creadas en esta base"
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_map__safeguard_pending_count
@@ -2147,6 +2496,21 @@ msgid "Selector group"
 msgstr "Grupo selector"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Selector of %(model)s comes back to profile \"%(profile)s\""
+msgstr "El selector de %(model)s vuelve al perfil «%(profile)s»"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Selector of %(model)s in profile \"%(profile)s\" goes back to how it was"
+msgstr "El selector de %(model)s en el perfil «%(profile)s» vuelve a como estaba"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "Selector of %(model)s leaves profile \"%(profile)s\""
+msgstr "El selector de %(model)s sale del perfil «%(profile)s»"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_selector__selector_rule_id
 msgid "Selector rule"
 msgstr "Regla del selector"
@@ -2225,6 +2589,11 @@ msgid "Step"
 msgstr "Paso"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map__confidential_strict
+msgid "Strict with exempt users"
+msgstr "Estricto con los exentos"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_snapshot_wizard__summary
 msgid "Summary"
 msgstr "Resumen"
@@ -2250,6 +2619,11 @@ msgid "Take it away from these people"
 msgstr "Quitárselo a estas personas"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_restrictions_wizard__replace
+msgid "Take out what the file does not have"
+msgstr "Quitar lo que el fichero no tiene"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
 msgid "Take them out of the map"
 msgstr "Sacarlo del mapa"
@@ -2263,6 +2637,11 @@ msgstr "Quitar este grupo del perfil"
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_kanban
 msgid "Take this person out of the map"
 msgstr "Sacar a esta persona del mapa"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
+msgid "Taken out of the map"
+msgstr "Quitado del mapa"
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__target_in_force
@@ -2320,7 +2699,7 @@ msgid "The domain must be a list."
 msgstr "El dominio debe ser una lista."
 
 #. module: pns_acl_manager
-#: code:addons/pns_acl_manager/wizard/acl_map_import_wizard.py:0
+#: code:addons/pns_acl_manager/utils/map_io.py:0
 msgid "The file is not JSON: %s"
 msgstr "El fichero no es JSON: %s"
 
@@ -2355,6 +2734,11 @@ msgid "The group whose reading the rule narrows. Only a group a module brings: a
 msgstr "El grupo cuya lectura restringe la regla. Solo un grupo que traiga un módulo: un fichero de mapa tiene que poder nombrarlo."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__has_history_map
+msgid "The history has the map"
+msgstr "El histórico tiene el mapa"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_history.py:0
 msgid "The history is never changed."
 msgstr "El histórico nunca se cambia."
@@ -2380,14 +2764,44 @@ msgid "The job of these people. Propose names and descriptions renames only the 
 msgstr "El puesto de estas personas. Proponer nombres y descripciones solo renombra los perfiles que nombró una máquina; escríbelo o corrígelo como quieras."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_history__map_json
+msgid "The map"
+msgstr "El mapa"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_map__in_force
 msgid "The map Odoo follows. Only one map is in force; it changes when another one is put in force."
 msgstr "El mapa que sigue Odoo. Solo un mapa está en vigor; cambia cuando se pone otro en vigor."
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
+msgid "The map already had it: nothing changed."
+msgstr "El mapa ya lo tenía: no ha cambiado nada."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+msgid "The map as it is now becomes its original: from here on, Discard changes comes back to this point. It could no longer undo this:"
+msgstr "El mapa tal como está ahora pasa a ser su original: a partir de aquí, Descartar cambios vuelve a este punto. Ya no se podría deshacer esto:"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_copy_wizard__history_part
+msgid "The map as it was put in force then; what no longer exists in Odoo is left out. Or what each person held right before, to undo that put in force: its profiles are made again by joining people who held nearly the same."
+msgstr "El mapa como se puso en vigor entonces; lo que ya no existe en Odoo se queda fuera. O lo que tenía cada persona justo antes, para deshacer aquella puesta en vigor: los perfiles se vuelven a hacer juntando a quienes tenían casi lo mismo."
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
-msgid "The map chosen is emptied and gets what is copied. Nothing reaches Odoo until a map is put in force."
-msgstr "El mapa elegido se vacía y recibe lo copiado. Nada llega a Odoo hasta poner un mapa en vigor."
+msgid "The map chosen is emptied and gets what is copied. If it has changes not kept anywhere, they are saved first in another map. Nothing reaches Odoo until a map is put in force."
+msgstr "El mapa elegido se vacía y recibe lo que se copia. Si tiene cambios que no están guardados en ningún sitio, antes se guardan en otro mapa. Nada llega a Odoo hasta que un mapa se pone en vigor."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+msgid "The map goes back to how it was when it was last applied. All of this is undone at once. Nobody's permissions in Odoo change: these changes had not reached Odoo."
+msgstr "El mapa vuelve a como estaba la última vez que se aplicó. Todo esto se deshace de una vez. Los permisos de nadie cambian en Odoo: estos cambios aún no habían llegado."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_original_wizard_form
+msgid "The map goes back to its original. All of this is undone at once. Nobody's permissions in Odoo change: this map is not in force."
+msgstr "El mapa vuelve a su original. Todo esto se deshace de una vez. Los permisos de nadie cambian en Odoo: este mapa no está en vigor."
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
@@ -2398,6 +2812,11 @@ msgstr "El mapa aún no tiene perfiles."
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 msgid "The map in force cannot be deleted. Put another map in force first."
 msgstr "El mapa en vigor no se puede borrar. Pon antes otro mapa en vigor."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "The map in force is accepted by applying its pending changes."
+msgstr "El mapa en vigor se da por bueno aplicando sus cambios pendientes."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_profile_member__is_pending
@@ -2415,6 +2834,16 @@ msgid "The map is gone."
 msgstr "El mapa ya no existe."
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "The map is no longer strict with exempt users"
+msgstr "El mapa deja de ser estricto con los exentos"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "The map is strict with exempt users again"
+msgstr "El mapa vuelve a ser estricto con los exentos"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_tools_wizard__map_id
 msgid "The map of the form Tools was opened from."
 msgstr "El mapa de la ficha desde la que se abrió Herramientas."
@@ -2425,6 +2854,21 @@ msgid "The map put in force right after this copy was taken."
 msgstr "El mapa puesto en vigor justo después de sacar esta copia."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_copy_wizard__history_part__map
+msgid "The map put in force, with its profiles"
+msgstr "El mapa que se puso en vigor, con sus perfiles"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_history__map_json
+msgid "The map put in force, with its profiles, as it was then. Records from before 3.0.70 do not have it."
+msgstr "El mapa que se puso en vigor, con sus perfiles, como estaba entonces. Los registros anteriores a la 3.0.70 no lo tienen."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_original_wizard.py:0
+msgid "The map was edited after this list was shown. Close it and open it again to see what would be undone now."
+msgstr "El mapa se editó después de enseñar esta lista. Ciérrala y ábrela otra vez para ver qué se desharía ahora."
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_safeguard__model_name
 msgid "The model whose rows the group reads narrowed, such as account.payment."
 msgstr "El modelo cuyas filas lee el grupo restringidas, como account.payment."
@@ -2433,6 +2877,16 @@ msgstr "El modelo cuyas filas lee el grupo restringidas, como account.payment."
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
 msgid "The profile gives what its people share. Extra groups are what this person holds beyond it. Take one out here to remove it from this person only."
 msgstr "El perfil da lo que comparten sus personas. Los grupos extra son lo que esta persona tiene además. Quita uno aquí para quitárselo solo a esta persona."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
+msgid "The profiles are made again by joining people who held nearly the same, with other names. To get them as they were, choose the map put in force."
+msgstr "Los perfiles se rehacen juntando a quienes tenían casi lo mismo, con otros nombres. Para tenerlos como estaban, elige el mapa que se puso en vigor."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
+msgid "The record is what Odoo held right before that moment. What changed in Odoo since then comes out as pending on the map in force."
+msgstr "El registro es lo que Odoo tenía justo antes de ese momento. Lo que haya cambiado en Odoo desde entonces saldrá como pendiente en el mapa en vigor."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_map__safeguard_ids
@@ -2461,6 +2915,16 @@ msgstr "Estos contactos confidenciales taparían la empresa %s de esta base de d
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/utils/map_io.py:0
+msgid "This file has no restrictions: choose one exported with Export restrictions, a map or a history record."
+msgstr "Este fichero no tiene restricciones: elige uno sacado con Exportar restricciones, un mapa o un registro del histórico."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_io.py:0
+msgid "This file has restrictions only, no profiles. Open the map that gets them: Tools, Import restrictions."
+msgstr "Este fichero solo tiene restricciones, sin perfiles. Abre el mapa que las recibe: Herramientas, Importar restricciones."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_io.py:0
 msgid "This file is neither a permission map nor a history record."
 msgstr "Este fichero no es un mapa de permisos ni un registro del histórico."
 
@@ -2470,14 +2934,34 @@ msgid "This filter only takes = or !="
 msgstr "Este filtro solo admite = o !="
 
 #. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
+msgid "This map gets the safeguards, confidential accounts and confidential contacts of the file. Its profiles, groups and people stay as they are. The file may have only restrictions, or be a whole map or a history record: the rest of it is not read."
+msgstr "Este mapa recibe las salvaguardas, cuentas confidenciales y contactos confidenciales del fichero. Sus perfiles, grupos y personas quedan como están. El fichero puede tener solo restricciones, o ser un mapa entero o un registro del histórico: lo demás no se lee."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_original_wizard.py:0
+msgid "This map has no changes to undo."
+msgstr "Este mapa no tiene cambios que deshacer."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_map.py:0
+msgid "This map has no original to go back to."
+msgstr "Este mapa no tiene un original al que volver."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
+msgid "This map is in force: what changed waits here until you apply the pending changes."
+msgstr "Este mapa está en vigor: lo que ha cambiado espera aquí hasta que apliques los cambios pendientes."
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
 msgid "This map is not in force. What you change here does nothing in Odoo until it is put in force."
 msgstr "Este mapa no está en vigor. Lo que cambies aquí no hace nada en Odoo hasta ponerlo en vigor."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
-msgid "This person is exempt (Settings administrator, portal or public): no map changes their groups, so this profile does nothing for them."
-msgstr "Esta persona es exenta (administrador de Ajustes, portal o público): ningún mapa cambia sus grupos, así que este perfil no hace nada para ella."
+msgid "This person is exempt (Settings administrator, portal or public): no map changes their groups, except See confidential information, which follows this profile."
+msgstr "Esta persona es exenta (administrador de Ajustes, portal o público): ningún mapa cambia sus grupos, salvo Ver información confidencial, que sigue a este perfil."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_another
@@ -2503,6 +2987,11 @@ msgstr "Este perfil es de un mapa que no está en vigor. Lo que cambies aquí no
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_form
 msgid "This profile belongs to the map in force. What you change here waits until <strong>Apply pending changes</strong> on the map."
 msgstr "Este perfil es del mapa en vigor. Lo que cambies aquí espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
+msgid "This record is from before 3.0.70 and does not have the map: its profiles cannot come back with their names. They are made again by joining people who held nearly the same, and each one is named after the categories of its groups."
+msgstr "Este registro es anterior a la 3.0.70 y no lleva el mapa: sus perfiles no pueden volver con sus nombres. Se rehacen juntando a quienes tenían casi lo mismo, y cada uno se llama como las categorías de sus grupos."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_exempt_report_form
@@ -2539,6 +3028,11 @@ msgstr "Encendiendo y apagando salvaguardas"
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_snapshot_wizard__max_differences
 msgid "Two people share a profile when what they hold differs in at most this many groups. 0 makes one profile per exact set. What a person holds beyond the profile stays with them as extra groups."
 msgstr "Dos personas comparten perfil cuando lo que tienen difiere como mucho en este número de grupos. Con 0 hay un perfil por cada conjunto exacto. Lo que una persona tenga además del perfil se queda con ella como grupos extra."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_original_wizard__mode__discard
+msgid "Undo the changes"
+msgstr "Deshacer los cambios"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_selector.py:0
@@ -2592,6 +3086,7 @@ msgid "Users · %s"
 msgstr "Usuarios · %s"
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_restrictions_wizard.py:0
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_import_wizard_result_form
 msgid "Warnings"
 msgstr "Avisos"
@@ -2602,9 +3097,14 @@ msgid "What \"%s\" would hide from whoever lacks See confidential information. L
 msgstr "Lo que «%s» taparía a quien no tiene Ver información confidencial. Busca configuración (impuestos, posiciones fiscales, ubicaciones de stock): Odoo calcula con las filas que lee la persona."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_copy_wizard__history_part__odoo
+msgid "What Odoo held right before"
+msgstr "Lo que Odoo tenía justo antes"
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_history_form
-msgid "What Odoo held right before a map was put in force. Nobody changes or deletes it. To go back to it: <strong>Tools → Copy onto a map</strong>, then put that map in force."
-msgstr "Lo que Odoo tenía justo antes de poner un mapa en vigor. Nadie lo cambia ni lo borra. Para volver a ello: <strong>Herramientas → Copiar sobre un mapa</strong> y luego pon ese mapa en vigor."
+msgid "What Odoo held right before a map was put in force, and that map with its profiles. Nobody changes or deletes it. To go back to either: <strong>Tools → Copy onto a map</strong>, then put that map in force."
+msgstr "Lo que Odoo tenía justo antes de poner un mapa en vigor, y ese mapa con sus perfiles. Nadie lo cambia ni lo borra. Para volver a cualquiera de los dos: <strong>Herramientas → Copiar sobre un mapa</strong> y luego pon ese mapa en vigor."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_map__applied_state
@@ -2657,6 +3157,21 @@ msgid "What the confidential lists hide from whoever lacks <strong>See confident
 msgstr "Lo que tapan las listas confidenciales a quien no tiene <strong>Ver información confidencial</strong>, modelo a modelo. Busca configuración (impuestos, posiciones fiscales, ubicaciones de stock): Odoo calcula con las filas que lee la persona."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_map__copied_json
+msgid "What the map held right after something was copied onto it. If it still holds that, there is nothing of anybody to save before the next copy."
+msgstr "Lo que tenía el mapa justo después de copiarle algo encima. Si sigue igual, no hay trabajo de nadie que guardar antes de la siguiente copia."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_map__original_json
+msgid "What the map held when it was last put in force or accepted. Against it the map tells what changed since, and goes back."
+msgstr "Lo que tenía el mapa cuando se puso en vigor o se dio por bueno por última vez. Con ello el mapa dice qué ha cambiado desde entonces, y vuelve atrás."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
+msgid "What this map held is saved in another map"
+msgstr "Lo que tenía este mapa queda guardado en otro mapa"
+
+#. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_form
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_snapshot_wizard_form
@@ -2679,6 +3194,16 @@ msgid "What this profile lets people do, and what not: Propose names and descrip
 msgstr "Lo que este perfil deja hacer y lo que no: Proponer nombres y descripciones la rellena si está vacía"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__history_part
+msgid "What to copy"
+msgstr "Qué copiar"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_original_wizard__mode
+msgid "What to do"
+msgstr "Qué hacer"
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_safeguard__enabled
 msgid "Whether its rules are in Odoo now. The map in force decides: change it on the map (Safeguards tab), then put it in force or apply the pending changes."
 msgstr "Si sus reglas están ahora en Odoo. Lo decide el mapa en vigor: cámbialo en el mapa (pestaña Salvaguardas) y ponlo en vigor o aplica los cambios pendientes."
@@ -2692,6 +3217,11 @@ msgstr "Qué registros se pueden elegir, como dominio de Odoo. Vacío: sin lími
 #: model:ir.model.fields.selection,name:pns_acl_manager.selection__acl_force_wizard__step__plan
 msgid "Who gains and loses what"
 msgstr "Quién gana y pierde qué"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_restrictions_wizard_form
+msgid "Who may see confidential information does not travel: each profile of this map says it."
+msgstr "Quién puede ver la información confidencial no viaja: lo dice cada perfil de este mapa."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_confidential_account__note
@@ -2720,6 +3250,11 @@ msgstr "Escribiendo las reglas de un perfil por empresa"
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 msgid "Writing the rules of confidential information"
 msgstr "Escribiendo las reglas de la información confidencial"
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_original.py:0
+msgid "as Odoo has them"
+msgstr "las que tenga en Odoo"
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_kanban
@@ -2765,6 +3300,31 @@ msgstr "personas. Ningún perfil ni grupo extra se los da, así que poner en vig
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_form
 msgid "people. Nothing is written until <strong>Tools → Apply pending changes</strong>."
 msgstr "personas. No se escribe nada hasta <strong>Herramientas → Aplicar cambios pendientes</strong>."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
+msgid "The map chosen is emptied and gets what is copied. Nothing reaches Odoo until a map is put in force."
+msgstr "El mapa elegido se vacía y recibe lo copiado. Nada llega a Odoo hasta poner un mapa en vigor."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/utils/map_io.py:0
+msgid "%s is exempt here: no map changes them"
+msgstr "%s es exento aquí: ningún mapa le cambia"
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_tools_wizard_form
+msgid "Copy onto a map: a new map, or one that exists, gets what Odoo held then. To go back to it, put that map in force."
+msgstr "Copiar sobre un mapa: un mapa nuevo, o uno que ya existe, recibe lo que Odoo tenía entonces. Para volver a ello, pon ese mapa en vigor."
+
+#. module: pns_acl_manager
+#: model_terms:ir.actions.act_window,help:pns_acl_manager.action_acl_history
+msgid "Each time a map is put in force, what Odoo held right before is kept here. Nobody changes or deletes it."
+msgstr "Cada vez que un mapa se pone en vigor, aquí se guarda lo que Odoo tenía justo antes. Nadie lo cambia ni lo borra."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_history_form
+msgid "What Odoo held right before a map was put in force. Nobody changes or deletes it. To go back to it: <strong>Tools → Copy onto a map</strong>, then put that map in force."
+msgstr "Lo que Odoo tenía justo antes de poner un mapa en vigor. Nadie lo cambia ni lo borra. Para volver a ello: <strong>Herramientas → Copiar sobre un mapa</strong> y luego pon ese mapa en vigor."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_map__confidential_counted_at
@@ -2825,11 +3385,6 @@ msgstr "Un extra propio conserva lo que Odoo tiene y no cambia a nadie más."
 #: code:addons/pns_acl_manager/wizard/acl_force_wizard.py:0
 msgid "Closest profile: %s. What they hold beyond it stays as own extras."
 msgstr "Perfil más cercano: %s. Lo que tenga de más se queda como extras propios."
-
-#. module: pns_acl_manager
-#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_snapshot_wizard_form
-msgid "Each row is a profile: people who hold nearly the same, and what they all share. What one of them holds beyond it stays with that person as an own extra, so the map takes nothing away from anybody. Exempt users are left out. Change Differences allowed and group again for fewer or more profiles."
-msgstr "Cada fila es un perfil: personas que tienen casi lo mismo, y lo que todas comparten. Lo que una tenga de más se queda con esa persona como extra propio, así que el mapa no quita nada a nadie. Los exentos se dejan fuera. Cambia Diferencias permitidas y vuelve a agrupar para tener menos o más perfiles."
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_map.py:0

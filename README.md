@@ -107,7 +107,7 @@ last step runs in the background with a progress window (`pns.progress.job`
 of `pns_base`), in one transaction:
 
 1. What Odoo holds **now** is copied to the history (read from Odoo, not
-   from the map).
+   from the map), and the map itself with it.
 2. The map is written for everybody it manages.
 3. The map becomes the one in force; the log says so.
 
@@ -128,15 +128,40 @@ The code fixes the answers; the default keeps what Odoo holds. **Ask the
 agent** words each case in the user's language and may pick another of the
 allowed answers. Then the second step shows who gains and loses what.
 
+## Undo what is pending
+
+A map is edited in place: a card moved is saved at once and waits on the map.
+Beside it the map keeps its **original** (`original_json`): what it held when
+it was last put in force or applied or, on a map not in force, when it was
+made or last accepted. What changed is read by comparing the two, never from
+a list of changes. In the map's Tools:
+
+- **Cancel pending changes** (the map in force) and **Discard changes** (any
+  other): the map goes back to its original, all at once. Before the last
+  button it says, one by one, what is undone: who goes back to which profile,
+  which groups a profile gives again, which profiles come back.
+- **Accept changes** (a map not in force): what it holds now is its original.
+
+Only the map is written: these changes had not reached Odoo, and what somebody
+changed by hand in Odoo is not touched. Names, descriptions and colours of
+profiles are not permissions and stay. What no longer exists in Odoo is left
+out. A new user who joined by *Join new users* is no change. If the map is
+edited while the list is open, nothing is done and it says so. A map in force
+that had changes waiting when 3.0.70 came has no original until it is applied.
+
 ## History
 
-`acl.history` holds everything about permissions right before each put in
+`acl.history` holds the map put in force, with its profiles, and everything
+about permissions right before each put in
 force: every internal user's groups (exempt included, for reference; they
 are never restored), the groups, access rows and rules made by hand. It is
 **never changed nor deleted**. From a record: **Copy onto a map** or
 **Export**. A group made by hand that is gone can be made again, with
-nobody in it. Going back is two acts, kept apart: copy the record onto a
-map, then put that map in force.
+nobody in it. Copying asks which of the two: the map with its own profiles,
+or what Odoo held right before (profiles are then made by joining people who
+held nearly the same, each named after the categories of its groups: a record
+from before 3.0.70 has only this, and the dialog says so). Going back is two acts, kept apart: copy the record
+onto a map, then put that map in force.
 
 ## Access rows (the CSV)
 
@@ -249,8 +274,9 @@ The rules name the account code, not a field of the account: ACL Manager
 does not depend on accounting, and without it no rule is written. They do
 not hide what does not point at those accounts: a purchase order stays
 visible.
-Exempt users (Settings administrators) are not changed by a map: give them
-the group by hand if they must read these accounts. Copying, exporting and
+Exempt users (Settings administrators) are not changed by a map, except this
+key: in a profile of the map, they get *See confidential information* or lose
+it as their profile says; in no profile, see *Exempt users*. Copying, exporting and
 importing a map carry the codes, with every account each one covers for
 whoever reads the file; importing warns when a code covers no account there,
 or when accounting is not installed. The history keeps the codes held.
@@ -304,8 +330,22 @@ history keeps the contacts held.
 
 ## Exempt users
 
-No map ever rewrites their groups: portal and public users, the superuser,
-anybody who is not an internal user, and Settings administrators.
+No map rewrites their groups: portal and public users, the superuser,
+anybody who is not an internal user, and Settings administrators. One
+exception: *See confidential information* follows their profile when they are
+in one. In no profile, each map says it with **Strict with exempt users**
+(`confidential_strict`):
+
+- **Off** (default): they keep the key if they hold it. For a company that
+  trusts whoever runs its system with everything.
+- **On**: only a profile gives it; putting the map in force takes it from the
+  others. For a company where whoever runs the system must not read payroll
+  or banks. It is an order, not a lock: whoever administers Settings can give
+  the key back to themselves; the map then counts them as pending, and
+  applying takes it away again.
+
+Copying, exporting and importing the map carry it; restrictions alone do not
+(who reads does not travel with them).
 `res.users._acl_is_exempt()` says who; `acl_exempt_reason` says why. To
 make someone exempt, give them *Administration: Settings*; there is no
 button here on purpose, it would hand out admin rights.
@@ -328,7 +368,9 @@ menu on 17 and later) and it opens one wizard, `acl.tools.wizard`, written in
 Python and XML. Forms have no header buttons.
 
 - **Permission maps** — Tools in the list: Snapshot, Import. Tools in a map's
-  form: **Put in force** / **Apply pending changes**, Copy, Export, Propose
+  form: **Put in force** / **Apply pending changes**, **Cancel pending changes**
+  / **Discard changes**, **Accept changes**, Copy, Export, **Export
+  restrictions**, **Import restrictions**, Propose
   names and descriptions (the job of each profile's people, only where a
   machine named it, and one sentence with what it lets them do, only where
   the description is empty; the name is what boards and pickers show). Odoo's **Duplicate** is the same
@@ -337,8 +379,11 @@ Python and XML. Forms have no header buttons.
   profile holds its groups and its users. Two boards move them by dragging,
   on that map:
   - **Users**: one column per profile, one card per person. A last column
-    shows the exempt users, read only.
+    shows the exempt users; drag one onto a profile to put the person in it
+    (only *See confidential information* follows that profile for them).
   - **Groups**: one column per profile, one card per group; **+** to add.
+  - On both, drag a column by its title, or a row of the left panel, to
+    change the order of the profiles. The order is kept on the map.
 - **History** — Tools in a record's form: Copy onto a map, Export.
 - **Exempt users**, **Log** (a chip per kind).
 
@@ -346,7 +391,24 @@ Python and XML. Forms have no header buttons.
 
 JSON with `what` (`acl.map` or `acl.history`), no version. People go by
 login, module groups by XML id, hand-made groups by name. An import makes a
-new map, not in force; what is not in the instance is left out and said.
+new map, not in force; what is not in the instance is left out and said. A
+history file makes two: what Odoo held, and the map put in force then.
+
+**Copying onto a map that exists** empties it. What it held is saved first in
+another map, unless it is kept already: it is as its original, or it is a copy
+nobody edited. At the end the dialog names that map and, on the map in force,
+says person by person what is pending: what Odoo holds now and the copy does
+not give, or the other way round.
+
+**Restrictions alone** (`acl.restrictions`): the safeguards, confidential
+accounts and confidential contacts of a map, without profiles, groups or
+people, to try them apart. *Export restrictions* and *Import restrictions* are
+in the Tools of any map, in force or not. They come onto that map as if
+somebody edited it: on the map in force they wait to be applied, and can be
+cancelled. They are added; nothing is taken out unless *Take out what the
+file does not have* is on. A map or a history file works too: only that part
+is read. Who holds *See confidential information* does not travel: it is a
+group of each profile.
 
 ## Knowledge + agent
 

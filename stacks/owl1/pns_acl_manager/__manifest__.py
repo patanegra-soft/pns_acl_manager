@@ -4,7 +4,7 @@
 
 {
     'name': 'ACL Manager',
-    'version': '3.0.67',
+    'version': '3.0.76',
     'category': 'Patanegra AI/Agents',
     'summary': 'Permission maps of profiles; history before each put in force; agentic advice.',
     'description': """
@@ -59,6 +59,8 @@ See static/description/index.html for the English Apps description.
         'wizard/acl_force_wizard_views.xml',
         'wizard/acl_copy_wizard_views.xml',
         'wizard/acl_map_import_wizard_views.xml',
+        'wizard/acl_original_wizard_views.xml',
+        'wizard/acl_restrictions_wizard_views.xml',
         'wizard/acl_tools_wizard_views.xml',
         'wizard/acl_exempt_report_views.xml',
         'views/res_users_views.xml',
