@@ -11,7 +11,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.pns_acl_manager.models import acl_safeguard
-from odoo.addons.pns_acl_manager.utils import map_io
+from odoo.addons.pns_acl_manager.utils import acl_state, map_io
 from odoo.addons.pns_base.utils.compat import USER_GROUPS_FIELD
 
 
@@ -145,7 +145,6 @@ class TestAclSafeguard(TransactionCase):
         self.assertEqual(acl_map.safeguard_pending_count, 0)
 
     def test_copy_export_and_history_carry_them(self):
-        from odoo.addons.pns_acl_manager.utils import acl_state, map_io
         safeguard = self.Safeguard.search([('code', '=', 'acme_tags')])
         acl_map = self._map('ACME source', safeguard)
         self.assertEqual(acl_map.copy().safeguard_ids, safeguard)
@@ -201,6 +200,57 @@ class TestAclSafeguard(TransactionCase):
         self.Safeguard._sync_catalog()
         self.assertFalse(missing.exists(), 'Gone from the catalog, gone.')
 
+
+    def test_except_says_who_is_left_out(self):
+        """With it, reading the model through another group does not count."""
+        Group = self.env['res.groups']
+        suffix = self.env.cr.dbname
+        reader, key = [
+            Group.create({'name': 'ACME %s %s' % (name, suffix)}) for name in ('reader', 'key')
+        ]
+        self.env['ir.model.access'].create({
+            'name': 'ACME reader tags',
+            'model_id': self.env['ir.model']._get('res.partner.category').id,
+            'group_id': reader.id, 'perm_read': True,
+        })
+        with self.assertRaises(ValidationError, msg='A group no module brings.'), \
+                self.env.cr.savepoint():
+            self._custom(except_group_ids=[(6, 0, key.ids)])
+        self.env['ir.model.data'].create({
+            'module': 'pns_acl_manager', 'name': 'acme_key_%s' % key.id,
+            'model': 'res.groups', 'res_id': key.id,
+        })
+        ref = 'pns_acl_manager.acme_key_%s' % key.id
+        own = self._custom(except_group_ids=[(6, 0, key.ids)])
+        self.assertEqual(own.except_refs, ref)
+        self.assertEqual(own.except_group_ids, key)
+        self.juan.sudo().write({USER_GROUPS_FIELD: [(4, reader.id)]})
+        holder = self.env['res.users'].sudo().with_context(
+            pns_skip_source_required=True,
+        ).create({
+            'name': 'ACME holder',
+            'login': 'holder-%s@example.com' % suffix,
+            USER_GROUPS_FIELD: [(6, 0, [
+                self.env.ref('base.group_user').id, self.narrow.id, key.id,
+            ])],
+        })
+        self.assertTrue(self._tags(self.juan))
+        # The rules alone: putting a map in force would take groups away.
+        own._write_rules()
+        acl_state.rules_now(self.env)
+        self.assertEqual(self._tags(self.juan), 0)
+        self.assertTrue(self._tags(holder), 'Whoever has the key keeps all.')
+        self.assertTrue(self._tags(self.ana), 'Not of the group narrowed.')
+        # It travels in the file.
+        data = map_io.export_map(self._map('ACME except', own))
+        entry = {e['code']: e for e in data['safeguards']}['acme_own']
+        self.assertEqual(entry['except'], [ref])
+        own.unlink()
+        map_io.Importer(self.env).run(data)
+        made = self.Safeguard.search([('code', '=', 'acme_own')])
+        self.assertEqual(made.except_group_ids, key)
+        made.except_refs = 'acme.not_installed'
+        self.assertFalse(made.available, 'Nobody could be left out: it stays off.')
 
     # ── Made here ───────────────────────────────────────────────────────
 
@@ -280,6 +330,171 @@ class TestAclSafeguard(TransactionCase):
         imported = map_io.Importer(self.env).run(data)
         self.assertFalse(self.Safeguard.search([('code', '=', 'acme_own')]))
         self.assertTrue(any('acme_own' in w for w in imported.warnings))
+
+
+@tagged('post_install', '-at_install', 'pns_acl_manager')
+class TestOwnInvoices(TransactionCase):
+    """Invoicing without accounting: not the whole accounting."""
+
+    def setUp(self):
+        super().setUp()
+        if 'account.move' not in self.env:
+            self.skipTest('Invoicing is not installed.')
+        self.safeguard = self.env['acl.safeguard'].search([('code', '=', 'own_invoices')])
+        self.journal = self.env['account.journal'].create({
+            'name': 'ACME entries', 'code': 'ACMEE', 'type': 'general',
+        })
+        self.biller = self._person('biller', 'account.group_account_invoice')
+        self.reader = self._person(
+            'reader', 'account.group_account_invoice', 'account.group_account_readonly')
+        self.admin = self._person('admin', 'account.group_account_manager')
+
+    def _person(self, login, *refs):
+        groups = [self.env.ref(ref).id for ref in ('base.group_user',) + refs]
+        return self.env['res.users'].sudo().with_context(
+            pns_skip_source_required=True,
+        ).create({
+            'name': 'ACME %s' % login,
+            'login': '%s-%s@example.com' % (login, self.env.cr.dbname),
+            'email': '%s@example.com' % login,
+            USER_GROUPS_FIELD: [(6, 0, groups)],
+        })
+
+    def _entry(self, user):
+        return self.env['account.move'].with_user(user).create({
+            'move_type': 'entry', 'journal_id': self.journal.id,
+        })
+
+    def _reads(self, user, move):
+        return bool(self.env['account.move'].with_user(user).search_count(
+            [('id', '=', move.id)]))
+
+    def test_only_accounting_reads_the_others(self):
+        self.assertTrue(self.safeguard.available)
+        self.assertFalse(self.safeguard.enabled, 'Off by default.')
+        others = self._entry(self.admin)
+        own = self._entry(self.biller)
+        self.assertTrue(self._reads(self.biller, others), 'What Odoo does by itself.')
+        self.safeguard._write_rules()
+        acl_state.rules_now(self.env)
+        self.assertFalse(self._reads(self.biller, others))
+        self.assertTrue(self._reads(self.biller, own))
+        for user in (self.reader, self.admin):
+            self.assertTrue(self._reads(user, others))
+            self.assertTrue(self._reads(user, own))
+
+    def test_every_model_it_covers_is_read_without_error(self):
+        self.safeguard._write_rules()
+        acl_state.rules_now(self.env)
+        covered = [
+            name for name in [self.safeguard.model_name] + list(self.safeguard._entry()['also'])
+            if name in self.env
+        ]
+        self.assertEqual(
+            sorted(self.safeguard.rule_ids.mapped('model_id.model')), sorted(covered))
+        for name in covered:
+            self.env[name].with_user(self.biller).search_count([])
+
+    # ── The daily work of whoever invoices ──────────────────────────────
+
+    def _turn_on(self):
+        self.safeguard._write_rules()
+        acl_state.rules_now(self.env)
+
+    def _forget(self):
+        """Odoo checks who reads when it reads, not when it is in memory."""
+        if hasattr(self.env, 'invalidate_all'):
+            self.env.invalidate_all()
+        else:
+            self.env['base'].flush()
+            self.env['base'].invalidate_cache()
+
+    def _journal(self, kind):
+        journal = self.env['account.journal'].search([
+            ('type', '=', kind), ('company_id', '=', self.env.company.id),
+        ], limit=1)
+        if not journal or (kind != 'bank' and not journal.default_account_id):
+            self.skipTest('This database has no chart of accounts.')
+        return journal
+
+    def _invoice(self, user, move_type, **line):
+        kind = 'sale' if move_type.startswith('out') else 'purchase'
+        journal = self._journal(kind)
+        partner = self.env['res.partner'].sudo().create({'name': 'ACME Ejemplo SL'})
+        return self.env['account.move'].with_user(user).create({
+            'move_type': move_type,
+            'journal_id': journal.id,
+            'partner_id': partner.id,
+            'invoice_date': '2026-01-15',
+            'ref': 'ACME-%s' % partner.id,
+            'invoice_line_ids': [(0, 0, dict({
+                'name': 'ACME work', 'quantity': 1, 'price_unit': 100.0,
+                'account_id': journal.default_account_id.id, 'tax_ids': [(6, 0, [])],
+            }, **line))],
+        })
+
+    def _pay(self, user, invoice):
+        self.env['account.payment.register'].with_user(user).with_context(
+            active_model='account.move', active_ids=invoice.ids,
+        ).create({'journal_id': self._journal('bank').id})._create_payments()
+
+    def _opens(self, user, invoice):
+        """What the invoice form reads, with nothing in memory."""
+        self._forget()
+        return invoice.with_user(user).read([
+            'name', 'state', 'payment_state', 'amount_residual', 'line_ids',
+            'invoice_line_ids', 'invoice_payments_widget',
+            'invoice_outstanding_credits_debits_widget',
+        ])[0]
+
+    def test_invoices_posts_and_collects(self):
+        self._turn_on()
+        invoice = self._invoice(self.biller, 'out_invoice')
+        invoice.action_post()
+        self._pay(self.biller, invoice)
+        self.assertIn(
+            self._opens(self.biller, invoice)['payment_state'], ('paid', 'in_payment'))
+
+    def test_opens_its_bill_that_accounting_paid(self):
+        """Odoo 14 to 16 read the payment's items to paint the bill."""
+        self._turn_on()
+        bill = self._invoice(self.biller, 'in_invoice')
+        bill.action_post()
+        self._pay(self.reader, bill.with_user(self.reader))
+        self.assertIn(
+            self._opens(self.biller, bill)['payment_state'], ('paid', 'in_payment'))
+
+    def test_opens_a_customer_invoice_of_another_already_paid(self):
+        self._turn_on()
+        invoice = self._invoice(self.reader, 'out_invoice')
+        invoice.action_post()
+        self._pay(self.reader, invoice)
+        self.assertTrue(self._opens(self.biller, invoice)['name'])
+
+    def test_opens_an_order_whose_bill_it_does_not_read(self):
+        if 'purchase.order' not in self.env:
+            self.skipTest('Purchase is not installed.')
+        buyer = self._person(
+            'buyer', 'account.group_account_invoice', 'purchase.group_purchase_user')
+        product = self.env['product.product'].create({'name': 'ACME part'})
+        order = self.env['purchase.order'].create({
+            'partner_id': self.env['res.partner'].sudo().create({'name': 'ACME Ejemplo'}).id,
+            'order_line': [(0, 0, {
+                'name': 'ACME part', 'product_id': product.id,
+                'product_qty': 1.0, 'price_unit': 100.0,
+            })],
+        })
+        accountant = self._person(
+            'accountant', 'account.group_account_invoice',
+            'account.group_account_readonly', 'purchase.group_purchase_user')
+        bill = self._invoice(
+            accountant, 'in_invoice', product_id=product.id,
+            purchase_line_id=order.order_line.id)
+        self._turn_on()
+        self._forget()
+        self.assertFalse(self._reads(buyer, bill))
+        read = order.with_user(buyer).read(['name', 'invoice_ids', 'invoice_status'])[0]
+        self.assertNotIn(bill.id, read['invoice_ids'])
 
 
 @tagged('post_install', '-at_install', 'pns_acl_manager')

@@ -125,6 +125,13 @@ class AclProfile(models.Model):
         help='Groups its members hold beyond the profile, added up.',
     )
 
+    pending_count = fields.Integer(
+        string='Pending people',
+        compute='_compute_pending_count',
+        help='People of this profile whose groups in Odoo are not yet what '
+             'the map in force says.',
+    )
+
     _sql_constraints = [
         (
             'map_code_uniq',
@@ -196,6 +203,10 @@ class AclProfile(models.Model):
             ]).unlink()
             for uid in sorted(wanted - set(current)):
                 Member.create({'profile_id': profile.id, 'user_id': uid})
+
+    def _compute_pending_count(self):
+        for profile in self:
+            profile.pending_count = len(profile.member_ids.filtered('is_pending'))
 
     @api.depends('member_ids.extra_group_ids', 'profile_group_ids', 'selector_ids')
     def _compute_counts(self):
