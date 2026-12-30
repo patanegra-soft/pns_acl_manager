@@ -54,6 +54,27 @@ odoo.define('pns_acl_manager.acl_board', function (require) {
             return this._saveProfileOrder(ids);
         },
 
+        /**
+         * A card dropped on another profile: once saved, the whole board is
+         * read again. The profile may have had that group already, and the
+         * figures of the left panel change.
+         * @override
+         */
+        _onAddRecordToColumn: function (ev) {
+            const self = this;
+            this.alive(this.model.moveRecord(ev.data.record.db_id, ev.target.db_id, this.handle))
+                .then(function () {
+                    self._readAgain();
+                })
+                .guardedCatch(this.reload.bind(this));
+        },
+
+        /** No extension has this action: it only reads the left panel and the
+         *  board again. */
+        _readAgain: function () {
+            this.searchModel.dispatch('aclBoardChanged');
+        },
+
         _saveProfileOrder: function (ids) {
             const self = this;
             return this._rpc({
@@ -61,9 +82,7 @@ odoo.define('pns_acl_manager.acl_board', function (require) {
                 method: 'board_resequence',
                 args: [ids],
             }).then(function () {
-                // No extension has this action: it only reads the left panel
-                // and the board again.
-                self.searchModel.dispatch('aclProfileOrderChanged');
+                self._readAgain();
             });
         },
 

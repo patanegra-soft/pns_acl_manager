@@ -132,16 +132,19 @@ class AclProfileGroup(models.Model):
 
     def write(self, vals):
         """Dragging a card moves the group to the other profile. If that
-        profile already has it, the card joins the one there."""
+        profile already has it, the dragged card takes the place of the one
+        there: the board reads the card it moved once it is saved."""
         if 'profile_id' not in vals:
             return super().write(vals)
         target = self.env['acl.profile'].browse(vals['profile_id'])
-        doubled = self.filtered(lambda row: self.search_count([
+        moving = self.browse()
+        for row in self:
+            if row.group_id not in moving.mapped('group_id'):
+                moving |= row
+        doubled = (self | self.search([
             ('profile_id', '=', target.id),
-            ('group_id', '=', row.group_id.id),
-            ('id', '!=', row.id),
-        ]))
-        moving = self - doubled
+            ('group_id', 'in', moving.mapped('group_id').ids),
+        ])) - moving
         for row in self:
             if row.profile_id != target:
                 self.env['acl.event']._log(
@@ -155,8 +158,6 @@ class AclProfileGroup(models.Model):
                     group=row.group_id,
                 )
         doubled.unlink()
-        if not moving:
-            return True
         return super(AclProfileGroup, moving).write(vals)
 
     @api.model

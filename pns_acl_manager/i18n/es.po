@@ -534,6 +534,11 @@ msgstr "Por"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_safeguard.py:0
+msgid "By default anybody who invoices reads every journal entry, payroll and banks included, and anybody who buys reads every vendor bill. Turned on, whoever has neither the accounting features nor the billing administration reads the customer invoices their groups allow, the other invoices they are responsible for or made, and the payments of all these. It covers invoices, journal items, payments, bank statements and the invoice analysis."
+msgstr "De fábrica, quien factura lee todos los asientos, nóminas y bancos incluidos, y quien compra lee todas las facturas de proveedor. Encendida, quien no tiene las funciones de contabilidad ni es administrador de facturación lee las facturas de cliente que le permitan sus grupos, las demás facturas de las que es responsable o que ha creado, y los pagos de todas ellas. Abarca facturas, apuntes, pagos, extractos bancarios y el análisis de facturas."
+
+#. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_safeguard.py:0
 msgid "By default anybody who sells reads every payment, also those to suppliers, banks and employees. Turned on, sales users read only customer payments. Whoever reads payments through another group (accounting) keeps all of them."
 msgstr "De serie, cualquiera que vende lee todos los pagos, también los de proveedores, bancos y empleados. Encendida, quien vende solo lee los pagos de clientes. Quien lee los pagos por otro grupo (contabilidad) los conserva todos."
 
@@ -1029,6 +1034,16 @@ msgstr "Cada caso necesita una respuesta."
 #: code:addons/pns_acl_manager/wizard/acl_snapshot_wizard.py:0
 msgid "Every profile needs a name before saving."
 msgstr "Cada perfil necesita un nombre antes de guardar."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_safeguard__except_group_ids
+msgid "Except who has"
+msgstr "Salvo quien tenga"
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_safeguard__except_refs
+msgid "Except, external ids"
+msgstr "Salvo, ids externos"
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_history.py:0
@@ -1660,11 +1675,6 @@ msgid "Map in force before"
 msgstr "Mapa en vigor antes"
 
 #. module: pns_acl_manager
-#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
-msgid "Map in force. Moving this person or changing their extra groups waits until <strong>Apply pending changes</strong> on the map."
-msgstr "Mapa en vigor. Mover a esta persona o cambiar sus grupos extra espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa."
-
-#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_event__map_name
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_snapshot_wizard__name
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_map_form
@@ -1942,6 +1952,11 @@ msgid "On now: to change its model, group or filter, take it away from the map i
 msgstr "Encendida ahora: para cambiar su modelo, grupo o filtro, quítala antes del mapa en vigor y aplica los cambios pendientes."
 
 #. module: pns_acl_manager
+#: code:addons/pns_acl_manager/models/acl_safeguard.py:0
+msgid "Only accounting reads the whole accounting"
+msgstr "Solo contabilidad lee toda la contabilidad"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 msgid "Only administrators change permissions."
 msgstr "Solo los administradores cambian permisos."
@@ -2029,6 +2044,11 @@ msgid "Pending changes of \"%s\" applied"
 msgstr "Cambios pendientes de «%s» aplicados"
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,field_description:pns_acl_manager.field_acl_profile__pending_count
+msgid "Pending people"
+msgstr "Personas pendientes"
+
+#. module: pns_acl_manager
 #: code:addons/pns_acl_manager/wizard/acl_copy_wizard.py:0
 msgid "Pending: Odoo holds something else now. If you apply it"
 msgstr "Pendiente: Odoo tiene ahora otra cosa. Si lo aplicas"
@@ -2067,6 +2087,16 @@ msgstr "Personas de este mapa con grupos que ningún perfil ni grupo extra del m
 #: model:ir.model.fields,help:pns_acl_manager.field_acl_map__confidential_viewer_count
 msgid "People of this map whose profile or extra groups give See confidential information."
 msgstr "Personas de este mapa cuyo perfil o grupos extra dan Ver información confidencial."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_form
+msgid "People of this profile have changes that are not in Odoo yet. They reach it with <strong>Tools → Apply pending changes</strong> on the map."
+msgstr "Hay personas de este perfil con cambios que aún no están en Odoo. Entran con <strong>Herramientas → Aplicar cambios pendientes</strong> en el mapa."
+
+#. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_profile__pending_count
+msgid "People of this profile whose groups in Odoo are not yet what the map in force says."
+msgstr "Personas de este perfil cuyos grupos en Odoo aún no son los que dice el mapa en vigor."
 
 #. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_map__confidential_viewer_count
@@ -2734,6 +2764,11 @@ msgid "The group whose reading the rule narrows. Only a group a module brings: a
 msgstr "El grupo cuya lectura restringe la regla. Solo un grupo que traiga un módulo: un fichero de mapa tiene que poder nombrarlo."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_safeguard__except_refs
+msgid "The groups left out, by the ids their modules give them, separated by commas."
+msgstr "Los grupos que quedan fuera, por los ids que les dan sus módulos, separados por comas."
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_copy_wizard__has_history_map
 msgid "The history has the map"
 msgstr "El histórico tiene el mapa"
@@ -2960,6 +2995,11 @@ msgstr "Este mapa no está en vigor. Lo que cambies aquí no hace nada en Odoo h
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
+msgid "This person has changes that are not in Odoo yet. They reach it with <strong>Tools → Apply pending changes</strong> on the map."
+msgstr "Esta persona tiene cambios que aún no están en Odoo. Entran con <strong>Herramientas → Aplicar cambios pendientes</strong> en el mapa."
+
+#. module: pns_acl_manager
+#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
 msgid "This person is exempt (Settings administrator, portal or public): no map changes their groups, except See confidential information, which follows this profile."
 msgstr "Esta persona es exenta (administrador de Ajustes, portal o público): ningún mapa cambia sus grupos, salvo Ver información confidencial, que sigue a este perfil."
 
@@ -2982,11 +3022,6 @@ msgstr "El perfil de esta persona en el mapa en vigor. Cambiarlo la mueve; sus g
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_form
 msgid "This profile belongs to a map that is not in force. What you change here does nothing in Odoo until that map is put in force."
 msgstr "Este perfil es de un mapa que no está en vigor. Lo que cambies aquí no hace nada en Odoo hasta poner ese mapa en vigor."
-
-#. module: pns_acl_manager
-#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_form
-msgid "This profile belongs to the map in force. What you change here waits until <strong>Apply pending changes</strong> on the map."
-msgstr "Este perfil es del mapa en vigor. Lo que cambies aquí espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_copy_wizard_form
@@ -3013,11 +3048,6 @@ msgstr "Herramientas"
 #: code:addons/pns_acl_manager/models/acl_safeguard.py:0
 msgid "Turn the safeguard off first: take it away from the map in force and apply the pending changes."
 msgstr "Apaga antes la salvaguarda: quítala del mapa en vigor y aplica los cambios pendientes."
-
-#. module: pns_acl_manager
-#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_safeguard_form
-msgid "Turned on and off by the map in force: its <strong>Safeguards</strong> tab, then Put in force or Apply pending changes."
-msgstr "La enciende y apaga el mapa en vigor: su pestaña <strong>Salvaguardas</strong>, y luego Poner en vigor o Aplicar cambios pendientes."
 
 #. module: pns_acl_manager
 #: code:addons/pns_acl_manager/models/acl_map.py:0
@@ -3224,6 +3254,11 @@ msgid "Who may see confidential information does not travel: each profile of thi
 msgstr "Quién puede ver la información confidencial no viaja: lo dice cada perfil de este mapa."
 
 #. module: pns_acl_manager
+#: model:ir.model.fields,help:pns_acl_manager.field_acl_safeguard__except_group_ids
+msgid "Whoever has one of these groups is not narrowed; everybody else of the group narrowed is, whatever other group they read the model through. Empty: whoever reads the model through another group is not narrowed."
+msgstr "A quien tenga uno de estos grupos no se le restringe; a los demás del grupo restringido sí, lean el modelo por el grupo que lo lean. Vacío: a quien lee el modelo por otro grupo no se le restringe."
+
+#. module: pns_acl_manager
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_confidential_account__note
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_confidential_partner__note
 #: model:ir.model.fields,field_description:pns_acl_manager.field_acl_force_case__reason
@@ -3405,11 +3440,6 @@ msgstr "Conservarlo: añadirlo a los extras propios de %s"
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 msgid "Loses"
 msgstr "Pierde"
-
-#. module: pns_acl_manager
-#: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_form
-msgid "Map in force. Moving this person or changing their own extras waits until <strong>Apply pending changes</strong> on the map."
-msgstr "Mapa en vigor. Mover a esta persona o cambiar sus extras propios espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa."
 
 #. module: pns_acl_manager
 #: model_terms:ir.ui.view,arch_db:pns_acl_manager.view_acl_profile_member_kanban
