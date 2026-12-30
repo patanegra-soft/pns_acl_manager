@@ -2,6 +2,21 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-3.0.79_owl2-3.0.79_owl3-3.0.79 (2026-12-30)
+
+- Groups board: dropping a group on a profile that already had it left the card twice, the next moves unsaved and a warning about discarding changes. It now moves like a person's card.
+- After moving a card, the board and the figures of the left panel are read again.
+
+## owl1-3.0.78_owl2-3.0.78_owl3-3.0.78 (2026-12-30)
+
+- A person and a profile of the map in force warn about pending changes only when there are some.
+- The safeguard form no longer shows fixed notices.
+
+## owl1-3.0.77_owl2-3.0.77_owl3-3.0.77 (2026-12-30)
+
+- New safeguard, off until a map turns it on: Only accounting reads the whole accounting. Whoever invoices without the accounting features no longer reads payroll, banks or other people's vendor bills; customer invoices, their own invoices and the payments of these stay.
+- Except who has, a new field on safeguards: the groups left out. Without it they work as before.
+
 ## owl1-3.0.76_owl2-3.0.76_owl3-3.0.76 (2026-12-30)
 
 - Deleting a profile, copying onto a map or undoing its changes no longer fails right after a map was put in force with questions.

@@ -7,8 +7,9 @@
             <form string="Member">
                 <field name="map_in_force" invisible="1"/>
                 <field name="is_exempt" invisible="1"/>
+                <field name="is_pending" invisible="1"/>
                 <div class="alert alert-secondary" role="alert" attrs="{'invisible': [('is_exempt', '=', False)]}">This person is exempt (Settings administrator, portal or public): no map changes their groups, except See confidential information, which follows this profile.</div>
-                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('map_in_force', '=', False)]}">Map in force. Moving this person or changing their extra groups waits until <strong>Apply pending changes</strong> on the map.</div>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('is_pending', '=', False)]}">This person has changes that are not in Odoo yet. They reach it with <strong>Tools → Apply pending changes</strong> on the map.</div>
                 <div class="alert alert-info" role="alert" attrs="{'invisible': [('map_in_force', '=', True)]}">This map is not in force. What you change here does nothing in Odoo until it is put in force.</div>
                 <div class="oe_title">
                     <div class="o_acl_kind text-muted text-uppercase small">Member <span class="o_acl_force_chip o_acl_force_on" attrs="{'invisible': [('map_in_force', '=', False)]}">In force</span><span class="o_acl_force_chip o_acl_force_off" attrs="{'invisible': [('map_in_force', '=', True)]}">Not in force</span></div>

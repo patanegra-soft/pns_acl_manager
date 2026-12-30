@@ -757,6 +757,9 @@ class TestAclMap(TransactionCase):
             1,
             'Moving a group onto a profile that has it does not double it.',
         )
+        self.assertTrue(row.exists(), 'The board reads the card it moved once it is saved.')
+        self.assertEqual(row.profile_id, office)
+        self.assertFalse(Row.search([('profile_id', '=', store.id), ('group_id', '=', self.sales.id)]))
 
     def test_plus_of_a_column_does_not_double_a_group(self):
         """The + of a board column gives the profile in the context."""
@@ -794,6 +797,25 @@ class TestAclMap(TransactionCase):
         self._put_in_force(acl_map)
         row.invalidate_cache() if hasattr(row, 'invalidate_cache') else row.invalidate_recordset()
         self.assertFalse(row.is_pending)
+
+    def test_a_profile_warns_only_with_something_pending(self):
+        acl_map = self._map('ACME test', [('Office', self.sales, self.juan)])
+        office = acl_map.profile_ids
+
+        def pending():
+            office.invalidate_cache() if hasattr(office, 'invalidate_cache') else (
+                office.env.invalidate_all())
+            # Other users of the database may have joined the profile.
+            self.assertEqual(
+                office.pending_count, len(office.member_ids.filtered('is_pending')))
+            return office.member_ids.filtered(lambda m: m.user_id == self.juan).is_pending
+
+        self._put_in_force(acl_map)
+        self.assertFalse(pending(), 'Applied: nothing to warn about.')
+        office.group_ids = [(4, self.books.id)]
+        self.assertTrue(pending())
+        self._put_in_force(acl_map)
+        self.assertFalse(pending())
 
     # ── Boards: one map, said in the title ──────────────────────────────
 
