@@ -6,22 +6,32 @@
         <field name="arch" type="xml">
             <form string="Copy onto a map">
                 <field name="target_in_force" invisible="1"/>
+                <field name="has_history_map" invisible="1"/>
+                <field name="done" invisible="1"/>
+                <div attrs="{'invisible': [('done', '=', False)]}">
+                    <field name="result_html" nolabel="1" readonly="1" widget="pns_html_readonly"/>
+                </div>
+                <div attrs="{'invisible': [('done', '=', True)]}">
                 <group>
                     <group>
                         <field name="source_map_id" attrs="{'invisible': [('source_map_id', '=', False)]}"/>
                         <field name="source_history_id" attrs="{'invisible': [('source_history_id', '=', False)]}"/>
+                        <field name="history_part" widget="radio" attrs="{'invisible': [('has_history_map', '=', False)]}"/>
                         <field name="target_map_id" options="{'no_create': True}"/>
                         <field name="name" attrs="{'invisible': [('target_map_id', '!=', False)]}"/>
                     </group>
                     <group>
-                        <field name="max_differences" attrs="{'invisible': [('source_history_id', '=', False)]}"/>
+                        <field name="max_differences" attrs="{'invisible': ['|', ('source_history_id', '=', False), ('history_part', '=', 'map')]}"/>
                     </group>
                 </group>
-                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('target_map_id', '=', False)]}">The map chosen is emptied and gets what is copied. Nothing reaches Odoo until a map is put in force.</div>
+                <div class="alert alert-danger" role="alert" attrs="{'invisible': ['|', ('source_history_id', '=', False), ('has_history_map', '=', True)]}">This record is from before 3.0.70 and does not have the map: its profiles cannot come back with their names. They are made again by joining people who held nearly the same, and each one is named after the categories of its groups.</div>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': ['|', '|', ('source_history_id', '=', False), ('has_history_map', '=', False), ('history_part', '!=', 'odoo')]}">The profiles are made again by joining people who held nearly the same, with other names. To get them as they were, choose the map put in force.</div>
+                <div class="alert alert-info" role="alert" attrs="{'invisible': ['|', ('source_history_id', '=', False), ('history_part', '=', 'map')]}">The record is what Odoo held right before that moment. What changed in Odoo since then comes out as pending on the map in force.</div>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('target_map_id', '=', False)]}">The map chosen is emptied and gets what is copied. If it has changes not kept anywhere, they are saved first in another map. Nothing reaches Odoo until a map is put in force.</div>
                 <div class="alert alert-warning" role="alert" attrs="{'invisible': [('target_in_force', '=', False)]}">That map is in force: what is copied waits as pending changes until it is put in force again.</div>
                 <field name="description" placeholder="What this map is for"/>
                 <field name="has_missing" invisible="1"/>
-                <div attrs="{'invisible': [('has_missing', '=', False)]}">
+                <div attrs="{'invisible': ['|', ('has_missing', '=', False), ('history_part', '=', 'map')]}">
                     <p class="text-muted">People held these groups made by hand, and this instance no longer has them. Make them again as they were, with their access rows and rules made by hand, or leave them out of the map.</p>
                     <field name="missing_ids" nolabel="1">
                         <tree editable="bottom" create="false" delete="false">
@@ -30,10 +40,15 @@
                         </tree>
                     </field>
                 </div>
+                </div>
                 <footer>
                     <button name="action_confirm" type="object" string="Copy"
-                            class="btn-primary" icon="fa-clone"/>
-                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                            class="btn-primary" icon="fa-clone"
+                            attrs="{'invisible': [('done', '=', True)]}"/>
+                    <button name="action_open_map" type="object" string="Open the map" class="btn-primary"
+                            attrs="{'invisible': [('done', '=', False)]}"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"
+                            attrs="{'invisible': [('done', '=', True)]}"/>
                 </footer>
             </form>
         </field>

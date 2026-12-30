@@ -63,6 +63,7 @@
                     <group>
                         <group>
                             <field name="put_in_force_at"/>
+                            <field name="confidential_strict"/>
                         </group>
                         <group>
                             <field name="history_id" attrs="{'invisible': [('history_id', '=', False)]}"/>

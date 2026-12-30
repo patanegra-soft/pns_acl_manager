@@ -36,6 +36,20 @@ class AclToolsWizard(models.TransientModel):
         string='Changes not yet in Odoo', compute='_compute_map_changes',
     )
 
+    map_edits = fields.Integer(
+        string='Changes since the original', compute='_compute_map_edits',
+    )
+    map_has_original = fields.Boolean(
+        string='Has an original', compute='_compute_map_edits',
+    )
+
+    @api.depends('map_id')
+    def _compute_map_edits(self):
+        for wizard in self:
+            acl_map = wizard.map_id
+            wizard.map_has_original = bool(acl_map and acl_map._original())
+            wizard.map_edits = len(acl_map._original_changes()) if acl_map else 0
+
     @api.depends('map_id')
     def _compute_map_changes(self):
         for wizard in self:
@@ -79,11 +93,23 @@ class AclToolsWizard(models.TransientModel):
     def action_map_put_in_force(self):
         return self._record('map_id').action_put_in_force()
 
+    def action_map_discard(self):
+        return self.env['acl.original.wizard']._open(self._record('map_id'), 'discard')
+
+    def action_map_accept(self):
+        return self.env['acl.original.wizard']._open(self._record('map_id'), 'accept')
+
     def action_map_copy(self):
         return self._record('map_id').action_copy()
 
     def action_map_export(self):
         return self._record('map_id').action_export()
+
+    def action_map_export_restrictions(self):
+        return self._record('map_id').action_export_restrictions()
+
+    def action_map_import_restrictions(self):
+        return self.env['acl.restrictions.wizard']._open(self._record('map_id'))
 
     def action_map_propose(self):
         """The agent can take a while: it runs in the background and the

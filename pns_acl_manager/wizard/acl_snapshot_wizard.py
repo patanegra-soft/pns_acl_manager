@@ -210,6 +210,7 @@ class AclSnapshotWizard(models.TransientModel):
             user.id: user.sudo().company_ids.ids
             for user in self.line_ids.mapped('user_ids')
         })
+        acl_map._keep_original()
         self.env['acl.event']._log(
             'snapshot',
             _('Snapshot saved as "%(name)s" (%(profiles)s profiles, %(users)s '
