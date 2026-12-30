@@ -13,6 +13,7 @@
                 <field name="description" optional="show"/>
                 <field name="model_name" optional="show"/>
                 <field name="group_name" optional="show"/>
+                <field name="except_group_ids" widget="many2many_tags" optional="show"/>
                 <field name="domain" optional="show"/>
                 <field name="rule_ids" widget="many2many_tags" optional="show"/>
             </tree>
@@ -25,8 +26,6 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <div class="alert alert-info" role="alert">Turned on and off by the map in force: its <strong>Safeguards</strong> tab, then Put in force or Apply pending changes.</div>
-                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('enabled', '=', False)]}">On now: to change its model, group or filter, take it away from the map in force and apply the pending changes first.</div>
                     <div class="oe_title">
                         <div class="o_acl_kind text-muted text-uppercase small">Safeguard</div>
                         <h1 attrs="{'invisible': [('factory', '=', False)]}"><field name="name"/></h1>
@@ -39,6 +38,7 @@
                             <field name="model_label"/>
                             <field name="group_id" options="{'no_create': True}" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
                             <field name="group_ref" required="1" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
+                            <field name="except_group_ids" widget="many2many_tags" options="{'no_create': True}" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
                             <field name="domain" attrs="{'readonly': ['|', ('factory', '=', True), ('enabled', '=', True)]}"/>
                         </group>
                         <group>
@@ -48,6 +48,7 @@
                             <field name="rule_ids" widget="many2many_tags"/>
                         </group>
                     </group>
+                    <p class="text-muted" attrs="{'invisible': ['|', ('factory', '=', True), ('enabled', '=', False)]}">On now: to change its model, group or filter, take it away from the map in force and apply the pending changes first.</p>
                     <field name="description" attrs="{'invisible': [('factory', '=', False)]}"/>
                     <field name="note" placeholder="What it does and why" attrs="{'invisible': [('factory', '=', True)]}"/>
                 </sheet>

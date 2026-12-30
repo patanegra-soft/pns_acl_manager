@@ -185,8 +185,20 @@ export class AclBoardRenderer extends KanbanRenderer {
 
     async saveProfileOrder(ids) {
         await this.orm.call("acl.profile", "board_resequence", [ids]);
-        // Reads the left panel and the board again.
+        await this.readAgain();
+    }
+
+    /** Reads the left panel and the board again. */
+    async readAgain() {
         await this.env.searchModel._notify();
+    }
+
+    /** A card dropped on another profile: once saved, the whole board is read
+     *  again. The profile may have had that group already, and the figures of
+     *  the left panel change. */
+    async sortRecordDrop() {
+        await super.sortRecordDrop(...arguments);
+        await this.readAgain();
     }
 
     /** The rows of the left panel are dragged up and down. */
