@@ -15,6 +15,8 @@ access_acl_force_line_system,acl.force.line system,model_acl_force_line,base.gro
 access_acl_force_hidden_system,acl.force.hidden system,model_acl_force_hidden,base.group_system,1,1,1,1
 access_acl_copy_wizard_system,acl.copy.wizard system,model_acl_copy_wizard,base.group_system,1,1,1,1
 access_acl_copy_missing_system,acl.copy.missing system,model_acl_copy_missing,base.group_system,1,1,1,1
+access_acl_restrictions_wizard_system,acl.restrictions.wizard system,model_acl_restrictions_wizard,base.group_system,1,1,1,1
+access_acl_original_wizard_system,acl.original.wizard system,model_acl_original_wizard,base.group_system,1,1,1,1
 access_acl_tools_wizard_system,acl.tools.wizard system,model_acl_tools_wizard,base.group_system,1,1,1,1
 access_acl_map_import_wizard_system,acl.map.import.wizard system,model_acl_map_import_wizard,base.group_system,1,1,1,1
 access_acl_exempt_report_system,acl.exempt.report system,model_acl_exempt_report,base.group_system,1,1,1,1

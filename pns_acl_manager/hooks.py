@@ -112,6 +112,7 @@ def offer_knowledge_to_mcp(env, reason='manual'):
     if 'ai.context' not in env:
         _resync_selectors(env)
         _resync_safeguards(env)
+        _keep_missing_originals(env)
         return None
     try:
         report = env['ai.context'].with_context(
@@ -130,6 +131,7 @@ def offer_knowledge_to_mcp(env, reason='manual'):
         report = None
     _resync_selectors(env)
     _resync_safeguards(env)
+    _keep_missing_originals(env)
     return report
 
 
@@ -218,6 +220,17 @@ def _safeguards_onto_map_in_force(env):
     if in_force and on:
         in_force.safeguard_ids = [(4, safeguard.id) for safeguard in on]
     params.set_param(ICP_SAFEGUARDS_ON_MAP, '1')
+
+
+def _keep_missing_originals(env):
+    """Maps from before 3.0.70 get their original."""
+    if 'acl.map' not in env:
+        return
+    try:
+        with env.cr.savepoint():
+            env['acl.map'].sudo()._keep_missing_originals()
+    except Exception:
+        _logger.warning('ACL Manager: originals of the maps not kept', exc_info=True)
 
 
 def _resync_selectors(env):
