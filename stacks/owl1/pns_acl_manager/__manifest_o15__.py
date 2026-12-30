@@ -7,7 +7,7 @@
 
 {
     'name': 'ACL Manager',
-    'version': '3.0.72',
+    'version': '3.0.79',
     'category': 'Patanegra AI/Agents',
     'summary': 'Permission maps of profiles; history before each put in force; agentic advice.',
     'description': """

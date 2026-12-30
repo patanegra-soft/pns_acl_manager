@@ -377,8 +377,6 @@ messages:
   Map deleted: Mapa borrado
   Map in force: Mapa en vigor
   Map in force before: Mapa en vigor antes
-  ? Map in force. Moving this person or changing their extra groups waits until <strong>Apply pending changes</strong> on the map.
-  : Mapa en vigor. Mover a esta persona o cambiar sus grupos extra espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa.
   Map name: Nombre del mapa
   Map put in force: Mapa puesto en vigor
   Member: Miembro
@@ -521,8 +519,6 @@ messages:
   This person's profile in the map in force. Changing it moves them; their groups change on the next put in force.: El perfil de esta persona en el mapa en vigor. Cambiarlo la mueve; sus grupos cambian en la siguiente puesta en vigor.
   ? This profile belongs to a map that is not in force. What you change here does nothing in Odoo until that map is put in force.
   : Este perfil es de un mapa que no está en vigor. Lo que cambies aquí no hace nada en Odoo hasta poner ese mapa en vigor.
-  ? This profile belongs to the map in force. What you change here waits until <strong>Apply pending changes</strong> on the map.
-  : Este perfil es del mapa en vigor. Lo que cambies aquí espera hasta <strong>Aplicar cambios pendientes</strong> en el mapa.
   To bring them back under the maps, take it away and put them in a profile. Their groups change on the next put in force.: Para que vuelva a depender de los mapas, quítaselo y ponla en un perfil. Sus grupos cambian en la siguiente puesta en vigor.
   'To make someone exempt, give them <strong>Administration: Settings</strong> in Settings → Users → Access rights.': 'Para hacer exento a alguien, dale <strong>Administración: Ajustes</strong> en Ajustes → Usuarios → Permisos de acceso.'
   Tools: Herramientas
@@ -584,7 +580,6 @@ messages:
   "Safeguards are turned on and off in a map: its Safeguards tab, then Put in force or Apply pending changes.": "Las salvaguardas se encienden y apagan en un mapa: su pestaña Salvaguardas, y luego Poner en vigor o Aplicar cambios pendientes."
   "Safeguard %s": "Salvaguarda %s"
   "Safeguard %s is not in this instance": "La salvaguarda %s no existe en esta instancia"
-  "Turned on and off by the map in force: its <strong>Safeguards</strong> tab, then Put in force or Apply pending changes.": "La enciende y apaga el mapa en vigor: su pestaña <strong>Salvaguardas</strong>, y luego Poner en vigor o Aplicar cambios pendientes."
   "Safeguards to turn on or off: ": "Salvaguardas por encender o apagar: "
   ". Nothing is written until ": ". No se escribe nada hasta "
   "The safeguards this map turns on. Putting it in force turns these on and every other one off; on the map in force, a change waits for <strong>Tools → Apply pending changes</strong>.": "Las salvaguardas que enciende este mapa. Al ponerlo en vigor se encienden estas y se apagan las demás; en el mapa en vigor, un cambio espera a <strong>Herramientas → Aplicar cambios pendientes</strong>."
@@ -671,3 +666,13 @@ messages:
   "The group whose reading the rule narrows, by the id its module gives it (sales_team.group_sale_salesman): a map file names it so in any database.": "El grupo cuya lectura restringe la regla, por el id que le da su módulo (sales_team.group_sale_salesman): un fichero de mapa lo nombra así en cualquier base de datos."
   "The group whose reading the rule narrows. Only a group a module brings: a map file must be able to name it.": "El grupo cuya lectura restringe la regla. Solo un grupo que traiga un módulo: un fichero de mapa tiene que poder nombrarlo."
   "Say which model the safeguard %s narrows.": "Di qué modelo restringe la salvaguarda %s."
+  "Except who has": "Salvo quien tenga"
+  "Whoever has one of these groups is not narrowed; everybody else of the group narrowed is, whatever other group they read the model through. Empty: whoever reads the model through another group is not narrowed.": "A quien tenga uno de estos grupos no se le restringe; a los demás del grupo restringido sí, lean el modelo por el grupo que lo lean. Vacío: a quien lee el modelo por otro grupo no se le restringe."
+  "Except, external ids": "Salvo, ids externos"
+  "The groups left out, by the ids their modules give them, separated by commas.": "Los grupos que quedan fuera, por los ids que les dan sus módulos, separados por comas."
+  "Only accounting reads the whole accounting": "Solo contabilidad lee toda la contabilidad"
+  "By default anybody who invoices reads every journal entry, payroll and banks included, and anybody who buys reads every vendor bill. Turned on, whoever has neither the accounting features nor the billing administration reads the customer invoices their groups allow, the other invoices they are responsible for or made, and the payments of all these. It covers invoices, journal items, payments, bank statements and the invoice analysis.": "De fábrica, quien factura lee todos los asientos, nóminas y bancos incluidos, y quien compra lee todas las facturas de proveedor. Encendida, quien no tiene las funciones de contabilidad ni es administrador de facturación lee las facturas de cliente que le permitan sus grupos, las demás facturas de las que es responsable o que ha creado, y los pagos de todas ellas. Abarca facturas, apuntes, pagos, extractos bancarios y el análisis de facturas."
+  "This person has changes that are not in Odoo yet. They reach it with <strong>Tools → Apply pending changes</strong> on the map.": "Esta persona tiene cambios que aún no están en Odoo. Entran con <strong>Herramientas → Aplicar cambios pendientes</strong> en el mapa."
+  "People of this profile have changes that are not in Odoo yet. They reach it with <strong>Tools → Apply pending changes</strong> on the map.": "Hay personas de este perfil con cambios que aún no están en Odoo. Entran con <strong>Herramientas → Aplicar cambios pendientes</strong> en el mapa."
+  "Pending people": "Personas pendientes"
+  "People of this profile whose groups in Odoo are not yet what the map in force says.": "Personas de este perfil cuyos grupos en Odoo aún no son los que dice el mapa en vigor."

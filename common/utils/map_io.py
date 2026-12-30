@@ -126,6 +126,7 @@ def _restrictions(acl_map):
                 'factory': bool(safeguard.factory),
                 'model': safeguard.model_name or '',
                 'group': (safeguard._entry() or {}).get('group') or '',
+                'except': safeguard._except_list(),
                 'domain': safeguard.domain or '',
             }
             for safeguard in acl_map.env['acl.safeguard'].search([]).sorted('code')
@@ -351,8 +352,11 @@ class Importer:
         model, group = entry.get('model'), entry.get('group')
         if not (isinstance(model, str) and model and isinstance(group, str) and group):
             return
+        left_out = entry.get('except')
+        left_out = left_out if isinstance(left_out, list) else []
         vals = {
             'code': code,
+            'except_refs': ','.join(ref for ref in left_out if isinstance(ref, str)) or False,
             'title': entry.get('name') or code,
             'note': entry.get('description') or False,
             'model_name': model,
