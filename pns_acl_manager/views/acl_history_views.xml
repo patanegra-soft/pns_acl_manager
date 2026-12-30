@@ -26,7 +26,7 @@
         <field name="arch" type="xml">
             <form string="History" create="0" edit="0" delete="0">
                 <sheet>
-                    <div class="alert alert-secondary" role="status">What Odoo held right before a map was put in force. Nobody changes or deletes it. To go back to it: <strong>Tools → Copy onto a map</strong>, then put that map in force.</div>
+                    <div class="alert alert-secondary" role="status">What Odoo held right before a map was put in force, and that map with its profiles. Nobody changes or deletes it. To go back to either: <strong>Tools → Copy onto a map</strong>, then put that map in force.</div>
                     <div class="oe_title">
                         <div class="o_acl_kind text-muted text-uppercase small">History</div>
                         <h1><field name="name"/></h1>
@@ -77,7 +77,7 @@
         <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No history yet</p>
-            <p>Each time a map is put in force, what Odoo held right before is kept here. Nobody changes or deletes it.</p>
+            <p>Each time a map is put in force, what Odoo held right before and the map itself are kept here. Nobody changes or deletes it.</p>
         </field>
     </record>
 </odoo>

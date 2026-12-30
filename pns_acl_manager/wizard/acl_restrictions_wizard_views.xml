@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_acl_restrictions_wizard_form" model="ir.ui.view">
+        <field name="name">acl.restrictions.wizard.form</field>
+        <field name="model">acl.restrictions.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import restrictions">
+                <field name="done" invisible="1"/>
+                <field name="map_in_force" invisible="1"/>
+                <h3><field name="map_id" readonly="1" options="{'no_open': True}"/></h3>
+                <div attrs="{'invisible': [('done', '=', True)]}">
+                    <div class="alert alert-info" role="alert">This map gets the safeguards, confidential accounts and confidential contacts of the file. Its profiles, groups and people stay as they are. The file may have only restrictions, or be a whole map or a history record: the rest of it is not read.</div>
+                    <group>
+                        <field name="json_filename" invisible="1"/>
+                        <field name="json_file" filename="json_filename"/>
+                        <field name="replace"/>
+                    </group>
+                    <div class="text-muted">Who may see confidential information does not travel: each profile of this map says it.</div>
+                </div>
+                <div attrs="{'invisible': [('done', '=', False)]}">
+                    <field name="result_html" nolabel="1" readonly="1" widget="pns_html_readonly"/>
+                    <div class="alert alert-warning mt-3" role="alert" attrs="{'invisible': [('map_in_force', '=', False)]}">This map is in force: what changed waits here until you apply the pending changes.</div>
+                </div>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary" icon="fa-upload"
+                            attrs="{'invisible': [('done', '=', True)]}"/>
+                    <button name="action_open_map" string="Open the map" type="object" class="btn-primary"
+                            attrs="{'invisible': [('done', '=', False)]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

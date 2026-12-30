@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form string="Exempt users">
                 <div class="alert alert-info" role="alert">
-                    <p>No map ever changes the groups of these people: putting a map in force passes them by. ACL Manager keeps no list of them; Odoo decides.</p>
+                    <p>No map changes the groups of these people: putting a map in force passes them by, except See confidential information, which follows their profile when they are in one; in no profile they keep it, unless the map is strict with exempt users. ACL Manager keeps no list of them; Odoo decides.</p>
                     <ul class="mb-0">
                         <li>To make someone exempt, give them <strong>Administration: Settings</strong> in Settings → Users → Access rights.</li>
                         <li>To bring them back under the maps, take it away and put them in a profile. Their groups change on the next put in force.</li>
