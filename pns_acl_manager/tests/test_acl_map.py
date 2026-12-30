@@ -8,7 +8,7 @@ from unittest.mock import patch
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
-from odoo.addons.pns_acl_manager.utils import map_io
+from odoo.addons.pns_acl_manager.utils import map_io, map_original
 from odoo.addons.pns_base.utils.compat import USER_GROUPS_FIELD
 
 
@@ -135,6 +135,98 @@ class TestAclMap(TransactionCase):
         acl_map = self._map('ACME test', [('Office', self.books, self.boss)])
         self._put_in_force(acl_map)
         self.assertEqual(self._held(self.boss), before)
+
+    def test_the_key_follows_the_profile_of_an_exempt_person(self):
+        """The one group a map writes on an exempt person: the key of the
+        confidential information, as their profile says. Nothing else."""
+        key = self.env.ref('pns_acl_manager.group_confidential')
+        before = self._held(self.boss)
+        self.assertNotIn(key.id, before)
+        acl_map = self._map('ACME key', [('Management', self.books | key, self.boss)])
+        self.assertIn(self.boss, acl_map.member_ids.user_id, 'An exempt card goes in a profile.')
+        self._put_in_force(acl_map)
+        self.assertEqual(self._held(self.boss), before | {key.id}, 'The key only.')
+        self.assertNotIn(self.books.id, self._held(self.boss))
+        self.assertFalse(acl_map._planned_key())
+        # The profile drops the key: pending until applied, then gone.
+        acl_map.profile_ids.group_ids = [(3, key.id)]
+        (getattr(acl_map, 'invalidate_recordset', None) or acl_map.invalidate_cache)()
+        self.assertIn(self.boss.id, acl_map._pending_user_ids())
+        self.assertIn(key.id, self._held(self.boss), 'Nothing written until applied.')
+        self._put_in_force(acl_map)
+        self.assertEqual(self._held(self.boss), before)
+        # Out of every profile: they keep what they hold, unless the map is
+        # strict with them.
+        acl_map.profile_ids.group_ids = [(4, key.id)]
+        self._put_in_force(acl_map)
+        self.assertIn(key.id, self._held(self.boss))
+        acl_map.member_ids.filtered(lambda m: m.user_id == self.boss).unlink()
+        self._put_in_force(acl_map)
+        self.assertIn(key.id, self._held(self.boss))
+        self.assertNotIn(self.boss.id, acl_map._pending_user_ids())
+        acl_map.confidential_strict = True
+        (getattr(acl_map, 'invalidate_recordset', None) or acl_map.invalidate_cache)()
+        self.assertIn(self.boss.id, acl_map._pending_user_ids())
+        self.assertIn(key.id, self._held(self.boss), 'Nothing written until applied.')
+        self._put_in_force(acl_map)
+        self.assertEqual(self._held(self.boss), before, 'The key only.')
+
+    def test_strict_is_part_of_the_map(self):
+        """Copied, exported, imported and undone with it; a file or an
+        original from before is not strict."""
+        acl_map = self._map('ACME strict', [('Office', self.sales, self.juan)])
+        acl_map._keep_original()
+        self.assertFalse(acl_map.confidential_strict)
+        self.assertNotIn('strict', map_original.take(acl_map))
+        acl_map.confidential_strict = True
+        self.assertEqual(len(acl_map._original_changes()), 1)
+        self.assertTrue(acl_map.copy().confidential_strict)
+        data = map_io.export_map(acl_map)
+        self.assertTrue(map_io.Importer(self.env).run(data).acl_map.confidential_strict)
+        del data['map']['confidential_strict']
+        self.assertFalse(map_io.Importer(self.env).run(data).acl_map.confidential_strict)
+        acl_map._discard_changes()
+        self.assertFalse(acl_map.confidential_strict)
+        self.assertFalse(acl_map._original_changes())
+
+    # ── Order of the profiles ───────────────────────────────────────────
+
+    def test_the_order_a_person_gives_stays(self):
+        """Empty profiles too, and those the screen did not show."""
+        nobody = self.env['res.users']
+        acl_map = self._map('ACME order', [
+            ('First', self.sales, self.juan),
+            ('Second', self.books, nobody),
+            ('Third', self.stock, self.ana),
+        ])
+        Profile = self.env['acl.profile']
+        first, second, third = [
+            acl_map.profile_ids.filtered(lambda p, n=name: p.name == n)
+            for name in ('First', 'Second', 'Third')
+        ]
+        Profile.board_resequence([second.id, third.id, first.id])
+        domain = [('map_id', '=', acl_map.id)]
+        self.assertEqual(Profile.search(domain), second | third | first)
+        board = self.env['acl.profile.member']._expand_profiles(first | third, domain)
+        self.assertEqual(board.ids, [second.id, third.id, first.id],
+                         'The empty profile is not sent to the end.')
+        # The left panel does not show the empty one: it stays in its place.
+        Profile.board_resequence([first.id, third.id])
+        self.assertEqual(Profile.search(domain).ids, [second.id, first.id, third.id])
+
+    def test_the_first_profile_travels_first(self):
+        acl_map = self._map('ACME order', [
+            ('First', self.sales, self.juan), ('Second', self.books, self.ana),
+        ])
+        first = acl_map.profile_ids.filtered(lambda p: p.name == 'First')
+        first.sequence = 0
+        (acl_map.profile_ids - first).sequence = 1
+        data = map_io.export_map(acl_map)
+        imported = map_io.Importer(self.env).run(data).acl_map
+        self.assertEqual(
+            self.env['acl.profile'].search([('map_id', '=', imported.id)]).mapped('name'),
+            ['First', 'Second'],
+        )
 
     def test_one_map_in_force(self):
         first = self._map('ACME one', [('Office', self.sales, self.juan)])
@@ -340,6 +432,7 @@ class TestAclMap(TransactionCase):
         history = self.env['acl.history'].search([('map_id', '=', acl_map.id)])
         wizard = self.env['acl.copy.wizard'].create({
             'source_history_id': history.id, 'name': 'ACME back',
+            'history_part': 'odoo',
         })
         action = wizard.action_confirm()
         back = self.env['acl.map'].browse(action['res_id'])
@@ -349,6 +442,176 @@ class TestAclMap(TransactionCase):
         self.assertNotIn(self.books, given,
                          'Copying the history brings what Odoo held then.')
         self.assertEqual(back.history_id, history)
+
+    def test_history_brings_the_map_with_its_profiles(self):
+        acl_map = self._map('ACME test', [
+            ('Office', self.sales, self.juan | self.ana),
+            ('Store', self.stock, self.luis),
+        ])
+        acl_map.member_ids.filtered(
+            lambda m: m.user_id == self.juan,
+        ).extra_group_ids = [(4, self.books.id)]
+        self._put_in_force(acl_map)
+        history = self.env['acl.history'].search([('map_id', '=', acl_map.id)])
+        self.assertEqual(history._state()['applied_map']['what'], 'acl.map')
+        # Edited later: the history still says what was put in force.
+        acl_map.profile_ids.filtered(lambda p: p.name == 'Store').unlink()
+        wizard = self.env['acl.copy.wizard'].create({
+            'source_history_id': history.id, 'name': 'ACME back',
+        })
+        self.assertEqual(wizard.history_part, 'map')
+        back = self.env['acl.map'].browse(wizard.action_confirm()['res_id'])
+        self.assertEqual(sorted(back.profile_ids.mapped('name')), ['Office', 'Store'])
+        juan = back.member_ids.filtered(lambda m: m.user_id == self.juan)
+        self.assertEqual(juan.profile_id.name, 'Office')
+        self.assertIn(self.books, juan.extra_group_ids)
+        self.assertFalse(back._original_changes(), 'A new map starts as its original.')
+
+    # ── The original: undo and accept ───────────────────────────────────
+
+    def _settle(self, acl_map, mode='discard'):
+        action = self.env['acl.original.wizard']._open(acl_map, mode)
+        wizard = self.env['acl.original.wizard'].browse(action['res_id'])
+        wizard.action_confirm()
+
+    def test_cancel_pending_changes(self):
+        acl_map = self._map('ACME test', [
+            ('Office', self.sales, self.juan | self.ana),
+            ('Store', self.stock, self.luis),
+        ])
+        self._put_in_force(acl_map)
+        before = map_original.take(acl_map)
+        held = {user: self._held(user) for user in (self.juan, self.ana, self.luis)}
+        self.assertFalse(acl_map._original_changes())
+        office = acl_map.profile_ids.filtered(lambda p: p.name == 'Office')
+        store = acl_map.profile_ids - office
+        members = {m.user_id: m for m in acl_map.member_ids}
+        members[self.juan].profile_id = store
+        members[self.ana].unlink()
+        members[self.luis].extra_group_ids = [(4, self.books.id)]
+        office.group_ids = [(4, self.books.id)]
+        extra = self.env['acl.profile'].create({'map_id': acl_map.id, 'name': 'Added'})
+        self.env['acl.profile.member'].create({'profile_id': extra.id, 'user_id': self.boss.id})
+        acl_map.confidential_account_ids = [(0, 0, {'code': '640'})]
+        said = acl_map._original_changes()
+        # Juan, Ana, Luis's extra, Marta; the group, the profile, the account.
+        self.assertEqual(len(said), 7, said)
+        self.assertTrue(acl_map._pending_user_ids())
+        self._settle(acl_map)
+        self.assertEqual(map_original.take(acl_map), before)
+        self.assertEqual(acl_map.profile_ids, office | store, 'The same records.')
+        self.assertFalse(acl_map._original_changes())
+        self.assertFalse(acl_map._pending_user_ids())
+        for user, groups in held.items():
+            self.assertEqual(self._held(user), groups, 'Odoo is not written.')
+        self.assertTrue(self.env['acl.event'].search([
+            ('map_id', '=', acl_map.id), ('event_type', '=', 'discard'),
+        ]))
+
+    def test_a_deleted_profile_comes_back_whole(self):
+        acl_map = self._map('ACME test', [
+            ('Office', self.sales, self.juan),
+            ('Store', self.stock, self.luis),
+        ])
+        office = acl_map.profile_ids.filtered(lambda p: p.name == 'Office')
+        office.is_default = True
+        self.env['acl.selector'].create({
+            'profile_id': office.id,
+            'model_id': self.env.ref('base.model_res_country').id,
+        })
+        self._put_in_force(acl_map)
+        # Ana held its group and was in no profile: she joined the closest.
+        people = office.member_ids.user_id
+        self.assertEqual(people, self.juan | self.ana)
+        office.unlink()
+        self.assertTrue(acl_map._original_changes())
+        self._settle(acl_map)
+        office = acl_map.profile_ids.filtered(lambda p: p.name == 'Office')
+        self.assertTrue(office.is_default)
+        self.assertIn(self.sales, office.group_ids)
+        self.assertEqual(office.selector_ids.model_name, 'res.country')
+        self.assertEqual(office.member_ids.user_id, people)
+        self.assertFalse(acl_map._original_changes())
+
+    def test_a_window_asking_about_a_profile_goes_with_it(self):
+        acl_map = self._map('ACME test', [('Office', self.sales, self.juan)])
+        office = acl_map.profile_ids
+        wizard = self.env['acl.force.wizard'].create({'map_id': acl_map.id})
+        case = self.env['acl.force.case'].create({
+            'wizard_id': wizard.id,
+            'kind': 'not_in_map',
+            'user_id': self.ana.id,
+            'member_id': office.member_ids.id,
+            'profile_id': office.id,
+        })
+        case.choice_id = self.env['acl.force.option'].create({
+            'case_id': case.id, 'key': 'profile', 'label': 'Office',
+            'profile_id': office.id,
+        })
+        office.unlink()
+        self.assertFalse(acl_map.profile_ids.exists())
+        self.assertFalse(wizard.exists())
+
+    def test_a_draft_is_discarded_back_to_what_was_accepted(self):
+        acl_map = self._map('ACME draft', [('Office', self.sales, self.juan)])
+        self._settle(acl_map, 'accept')
+        self.assertFalse(acl_map._original_changes())
+        acl_map.profile_ids.group_ids = [(4, self.books.id)]
+        self._settle(acl_map)
+        self.assertEqual(acl_map.profile_ids.group_ids, self.sales)
+        self.assertEqual(acl_map.member_ids.user_id, self.juan)
+
+    def test_the_map_in_force_is_accepted_by_applying(self):
+        acl_map = self._map('ACME test', [('Office', self.sales, self.juan)])
+        self._put_in_force(acl_map)
+        acl_map.profile_ids.group_ids = [(4, self.books.id)]
+        with self.assertRaises(UserError):
+            self._settle(acl_map, 'accept')
+        self._put_in_force(acl_map)
+        self.assertFalse(acl_map._original_changes())
+
+    def test_the_list_shown_is_what_is_undone(self):
+        acl_map = self._map('ACME draft', [('Office', self.sales, self.juan)])
+        action = self.env['acl.original.wizard']._open(acl_map, 'discard')
+        wizard = self.env['acl.original.wizard'].browse(action['res_id'])
+        self.assertIn('Office', wizard.changes_html)
+        acl_map.profile_ids.group_ids = [(4, self.books.id)]
+        with self.assertRaises(UserError):
+            wizard.action_confirm()
+
+    def test_a_new_user_is_no_change_to_undo(self):
+        acl_map = self._map('ACME test', [('Office', self.sales, self.juan)])
+        acl_map.profile_ids.is_default = True
+        self._put_in_force(acl_map)
+        eva = self.env['res.users'].sudo().with_context(pns_skip_source_required=True).create({
+            'name': 'Eva Ejemplo',
+            'login': 'eva-%s@example.com' % self.env.cr.dbname,
+            USER_GROUPS_FIELD: [(6, 0, [self.internal.id])],
+        })
+        self.assertIn(eva, acl_map.member_ids.mapped('user_id'))
+        self.assertFalse(acl_map._original_changes())
+
+    def test_maps_from_before_get_their_original(self):
+        in_force = self._map('ACME test', [('Office', self.sales, self.juan)])
+        self._put_in_force(in_force)
+        in_force.profile_ids.group_ids = [(4, self.books.id)]
+        draft = self._map('ACME draft', [('Office', self.sales, self.juan)])
+        (in_force | draft).sudo().write({'original_json': False})
+        self.env['acl.map']._keep_missing_originals()
+        self.assertTrue(draft._original())
+        self.assertFalse(draft._original_changes())
+        self.assertIsNone(in_force._original(), 'What it held before is not known.')
+        self.assertFalse(in_force._original_changes())
+
+    def test_tools_offers_undo_only_with_changes(self):
+        acl_map = self._map('ACME test', [('Office', self.sales, self.juan)])
+        self._put_in_force(acl_map)
+        Tools = self.env['acl.tools.wizard']
+        self.assertEqual(Tools.create({'map_id': acl_map.id}).map_edits, 0)
+        acl_map.profile_ids.group_ids = [(4, self.books.id)]
+        tools = Tools.create({'map_id': acl_map.id})
+        self.assertEqual(tools.map_edits, 1)
+        self.assertEqual(tools.action_map_discard()['res_model'], 'acl.original.wizard')
 
     def test_export_import_round_trip(self):
         source = self._map('ACME source', [
@@ -371,6 +634,76 @@ class TestAclMap(TransactionCase):
         juan = imported.member_ids.filtered(lambda m: m.user_id == self.juan)
         self.assertEqual(juan.profile_id.name, 'Office')
         self.assertIn(self.books, juan.extra_group_ids)
+
+    def test_an_exempt_person_travels(self):
+        source = self._map('ACME test', [('Office', self.sales, self.boss)])
+        imported = map_io.import_file(self.env, map_io.export_map(source)).acl_map
+        self.assertEqual(imported.member_ids.user_id, self.boss)
+        self.assertFalse(imported._original_changes())
+
+    def test_a_copy_onto_a_map_can_be_undone(self):
+        source = self._map('ACME source', [('Store', self.stock, self.luis)])
+        target = self._map('ACME target', [('Office', self.sales, self.juan)])
+        self._settle(target, 'accept')
+        self.env['acl.copy.wizard'].create({
+            'source_map_id': source.id, 'target_map_id': target.id,
+        }).action_confirm()
+        self.assertTrue(target._original_changes())
+        self._settle(target)
+        self.assertEqual(target.profile_ids.mapped('name'), ['Office'])
+        self.assertEqual(target.profile_ids.group_ids, self.sales)
+        self.assertEqual(target.member_ids.user_id, self.juan)
+
+    def _copy(self, target, **source):
+        wizard = self.env['acl.copy.wizard'].create(dict(source, target_map_id=target.id))
+        wizard.action_confirm()
+        return wizard
+
+    def test_a_map_with_work_is_saved_before_copying_onto_it(self):
+        Map = self.env['acl.map']
+        source = self._map('ACME source', [('Store', self.stock, self.luis)])
+        target = self._map('ACME target', [('Office', self.sales, self.juan)])
+        before = Map.search([])
+        wizard = self._copy(target, source_map_id=source.id)
+        saved = Map.search([]) - before
+        self.assertEqual(len(saved), 1)
+        self.assertFalse(saved.in_force)
+        self.assertEqual(saved.profile_ids.mapped('name'), ['Office'])
+        self.assertEqual(saved.member_ids.user_id, self.juan)
+        self.assertIn(saved.name, wizard.result_text)
+        self.assertEqual(target.profile_ids.mapped('name'), ['Store'])
+        # The copy, not edited, is nobody's work: no other map is made.
+        self._copy(target, source_map_id=source.id)
+        self.assertEqual(Map.search([]) - before, saved)
+        # Edited, it is.
+        target.profile_ids.name = 'Shop'
+        self._copy(target, source_map_id=source.id)
+        self.assertEqual(len(Map.search([]) - before), 2)
+
+    def test_a_map_as_its_original_is_not_saved_again(self):
+        source = self._map('ACME source', [('Store', self.stock, self.luis)])
+        target = self._map('ACME target', [('Office', self.sales, self.juan)])
+        target._accept_changes()
+        before = self.env['acl.map'].search([])
+        self._copy(target, source_map_id=source.id)
+        self.assertEqual(self.env['acl.map'].search([]), before)
+        target._discard_changes()
+        self.assertEqual(target.profile_ids.mapped('name'), ['Office'])
+
+    def test_copying_onto_the_map_in_force_says_what_is_pending(self):
+        acl_map = self._map('ACME test', [('Office', self.sales, self.juan)])
+        self._put_in_force(acl_map)
+        same = acl_map.copy()
+        wizard = self._copy(acl_map, source_map_id=same.id)
+        self.assertFalse(acl_map._pending_lines())
+        self.assertNotIn(self.juan.name, wizard.result_text)
+        same.profile_ids.group_ids = [(6, 0, self.books.ids)]
+        wizard = self._copy(acl_map, source_map_id=same.id)
+        lines = [line for line in acl_map._pending_lines() if self.juan.name in line]
+        self.assertEqual(len(lines), 2, 'What Juan gets, and what he loses.')
+        self.assertTrue([line for line in lines if self.books.name in line])
+        self.assertTrue([line for line in lines if self.sales.name in line])
+        self.assertIn(lines[0], wizard.result_text)
 
     def test_import_leaves_unknown_people_out_and_says_so(self):
         data = {

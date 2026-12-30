@@ -13,16 +13,27 @@ Importing makes a new map that is not in force and writes nothing else.
 What cannot be found here is left out and said.
 
 A history file (``what: acl.history``) imports too: it makes a map from
-what Odoo held then, the way a snapshot does. It never becomes history.
+what Odoo held then, the way a snapshot does, and another one from the map
+put in force then, when the file has it. It never becomes history.
+
+The restrictions (safeguards, confidential accounts and contacts) also travel
+alone (``what: acl.restrictions``), onto a map that is here. Any of the three
+files gives them; the profiles of that map are not touched.
 """
+
+import json
 
 from odoo import _
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.pns_base.utils.compat import binary_bytes
+
 from ..models import acl_confidential_account as confidential
-from . import acl_state
+from . import acl_state, map_original
 
 WHAT_MAP = 'acl.map'
+WHAT_RESTRICTIONS = 'acl.restrictions'
+RESTRICTIONS = ('safeguards', 'confidential_accounts', 'confidential_partners')
 STARTING_DIFFERENCES = 8
 
 
@@ -37,6 +48,14 @@ def _description(entry):
     """The description; a file from 3.0.57 or before may bring it in a key
     called function."""
     return entry.get('description') or entry.get('function') or False
+
+
+def load(content):
+    """The dict of a JSON file, as a binary field reads on this Odoo."""
+    try:
+        return json.loads(binary_bytes(content).decode('utf-8'))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise UserError(_('The file is not JSON: %s') % exc) from exc
 
 
 def export_map(acl_map):
@@ -85,8 +104,17 @@ def export_map(acl_map):
         'map': {
             'name': acl_map.name,
             'description': acl_map.description or '',
+            'confidential_strict': acl_map.confidential_strict,
         },
         'profiles': profiles,
+        **_restrictions(acl_map),
+    }
+
+
+def _restrictions(acl_map):
+    """What a map hides whatever the profiles: safeguards, confidential
+    accounts and confidential contacts."""
+    return {
         # Every safeguard, on or off in this map, so the reader sees both,
         # with all it is: a database that lacks one makes it from the file.
         'safeguards': [
@@ -123,11 +151,24 @@ def export_map(acl_map):
     }
 
 
+def export_restrictions(acl_map):
+    """Only the restrictions of the map: no profile, group nor person."""
+    acl_map.ensure_one()
+    return {
+        'what': WHAT_RESTRICTIONS,
+        'map': {'name': acl_map.name},
+        **_restrictions(acl_map),
+    }
+
+
 class Importer:
-    """Read one file into a new map. Collects what it made and what it left."""
+    """Read one file into a new map, or its restrictions onto a map that is
+    here. Collects what it made and what it left."""
 
     def __init__(self, env):
         self.env = env
+        # Onto a map with restrictions: take out what the file does not say.
+        self.replace = False
         self.acl_map = env['acl.map']
         self.created = []
         self.skipped = []
@@ -140,6 +181,11 @@ class Importer:
             self._map(data)
         elif what == acl_state.WHAT_HISTORY:
             self._history(data)
+        elif what == WHAT_RESTRICTIONS:
+            raise UserError(_(
+                'This file has restrictions only, no profiles. Open the map '
+                'that gets them: Tools, Import restrictions.'
+            ))
         else:
             raise UserError(_(
                 'This file is neither a permission map nor a history record.'
@@ -161,6 +207,7 @@ class Importer:
     def _map(self, data):
         head = data.get('map') or {}
         self._new_map(head.get('name'), head.get('description'))
+        self.acl_map.confidential_strict = bool(head.get('confidential_strict'))
         for entry in data.get('profiles') or ():
             self._profile(entry)
         self._safeguards(data.get('safeguards'))
@@ -172,6 +219,8 @@ class Importer:
         id, then reference, then exact name; one not found, or found twice,
         is left out and told."""
         Confidential = self.env['acl.confidential.partner']
+        rows = self.acl_map.confidential_partner_ids
+        listed = set(rows.mapped('partner_id').ids)
         seen = set()
         for entry in entries or ():
             partner, why = Confidential._find(entry)
@@ -185,6 +234,8 @@ class Importer:
             if partner.id in seen:
                 continue
             seen.add(partner.id)
+            if partner.id in listed:
+                continue
             note = entry.get('note') if isinstance(entry, dict) else None
             try:
                 with self.env.cr.savepoint():
@@ -196,6 +247,8 @@ class Importer:
             except ValidationError as error:
                 self.skipped.append(_('Confidential contact %s') % label)
                 self.warnings.append(str(error.args[0] if error.args else error))
+        if self.replace:
+            rows.filtered(lambda row: row.partner_id.id not in seen).unlink()
 
     def _confidential(self, entries):
         """Codes, or ``{code, note, ...}`` as exported. A code that is not
@@ -208,6 +261,8 @@ class Importer:
                 'Accounting is not installed here: the confidential accounts '
                 'are kept on the map but write no rule.'
             ))
+        rows = self.acl_map.confidential_account_ids
+        listed = set(rows.mapped('code'))
         seen = set()
         for entry in entries or ():
             if isinstance(entry, dict):
@@ -224,6 +279,8 @@ class Importer:
                 )
                 continue
             seen.add(code)
+            if code in listed:
+                continue
             row = Confidential.create({
                 'map_id': self.acl_map.id,
                 'code': code,
@@ -233,6 +290,8 @@ class Importer:
                 self.warnings.append(
                     _('No account of this instance starts with %s') % code,
                 )
+        if self.replace:
+            rows.filtered(lambda row: row.code not in seen).unlink()
 
     def _safeguards(self, entries):
         """Codes, or ``{code, enabled, domain, ...}`` as exported. A code alone,
@@ -257,7 +316,8 @@ class Importer:
         for code in missing:
             self._safeguard_from_file(code, full.get(code))
         found, gone = Safeguard._by_codes(list(said))
-        self.acl_map.safeguard_ids = [(6, 0, found.ids)]
+        held = self.acl_map.safeguard_ids.browse() if self.replace else self.acl_map.safeguard_ids
+        self.acl_map.safeguard_ids = [(6, 0, (held | found).ids)]
         known_off, _gone_off = Safeguard._by_codes(list(off))
         said.update(off)
         found |= known_off
@@ -311,11 +371,13 @@ class Importer:
 
     def _profile(self, entry):
         name = entry.get('name') or entry.get('code') or _('Profile')
+        # 0 is a place too: the first one.
+        sequence = entry.get('sequence')
         profile = self.env['acl.profile'].create({
             'map_id': self.acl_map.id,
             'name': name,
             'code': entry.get('code') or False,
-            'sequence': entry.get('sequence') or 10,
+            'sequence': sequence if isinstance(sequence, int) else 10,
             'color': entry.get('color') or 0,
             'is_default': bool(entry.get('is_default')),
             'description': _description(entry),
@@ -356,10 +418,6 @@ class Importer:
         if not user:
             self.skipped.append(_('Person %s') % login)
             self.warnings.append(_('Nobody logs in as %s in this instance') % login)
-            return
-        if user._acl_is_exempt():
-            self.skipped.append(_('Person %s') % login)
-            self.warnings.append(_('%s is exempt here: no map changes them') % login)
             return
         self.env['acl.profile.member'].create({
             'profile_id': profile.id,
@@ -406,15 +464,76 @@ class Importer:
         if 'confidential_partners' in data:
             self._confidential_partners(data.get('confidential_partners'))
         self.created.append(_('%s profiles') % len(drafts))
+        if isinstance(data.get('applied_map'), dict):
+            # The map put in force then comes too, as a map of its own.
+            applied = import_file(self.env, data['applied_map'])
+            self.created += applied.created
+            self.skipped += applied.skipped
+            self.warnings += [w for w in applied.warnings if w not in self.warnings]
 
 
 def import_file(env, data):
     """Make a new map from ``data``. Returns the importer (map, created,
     skipped, warnings)."""
     importer = Importer(env).run(data)
+    importer.acl_map._keep_original()
     env['acl.event']._log(
         'import',
         _('Map "%s" imported') % importer.acl_map.name,
         acl_map=importer.acl_map,
     )
     return importer
+
+
+def import_restrictions(acl_map, data, replace=False):
+    """The restrictions of ``data`` onto ``acl_map``. They are added; with
+    ``replace`` the map ends with those of the file and no other. A list the
+    file does not have is left alone. Only the map is written, as when
+    somebody edits it: on the map in force the changes wait to be applied.
+
+    Returns ``(importer, added, removed)``, the last two as names."""
+    acl_map.ensure_one()
+    env = acl_map.env
+    lists = {}
+    if isinstance(data, dict) and data.get('what') in (
+        WHAT_RESTRICTIONS, WHAT_MAP, acl_state.WHAT_HISTORY,
+    ):
+        lists = {key: data[key] for key in RESTRICTIONS if isinstance(data.get(key), list)}
+    if not lists:
+        raise UserError(_(
+            'This file has no restrictions: choose one exported with Export '
+            'restrictions, a map or a history record.'
+        ))
+    before = _restriction_names(acl_map)
+    importer = Importer(env)
+    importer.acl_map = acl_map
+    importer.replace = replace
+    if 'safeguards' in lists:
+        importer._safeguards(lists['safeguards'])
+    if 'confidential_accounts' in lists:
+        importer._confidential(lists['confidential_accounts'])
+    if 'confidential_partners' in lists:
+        importer._confidential_partners(lists['confidential_partners'])
+    after = _restriction_names(acl_map)
+    env['acl.event']._log(
+        'import', _('Restrictions imported onto "%s"') % acl_map.name, acl_map=acl_map,
+    )
+    return (
+        importer,
+        [name for key, name in after.items() if key not in before],
+        [name for key, name in before.items() if key not in after],
+    )
+
+
+def _restriction_names(acl_map):
+    """``{(list, id): name}`` of what the map restricts now."""
+    held = map_original.take(acl_map)
+    env = acl_map.env
+    names = {}
+    for safeguard in env['acl.safeguard'].sudo().browse(held['safeguards']):
+        names['safeguard', safeguard.id] = _('Safeguard %s') % safeguard.name
+    for row in held['accounts']:
+        names['account', row['code']] = _('Account %s') % row['code']
+    for partner in env['res.partner'].sudo().browse([r['partner_id'] for r in held['partners']]):
+        names['partner', partner.id] = _('Contact %s') % partner.display_name
+    return names

@@ -3,7 +3,7 @@ code: acl_diagnosis
 tipo: domain
 description: Who can see or do what in Odoo and why - groups, access rights, record rules, ACL history - and changes a person confirms
 agent_codes: none
-version: 3.7
+version: 3.12
 ---
 
 # Access diagnosis
@@ -35,16 +35,33 @@ If a read is refused, say which one and stop. Do not guess what it held.
 `acl.history` keeps what Odoo held right before each map was put in force:
 when, who, which map was in force before (`previous_map_name`) and which
 one came after (`map_name`). Its `state_json` has every internal user's
-groups, and the groups, access rows and rules made by hand.
+groups, and the groups, access rows and rules made by hand; under
+`applied_map`, the map put in force then, with its profiles.
 
 - What somebody held before a date: the first history record after it.
 - Which map was in force at a moment: the latest history record before it,
   its `map_name`.
 
 Going back is a person's act, in two steps kept apart: **Copy onto a map**
-on the history record (Tools), then **Put in force** on that map. Only a
+on the history record (Tools; it asks whether the map put in force then or
+what Odoo held right before), then **Put in force** on that map. Only a
 map is put in force; doing it keeps a new history record of what Odoo held
 then.
+
+A record from before 3.0.70 has no map: copying it makes profiles again from
+people who held nearly the same, named after the categories of their groups
+(names such as "Sales, Purchase"). Copying onto a map that exists saves it
+first in another map, "<name> (before copying, <when>)", to copy it back.
+After copying onto the map in force, people are pending when Odoo changed
+since that record.
+
+## Undo what is pending
+
+Tools of the map: **Cancel pending changes** (in force) or **Discard
+changes** (not in force) lists what would be undone and takes the map back to
+its original, all at once. **Accept changes**, on a map not in force, makes
+what it holds now its original. Only the map changes, nobody's groups. They
+are buttons a person presses. To undo one thing, move that card back.
 
 ## Nothing reaches Odoo until a button
 
@@ -90,7 +107,13 @@ person confirms.
    on users. After an approved change to the map in force, say it is
    pending until someone applies it.
 4. Exempt users (Settings administrators, superuser, portal, public) are
-   never rewritten. Making someone exempt, or not, is giving or taking
+   never rewritten, except *See confidential information*, which follows
+   their profile when they are in one. In no profile they keep it, unless
+   the map is strict with exempt users (`confidential_strict`). An
+   administrator who sees a confidential account and should not: put them in
+   a profile without the key, or make the map strict; then apply. One who
+   does not see it and should: a profile that gives it. Making someone exempt, or not, is
+   giving or taking
    *Administration: Settings* in Settings → Users; say so, and say it
    gives admin rights.
 

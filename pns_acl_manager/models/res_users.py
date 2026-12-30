@@ -47,8 +47,11 @@ class ResUsers(models.Model):
         string='Exempt from ACL Manager',
         compute='_compute_acl_exempt_reason',
         groups='base.group_system',
-        help='No map ever changes the groups of an exempt person. Odoo decides '
-             'it: Administration: Settings, or the user type.',
+        help='No map changes the groups of an exempt person, except See '
+             'confidential information: it follows their profile in the map in '
+             'force; in no profile they keep it, unless the map is strict with '
+             'exempt users. Odoo decides who is exempt: '
+             'Administration: Settings, or the user type.',
     )
 
     @api.depends('acl_member_ids.map_id')
@@ -124,9 +127,11 @@ class ResUsers(models.Model):
         for user in self:
             if not user._acl_is_exempt():
                 Member.create({'profile_id': default.id, 'user_id': user.id})
+                in_force._join_original(default, user)
 
     def _acl_is_exempt(self):
-        """Exempt: no map ever rewrites their groups."""
+        """Exempt: no map rewrites their groups, except the key of the
+        confidential information (``acl.map._planned_key``)."""
         self.ensure_one()
         return bool(self._acl_exempt_code())
 

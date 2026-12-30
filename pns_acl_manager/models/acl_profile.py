@@ -248,10 +248,45 @@ class AclProfile(models.Model):
     def write(self, vals):
         return super().write(_sign_name(dict(vals)))
 
+    def _close_force_windows(self):
+        """Put in force windows asking about these profiles go with them:
+        their questions no longer stand, and the database refuses to empty
+        a question and its answers at once."""
+        cases = self.env['acl.force.case'].sudo().search([
+            '|', '|', ('profile_id', 'in', self.ids),
+            ('member_id.profile_id', 'in', self.ids),
+            ('option_ids.profile_id', 'in', self.ids),
+        ])
+        cases.mapped('wizard_id').unlink()
+
     def unlink(self):
+        self._close_force_windows()
         # A selector's group and rule are its own: they go with it.
         self.mapped('selector_ids').unlink()
         return super().unlink()
+
+    # ── Board ───────────────────────────────────────────────────────────
+
+    @api.model
+    def board_resequence(self, profile_ids):
+        """Keep the order a person gave the profiles of a map by dragging, in
+        the columns of a board or in its left panel. Those the screen did not
+        show (filtered out, or empty in the panel) stay in their place."""
+        self.env['acl.map']._check_admin()
+        # exists() does not keep the order on every Odoo.
+        there = set(self.browse(profile_ids).exists().ids)
+        shown = self.browse([pid for pid in dict.fromkeys(profile_ids) if pid in there])
+        if len(shown.mapped('map_id')) != 1:
+            return False
+        moved = iter(shown)
+        ordered = [
+            next(moved) if profile in shown else profile
+            for profile in self.search([('map_id', '=', shown.mapped('map_id').id)])
+        ]
+        for sequence, profile in enumerate(ordered, start=1):
+            if profile.sequence != sequence:
+                profile.sequence = sequence
+        return True
 
     # ── Menus and buttons ───────────────────────────────────────────────
 
