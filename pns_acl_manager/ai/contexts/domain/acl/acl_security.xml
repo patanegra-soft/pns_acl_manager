@@ -58,8 +58,16 @@ accounts of the map in force.
   `group_ref` = the group's external id, `domain`): ACL Manager brings some
   (`factory`, not changed nor deleted), and a person makes more; to propose
   one, create an `acl.safeguard` with `code`, `title`, `note`, `model_name`,
-  `group_ref` and `domain`. One whose model or group is not installed is not
-  available. First one brought: sales users read only customer payments.
+  `group_ref` and `domain`. `except_group_ids` (*Except who has*) are the
+  groups left out: with it, whoever has none of them is narrowed, whatever
+  other group they read the model through; without it, whoever reads the
+  model through another group is not narrowed. One whose model or group is
+  not installed is not available. Brought: sales users read only customer
+  payments (`sales_customer_payments`); only accounting reads the whole
+  accounting (`own_invoices`): whoever invoices without the accounting
+  features nor the billing administration reads customer invoices, the
+  other invoices they are responsible for or made, and their payments. Who
+  reads it all is said by those two groups in the profiles, never by names.
 - **Confidential account** (`acl.confidential.account`): an account code,
   or how codes start (`629` covers `6290000`), listed on a map
   (`acl.map.confidential_account_ids`). Putting the map in force writes one
