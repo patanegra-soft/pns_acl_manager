@@ -369,3 +369,24 @@ class TestAclProfilePerCompany(TransactionCase):
             wizard.action_next()
         self.assertGreaterEqual(wizard.company_rule_count, 1)
         self.assertFalse(company_rules.rules(self.env), 'Nothing before the last button.')
+
+    def test_undo_gives_back_a_profile_per_company(self):
+        acl_map = self.env['acl.map'].create({'name': 'ACME undo'})
+        Profile, Member = self.env['acl.profile'], self.env['acl.profile.member']
+        for name, company in (('Sales', self.north), ('Books', self.south)):
+            profile = Profile.create({'map_id': acl_map.id, 'name': name})
+            Member.create({
+                'profile_id': profile.id,
+                'user_id': self.juan.id,
+                'company_ids': [(6, 0, company.ids)],
+            })
+        self.assertEqual(len(acl_map.member_ids), 2)
+        acl_map._accept_changes()
+        acl_map.member_ids.filtered(lambda m: m.profile_id.name == 'Books').unlink()
+        acl_map.member_ids.company_ids = [(6, 0, (self.north | self.south).ids)]
+        acl_map._discard_changes()
+        self.assertEqual(
+            {m.profile_id.name: m.company_ids for m in acl_map.member_ids},
+            {'Sales': self.north, 'Books': self.south},
+        )
+        self.assertFalse(acl_map._original_changes())
