@@ -10,7 +10,8 @@ id; one made by hand, by its name. Nothing made by hand travels as such:
 groups, access rows and rules are the instance's, made in Odoo as always.
 
 Importing makes a new map that is not in force and writes nothing else.
-What cannot be found here is left out and said.
+What cannot be found here is left out and said, and so are a field of the
+file nobody knows here and a row that is refused: the rest goes in.
 
 A history file (``what: acl.history``) imports too: it makes a map from
 what Odoo held then, the way a snapshot does, and another one from the map
@@ -22,9 +23,12 @@ files gives them; the profiles of that map are not touched.
 """
 
 import json
+from contextlib import contextmanager
+
+import psycopg2
 
 from odoo import _
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 
 from odoo.addons.pns_base.utils.compat import binary_bytes
 
@@ -35,6 +39,14 @@ WHAT_MAP = 'acl.map'
 WHAT_RESTRICTIONS = 'acl.restrictions'
 RESTRICTIONS = ('safeguards', 'confidential_accounts', 'confidential_partners')
 STARTING_DIFFERENCES = 8
+# What one row of a file may be refused for. A lock or a lost connection is
+# not that: it goes up, and Odoo tries the whole import again.
+REFUSED = (
+    UserError, ValueError, TypeError, AttributeError,
+    psycopg2.IntegrityError, psycopg2.DataError,
+)
+# Names older files use, read besides the ones written today.
+OLD_NAMES = {'profiles': {'function'}, 'confidential_partners': {'id'}}
 
 
 def _name_source(entry):
@@ -176,6 +188,64 @@ class Importer:
         self.warnings = []
         self.resolver = acl_state.GroupResolver(env)
 
+    @contextmanager
+    def _own_row(self, label):
+        """One row on its own: if it is refused it is undone, said and not
+        counted, and the others go in."""
+        said = [list(rows) for rows in (self.created, self.skipped, self.warnings)]
+        try:
+            with self.env.cr.savepoint():
+                yield
+        except REFUSED as error:
+            self.created, self.skipped, self.warnings = said
+            self.skipped.append(label)
+            self.warnings.append(
+                '%s: %s' % (label, error.args[0] if error.args else error),
+            )
+
+    def _rows(self, entries, where):
+        """The entries that are records; what is not one is said."""
+        rows = [e for e in entries if isinstance(e, dict)] if isinstance(entries, list) else []
+        if entries and (not isinstance(entries, list) or len(rows) != len(entries)):
+            warning = _('%s: what is not a record was left out') % where
+            if warning not in self.warnings:
+                self.warnings.append(warning)
+        return rows
+
+    def _tell_unknown(self, data, written):
+        """Say the fields of ``data`` nobody reads here. Known are those the
+        export writes (``written``, of the map just made), so no list of
+        fields is kept by hand. Where nothing came in there is nothing to
+        compare with, and that was already said row by row. A version an old
+        file carries is ignored."""
+        def tell(where, rows, known):
+            known = set().union(*known) | OLD_NAMES.get(where, set())
+            unknown = {
+                str(key) for row in rows for key in row
+                if key not in known and 'version' not in str(key)
+            }
+            if unknown:
+                self.warnings.append(_(
+                    '%(where)s: fields of the file not known here, left out: %(fields)s'
+                ) % {'where': where, 'fields': ', '.join(sorted(unknown))})
+
+        def look(where, rows, samples):
+            rows = [row for row in rows if isinstance(row, dict)]
+            if not rows or not samples:
+                return
+            tell(where, rows, samples)
+            for key in sorted({key for sample in samples for key in sample}):
+                inner = [e for s in samples for e in s[key] or () if isinstance(e, dict)
+                         ] if isinstance(samples[0].get(key), list) else []
+                # A group is a reference, not a record of fields.
+                if inner and key not in ('groups', 'extras'):
+                    look(key, [e for row in rows if isinstance(row.get(key), list)
+                               for e in row[key]], inner)
+
+        look('file', [data], [written])
+        if isinstance(data.get('map'), dict) and written.get('map'):
+            tell('map', [data['map']], [written['map']])
+
     def run(self, data):
         what = data.get('what') if isinstance(data, dict) else None
         if what == WHAT_MAP:
@@ -206,14 +276,17 @@ class Importer:
         self.created.append(_('Map "%s"') % name)
 
     def _map(self, data):
-        head = data.get('map') or {}
+        head = data.get('map')
+        head = head if isinstance(head, dict) else {}
         self._new_map(head.get('name'), head.get('description'))
         self.acl_map.confidential_strict = bool(head.get('confidential_strict'))
-        for entry in data.get('profiles') or ():
-            self._profile(entry)
+        for entry in self._rows(data.get('profiles'), 'profiles'):
+            with self._own_row(_('Profile "%s"') % (entry.get('name') or entry.get('code') or '?')):
+                self._profile(entry)
         self._safeguards(data.get('safeguards'))
         self._confidential(data.get('confidential_accounts'))
         self._confidential_partners(data.get('confidential_partners'))
+        self._tell_unknown(data, export_map(self.acl_map))
 
     def _confidential_partners(self, entries):
         """``{name, vat, ref, note}`` as exported, or a name. Found by tax
@@ -238,16 +311,12 @@ class Importer:
             if partner.id in listed:
                 continue
             note = entry.get('note') if isinstance(entry, dict) else None
-            try:
-                with self.env.cr.savepoint():
-                    Confidential.create({
-                        'map_id': self.acl_map.id,
-                        'partner_id': partner.id,
-                        'note': note if isinstance(note, str) and note else False,
-                    })
-            except ValidationError as error:
-                self.skipped.append(_('Confidential contact %s') % label)
-                self.warnings.append(str(error.args[0] if error.args else error))
+            with self._own_row(_('Confidential contact %s') % label):
+                Confidential.create({
+                    'map_id': self.acl_map.id,
+                    'partner_id': partner.id,
+                    'note': note if isinstance(note, str) and note else False,
+                })
         if self.replace:
             rows.filtered(lambda row: row.partner_id.id not in seen).unlink()
 
@@ -282,15 +351,16 @@ class Importer:
             seen.add(code)
             if code in listed:
                 continue
-            row = Confidential.create({
-                'map_id': self.acl_map.id,
-                'code': code,
-                'note': note if isinstance(note, str) and note else False,
-            })
-            if has_accounts and not row.account_count:
-                self.warnings.append(
-                    _('No account of this instance starts with %s') % code,
-                )
+            with self._own_row(_('Confidential account %s') % code):
+                row = Confidential.create({
+                    'map_id': self.acl_map.id,
+                    'code': code,
+                    'note': note if isinstance(note, str) and note else False,
+                })
+                if has_accounts and not row.account_count:
+                    self.warnings.append(
+                        _('No account of this instance starts with %s') % code,
+                    )
         if self.replace:
             rows.filtered(lambda row: row.code not in seen).unlink()
 
@@ -366,7 +436,7 @@ class Importer:
         try:
             with self.env.cr.savepoint():
                 self.env['acl.safeguard'].create(vals)
-        except (ValidationError, UserError) as error:
+        except REFUSED as error:
             self.warnings.append(_('Safeguard %(code)s was not made here: %(why)s') % {
                 'code': code, 'why': error.args[0] if error.args else error,
             })
@@ -389,10 +459,14 @@ class Importer:
             'group_ids': [(6, 0, self.resolver.groups(entry.get('groups')).ids)],
         })
         self.created.append(_('Profile "%s"') % name)
-        for selector in entry.get('selectors') or ():
-            self._selector(profile, selector)
-        for member in entry.get('members') or ():
-            self._member(profile, member)
+        for selector in self._rows(entry.get('selectors'), 'selectors'):
+            with self._own_row(_('Selector %(profile)s / %(model)s') % {
+                'profile': name, 'model': selector.get('model'),
+            }):
+                self._selector(profile, selector)
+        for member in self._rows(entry.get('members'), 'members'):
+            with self._own_row(_('Person %s') % member.get('login')):
+                self._member(profile, member)
 
     def _selector(self, profile, entry):
         model = self.env['ir.model'].search([('model', '=', entry.get('model'))], limit=1)
@@ -518,6 +592,11 @@ def import_restrictions(acl_map, data, replace=False):
         importer._confidential(lists['confidential_accounts'])
     if 'confidential_partners' in lists:
         importer._confidential_partners(lists['confidential_partners'])
+    if data['what'] == WHAT_RESTRICTIONS:
+        importer._tell_unknown(data, export_restrictions(acl_map))
+    else:
+        # A map or a history record: only its restrictions are read here.
+        importer._tell_unknown(lists, _restrictions(acl_map))
     after = _restriction_names(acl_map)
     env['acl.event']._log(
         'import', _('Restrictions imported onto "%s"') % acl_map.name, acl_map=acl_map,
