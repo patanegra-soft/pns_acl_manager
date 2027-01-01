@@ -2,6 +2,11 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-3.0.80_owl2-3.0.80_owl3-3.0.80 (2027-01-01)
+
+- Importing a map or its restrictions says which fields of the file are not known here.
+- A profile, person, selector or confidential account that is refused no longer stops the import: it is said, and the rest goes in.
+
 ## owl1-3.0.79_owl2-3.0.79_owl3-3.0.79 (2026-12-30)
 
 - Groups board: dropping a group on a profile that already had it left the card twice, the next moves unsaved and a warning about discarding changes. It now moves like a person's card.
