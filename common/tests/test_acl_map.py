@@ -720,6 +720,44 @@ class TestAclMap(TransactionCase):
         self.assertFalse(result.acl_map.member_ids)
         self.assertTrue(result.warnings)
 
+    def test_import_says_the_fields_it_does_not_know(self):
+        source = self._map('ACME source', [('Office', self.sales, self.juan)])
+        data = map_io.export_map(source)
+        told = ' not known here'
+        result = map_io.import_file(self.env, data)
+        self.assertFalse([w for w in result.warnings if told in w], 'Our own file.')
+        data.update(version=7, colour='blue')
+        data['map']['shape'] = 'round'
+        data['profiles'][0].update(function='Old name of the description', floor=3)
+        data['profiles'][0]['members'][0]['shift'] = 'night'
+        data['safeguards'][0]['weight'] = 1
+        result = map_io.import_file(self.env, data)
+        self.assertEqual(
+            sorted((w.split(':')[0], w.split(': ')[-1]) for w in result.warnings if told in w),
+            [('file', 'colour'), ('map', 'shape'), ('members', 'shift'),
+             ('profiles', 'floor'), ('safeguards', 'weight')],
+        )
+        self.assertEqual(result.acl_map.member_ids.user_id, self.juan)
+
+    def test_a_refused_row_leaves_the_others_in(self):
+        data = {
+            'what': 'acl.map',
+            'map': {'name': 'ACME elsewhere'},
+            'profiles': [
+                {'name': 'Office', 'is_default': True, 'members': [
+                    'not a record', {'login': self.juan.login}]},
+                {'name': 'Twin', 'is_default': True, 'members': [{'login': self.ana.login}]},
+                {'name': 'Store', 'members': [{'login': self.luis.login}]},
+            ],
+        }
+        result = map_io.import_file(self.env, data)
+        self.assertEqual(
+            sorted(result.acl_map.profile_ids.mapped('name')), ['Office', 'Store'])
+        self.assertEqual(result.acl_map.member_ids.user_id, self.juan | self.luis)
+        self.assertEqual([name for name in result.skipped if 'Twin' in name], ['Profile "Twin"'])
+        self.assertFalse([name for name in result.created if 'Twin' in name])
+        self.assertTrue([w for w in result.warnings if w.startswith('members:')])
+
     # ── Boards ──────────────────────────────────────────────────────────
 
     def test_one_profile_per_person_moves(self):

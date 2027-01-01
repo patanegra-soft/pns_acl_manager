@@ -2,6 +2,11 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-3.0.80_owl2-3.0.80_owl3-3.0.80 (2027-01-01)
+
+- Importar un mapa o sus restricciones dice qué campos del fichero no se conocen aquí.
+- Un perfil, una persona, un selector o una cuenta confidencial que se rechaza ya no para la importación: se dice, y el resto entra.
+
 ## owl1-3.0.79_owl2-3.0.79_owl3-3.0.79 (2026-12-30)
 
 - Tablero de grupos: soltar un grupo en un perfil que ya lo tenía dejaba la tarjeta repetida, los siguientes movimientos sin guardar y un aviso de descartar cambios. Ahora se mueve igual que la tarjeta de una persona.
