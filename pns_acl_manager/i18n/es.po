@@ -3471,3 +3471,15 @@ msgstr "Nombres de los grupos (sin respuesta de la IA)"
 #: code:addons/pns_acl_manager/models/acl_map.py:0
 msgid "With a name"
 msgstr "Con nombre"
+
+#. module: pns_acl_manager
+#. odoo-python
+#: code:addons/pns_acl_manager/utils/map_io.py:0
+msgid "%(where)s: fields of the file not known here, left out: %(fields)s"
+msgstr "%(where)s: campos del fichero que aquí no se conocen, se dejan fuera: %(fields)s"
+
+#. module: pns_acl_manager
+#. odoo-python
+#: code:addons/pns_acl_manager/utils/map_io.py:0
+msgid "%s: what is not a record was left out"
+msgstr "%s: lo que no es un registro se ha dejado fuera"
